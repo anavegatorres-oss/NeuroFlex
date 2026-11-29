@@ -325,15 +325,16 @@ const baseStyles = `
 .nf-eval-admin-note{display:flex;align-items:flex-start;gap:8px;background:#F7F9F8;border:1px solid #DCE5E3;border-radius:10px;padding:11px 13px;font-size:max(.76rem, var(--nf-readable-size, 0px));color:#64747A;line-height:1.55;margin-bottom:22px}
 .nf-protected-stimulus-zone{position:relative;background:#fff!important;color:#263238;isolation:isolate;font-size:1rem;line-height:1.6}.nf-protected-stimulus-zone>p:first-child{font-size:1.02rem;line-height:1.55;margin-bottom:22px}.nf-evaluation-focus.is-senior .nf-protected-stimulus-zone{font-size:1.08rem}.nf-evaluation-focus.is-senior .nf-protected-stimulus-zone>p:first-child{font-size:1.16rem}.nf-evaluation-focus button{line-height:1.35}
 .nf-verbal-recognition{container-type:inline-size;max-width:1040px;margin-inline:auto;text-transform:uppercase}
-.nf-verbal-recognition__instruction{max-width:42ch;margin:12px 0 24px;color:#182942;font-size:clamp(1.1rem,2.1vw,1.45rem);font-weight:800;line-height:1.4}
+.nf-verbal-recognition > header{text-align:center}
+.nf-verbal-recognition__instruction{max-width:42ch;margin:12px auto 24px;color:#182942;font-size:clamp(1.1rem,2.1vw,1.45rem);font-weight:800;line-height:1.4}
 .nf-verbal-recognition__grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
 .nf-verbal-recognition__word{min-height:68px;padding:10px 4px;border:2px solid #BECDE0;border-radius:12px;background:#fff;color:#172E50;font-size:clamp(1.05rem,2vw,1.4rem);font-weight:800;line-height:1.2;overflow-wrap:anywhere}
 .nf-verbal-recognition__word[aria-pressed="true"]{border-color:#2559C9;background:#DEEBFF;color:#173D91;box-shadow:inset 0 0 0 1px #2559C9}
 .nf-verbal-recognition__actions{display:flex;justify-content:center;margin-top:24px}
 @container (max-width:740px){.nf-verbal-recognition__grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @container (max-width:440px){.nf-verbal-recognition__grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.nf-verbal-recognition__word{min-height:52px}}
-.nf-question-audio{display:flex;justify-content:flex-end;margin:12px 0 16px}
-.nf-question-text{font-size:var(--nf-activity-text, 1rem);font-weight:700;line-height:1.6}
+.nf-question-audio{display:flex;justify-content:center;margin:12px 0 16px}
+.nf-question-text{max-width:56ch;margin:0 auto;text-align:center;font-size:max(1.1rem,var(--nf-activity-text, 1rem));font-weight:750;line-height:1.45}
 .nf-text-options{margin-top:18px;gap:14px}
 .nf-text-options > button{min-height:56px;font-size:var(--nf-activity-text, 1rem);line-height:1.35;overflow-wrap:anywhere}
 .nf-protected-stimulus-zone:before,.nf-protected-stimulus-zone:after{display:none!important;content:none!important}
@@ -348,6 +349,8 @@ const baseStyles = `
 .nf-eval-domain-head__icon,.nf-exercise-domain-icon{border-radius:12px;background:linear-gradient(145deg,#EAF6F4,#F2F0F8);display:flex;align-items:center;justify-content:center;flex-shrink:0}
 .nf-eval-domain-head__icon{width:43px;height:43px}
 .nf-eval-instruction,.nf-exercise-instruction{background:#F7FAF9;border:1px solid #DCE5E3;border-radius:12px;padding:13px 15px;margin-bottom:18px}
+.nf-short-exercise-instruction{text-align:center}
+.nf-short-exercise-instruction .nf-exercise-instruction__label{justify-content:center}
 .nf-exercise-instruction__label{display:flex;align-items:center;gap:6px;color:#287F83;font-size:max(.67rem, var(--nf-readable-size, 0px));font-weight:800;letter-spacing:.05em;text-transform:uppercase;margin-bottom:6px}
 .nf-demo-card{border:1px solid #DCE5E3!important;box-shadow:0 10px 30px rgba(36,59,83,.06)!important}
 .nf-demo-head{text-align:center;margin-bottom:22px}
@@ -7580,8 +7583,10 @@ function NFE09DelayedPhase({ paciente, memoryData, onDone }) {
       <BtnPrimary onClick={submitDelayed} style={{width:"100%",marginTop:10}}>Continuar a reconocimiento</BtnPrimary>
     </div>}
     {phase==="recognition" && <div className="nf-verbal-recognition">
-      <Badge label="RECONOCIMIENTO" color={COLORS.info}/>
-      <p className="nf-verbal-recognition__instruction">Selecciona únicamente las palabras que pertenecían a la primera lista.</p>
+      <header>
+        <Badge label="RECONOCIMIENTO" color={COLORS.info}/>
+        <p className="nf-verbal-recognition__instruction">Selecciona únicamente las palabras que pertenecían a la primera lista.</p>
+      </header>
       <div className="nf-verbal-recognition__grid">
         {recognitionItems.map(({word})=><button
           key={word}
@@ -7807,7 +7812,7 @@ function NFE11ProspectiveRetrieve({ paciente, prospectiveData, onDone }) {
 
   if(phase==="cue_general") return <AssessmentTaskShell taskId="NF-E11" paciente={paciente} note="Primera clave: pregunta por la existencia de una intención sin revelar su contenido.">
     <div style={{textAlign:"center"}}>
-      <p style={{fontWeight:700}}>¿Había algo que debías recordar hacer cuando apareciera una señal durante esta evaluación?</p>
+      <p className="nf-question-text">¿Había algo que debías recordar hacer cuando apareciera una señal durante esta evaluación?</p>
       <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:10,maxWidth:420,margin:"18px auto 0"}}>
         <BtnPrimary onClick={()=>setPhase("cue_content")}>Sí</BtnPrimary>
         <BtnSecondary onClick={()=>finish(false,false,1)}>No</BtnSecondary>
@@ -7817,7 +7822,7 @@ function NFE11ProspectiveRetrieve({ paciente, prospectiveData, onDone }) {
 
   return <AssessmentTaskShell taskId="NF-E11" paciente={paciente} note="Segunda clave: verifica el contenido de la intención y evita dar por válido únicamente recordar que existía un pendiente.">
     <div style={{textAlign:"center"}}>
-      <p style={{fontWeight:700}}>¿Qué debías hacer cuando apareciera la tarjeta con un punto?</p>
+      <p className="nf-question-text">¿Qué debías hacer cuando apareciera la tarjeta con un punto?</p>
       <div style={{display:"grid",gap:9,maxWidth:460,margin:"18px auto"}}>
         <BtnPrimary onClick={()=>finish(false,true,2)}>Tocar la tarjeta</BtnPrimary>
         <BtnSecondary onClick={()=>finish(false,false,2)}>Solo mirar la tarjeta</BtnSecondary>
@@ -7951,7 +7956,7 @@ function NFE12Naming({ paciente, onDone }) {
 
   return <AssessmentTaskShell taskId="NF-E12" paciente={paciente} note="Versión 2.2 con estímulos visuales NeuroFlex. No utiliza láminas del Boston Naming Test ni pictogramas dependientes del dispositivo.">
     <div style={{textAlign:"center"}}>
-      <p style={{fontWeight:700}}>Escribe el nombre del objeto.</p>
+      <p className="nf-question-text">Escribe el nombre del objeto.</p>
       <div style={{
         width:mayor?210:180,
         height:mayor?210:180,
@@ -20947,7 +20952,7 @@ function ContenidoSesionActiva({ paciente, config, sesionNum, onFinalizar, onCan
           </div>
         </div>
 
-        <div className="nf-exercise-instruction nf-v2-session-instruction" style={{ padding: mayor ? "18px 20px" : "14px 16px" }}>
+        <div className={`nf-exercise-instruction nf-v2-session-instruction ${(curItem?.ex?.instruccion?.length ?? 0) <= 120 ? "nf-short-exercise-instruction" : ""}`} style={{ padding: mayor ? "18px 20px" : "14px 16px" }}>
           <div className="nf-exercise-instruction__label"><NFLineIcon name="plan" size={15}/>Instrucción</div>
           <p style={{ margin: 0, fontSize: mayor ? "1.08rem" : "var(--nf-activity-text, .9rem)", color: COLORS.textPrimary, lineHeight: 1.65, fontWeight: 500 }}>
             {curItem?.ex?.instruccion}
