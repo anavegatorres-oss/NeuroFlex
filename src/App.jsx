@@ -18292,10 +18292,13 @@ function ReporteSesionImprimible({ paciente, sesion }) {
         </div>
       </section>}
 
-      <ClinicalSynthesisBlock
-        title="Síntesis de la sesión"
-        observations={buildSessionClinicalSynthesis(sesion)}
-      />
+      <div className="nf-session-closing">
+        <ClinicalSynthesisBlock
+          title="Síntesis de la sesión"
+          observations={buildSessionClinicalSynthesis(sesion)}
+        />
+        <SessionFollowUpReportBlock sesion={sesion} />
+      </div>
 
       {sesion.nota && (
         <div style={{ marginTop: 18 }}>
@@ -18304,7 +18307,6 @@ function ReporteSesionImprimible({ paciente, sesion }) {
         </div>
       )}
 
-      <SessionFollowUpReportBlock sesion={sesion} />
       <ReportDisclaimer />
     </div>
   );
