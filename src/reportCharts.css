@@ -86,13 +86,16 @@
 .nf-session-closing > * { margin: 0 !important; min-width: 0; }
 
 .nf-v2-session-report .nf-report-response-column { display: contents; }
-.nf-v2-session-report .nf-report-charts { align-items: stretch; }
-.nf-v2-session-report .nf-report-charts > :is(section, .nf-report-response-column > section) { min-width: 0; }
+.nf-v2-session-report .nf-report-charts {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, max(270px, calc((100% - 18px) / 2))), 1fr));
+  align-items: stretch;
+}
+.nf-v2-session-report .nf-report-charts .nf-report-chart { min-width: 0; }
 .nf-v2-session-report .nf-report-radar { max-width: 230px; }
 .nf-v2-session-report .nf-report-task-chart { grid-column: 1 / -1; }
 .nf-v2-session-report .nf-report-task-list {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, max(280px, calc((100% - 20px) / 2))), 1fr));
   gap: 8px 20px;
 }
 .nf-v2-session-report .nf-report-task-row { border-bottom: 0; padding-bottom: 8px; }
