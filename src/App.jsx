@@ -67,9 +67,15 @@ const FONTS = {
 const baseStyles = `
 .nf-worklist{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:18px;align-items:start;text-transform:none}
 .nf-worklist h2{font-size:1.18rem}
-.nf-worklist-filters{display:flex;flex-wrap:wrap;gap:7px;margin:15px 0}
-.nf-worklist-filters button{padding:6px 10px;border:1px solid #D9E4EE;border-radius:9px;background:#fff;color:#36536e;font-weight:700}
-.nf-worklist-filters button[aria-pressed=true]{background:#E9F5F3;border-color:#86BDB6;color:#205F58}
+.nf-agenda-week{display:grid;grid-template-columns:repeat(7,minmax(108px,1fr));gap:5px;min-width:790px}
+.nf-agenda-day{background:#F5F7FC;border-radius:9px;min-height:148px;padding:8px;overflow-wrap:anywhere}
+.nf-agenda-day button{display:block;width:100%;text-align:left;background:#E6F5F2;color:#21594F;border:0;border-inline-start:3px solid #39958A;border-radius:6px;padding:6px;margin-top:6px}
+.nf-agenda-day button[data-evaluation=true]{background:#F1EAF9;color:#593D80;border-color:#9672BC}
+.nf-agenda-day button[aria-pressed=true]{outline:2px solid currentColor;outline-offset:-1px}
+.nf-agenda-controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:12px 0}
+.nf-agenda-save{justify-self:start;background:#287F83;color:#fff;border:0;border-radius:9px;padding:9px 14px;font-weight:700}
+.nf-agenda-editor label{display:grid;gap:4px}
+.nf-agenda-editor input,.nf-agenda-editor select{border:1px solid #D9E4EE;border-radius:8px;padding:8px;max-width:100%}
 .nf-worklist-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-top:1px solid #E3EAF2}
 .nf-worklist-row small{display:block;color:#526880}
 .nf-worklist-row button{flex-shrink:0}
@@ -15888,10 +15894,98 @@ function getPatientProgressDelta(paciente) {
   return quant[quant.length - 1] - quant[0];
 }
 
+const NF_AGENDA_DAYS = ["Lun","Mar","Mié","Jue","Vie","Sáb","Dom"];
+function nfAgendaDate(date=new Date()) {
+  return date.toLocaleDateString("sv-SE",{timeZone:"America/Bogota"});
+}
+function nfAgendaShift(day,offset) {
+  const date = new Date(day+"T00:00:00Z");
+  date.setUTCDate(date.getUTCDate()+offset);
+  return date.toISOString().slice(0,10);
+}
+function nfAgendaWeekday(day) {
+  return (new Date(day+"T00:00:00Z").getUTCDay()+6)%7;
+}
+function nfAgendaAppointments(patients,start,length) {
+  return Array.from({length},(_,index)=>nfAgendaShift(start,index)).flatMap(date=>
+    patients.flatMap(patient=>{
+      const schedule=patient.clinicalSchedule;
+      if (!schedule?.start || date<schedule.start || (schedule.end && date>schedule.end)) return [];
+      const time=schedule.times?.[nfAgendaWeekday(date)];
+      return time ? [{id:`${patient.id}:${date}`,date,time,patient}] : [];
+    }).sort((a,b)=>a.time.localeCompare(b.time))
+  );
+}
+
+function NFAgendaEditor({patients,onSave,user}) {
+  const [id,setId]=useState("");
+  const [start,setStart]=useState(nfAgendaDate);
+  const [end,setEnd]=useState("");
+  const [times,setTimes]=useState(Array(7).fill(""));
+  const [busy,setBusy]=useState(false);
+  const [notice,setNotice]=useState("");
+  const choose=patientId=>{
+    const current=patients.find(patient=>patient.id===patientId)?.clinicalSchedule;
+    setId(patientId);
+    setStart(current?.start || nfAgendaDate());
+    setEnd(current?.end || "");
+    setTimes(Array.from({length:7},(_,index)=>current?.times?.[index] || ""));
+    setNotice("");
+  };
+  const save=async event=>{
+    event.preventDefault();
+    if (busy || !id || !start) return;
+    if (end && end<start) {setNotice("La fecha final debe ser igual o posterior a la inicial.");return;}
+    setBusy(true);
+    setNotice("");
+    try {
+      const clinicalSchedule=times.some(Boolean) ? {start,end,times} : null;
+      const patientRef=doc(firestore,"pacientes",id);
+      await runTransaction(firestore,async tx=>{
+        const existing=(await tx.get(patientRef)).data();
+        if (existing?.profesionalId!==user.uid) throw new Error("Paciente no disponible");
+        tx.update(patientRef,{clinicalSchedule});
+      });
+      onSave(id,clinicalSchedule);
+      setNotice(clinicalSchedule ? "Horario guardado." : "Horario retirado.");
+    } catch {
+      setNotice("No se pudo guardar el horario. Intenta nuevamente.");
+    } finally {setBusy(false);}
+  };
+
+  return <details className="nf-agenda-editor" style={{margin:"14px 0"}}>
+    <summary>Editar horario de un paciente</summary>
+    <form onSubmit={save} style={{display:"grid",gap:12,marginTop:10}}>
+      <label>Paciente<select required value={id} disabled={busy} onChange={event=>choose(event.target.value)}>
+        <option value="">Seleccionar paciente</option>
+        {patients.map(patient=><option key={patient.id} value={patient.id}>{patient.nombre}</option>)}
+      </select></label>
+      {id && <>
+        <div className="nf-agenda-controls">
+          <label>Desde<input type="date" required value={start} onChange={e=>setStart(e.target.value)}/></label>
+          <label>Hasta (opcional)<input type="date" min={start} value={end} onChange={e=>setEnd(e.target.value)}/></label>
+        </div>
+        <p>Escribe la hora en cada día que asiste. Deja en blanco los demás días.</p>
+        <div className="nf-agenda-controls">{NF_AGENDA_DAYS.map((day,index)=><label key={day}>{day}
+          <input type="time" value={times[index]} onChange={e=>setTimes(current=>current.map((value,i)=>i===index?e.target.value:value))}/>
+        </label>)}</div>
+        <button type="submit" className="nf-agenda-save" disabled={busy || (!times.some(Boolean) && !patients.find(patient=>patient.id===id)?.clinicalSchedule)}>{busy?"Guardando…":"Guardar horario"}</button>
+      </>}
+      {notice && <p role="status">{notice}</p>}
+    </form>
+  </details>;
+}
+
 function DashboardProfesional({ user, onOpen }) {
   const [pacientes, setPacientes] = useState([]);
   const [status,setStatus] = useState("loading");
-  const [filter,setFilter] = useState(-1);
+  const [weekOffset,setWeekOffset] = useState(0);
+  const [selectedAppointment,setSelectedAppointment] = useState(null);
+  const [now,setNow] = useState(()=>new Date());
+  useEffect(()=>{
+    const timer=setInterval(()=>setNow(new Date()),30000);
+    return ()=>clearInterval(timer);
+  },[]);
   const [attempt,setAttempt] = useState(0);
   const [loadCode,setLoadCode] = useState("");
 
@@ -15963,27 +16057,65 @@ function DashboardProfesional({ user, onOpen }) {
     <BtnSecondary style={{marginTop:12}} onClick={()=>setAttempt(value=>value+1)}>Reintentar</BtnSecondary>
   </Card>;
 
-  const visible = pendingGroups.flatMap((group,index)=>
-    filter===-1 || filter===index ? group.items.map(item=>({...item,group})) : []);
-  const count = pendingGroups.reduce((total,group)=>total+group.items.length,0);
+  const today=nfAgendaDate(now);
+  const weekStart=nfAgendaShift(today,weekOffset*7-nfAgendaWeekday(today));
+  const weekDays=NF_AGENDA_DAYS.map((_,index)=>nfAgendaShift(weekStart,index));
+  const week=nfAgendaAppointments(activePatients,weekStart,7);
+  const upcoming=nfAgendaAppointments(activePatients,today,28).filter(item=>
+    new Date(`${item.date}T${item.time}:00-05:00`).getTime()+25*60000>=now.getTime());
+  const pending=pendingGroups.flatMap(group=>group.items);
+  const actions=new Map(pending.map(item=>[item.patient.id,item]));
+  const scheduledIds=new Set(upcoming.map(item=>item.patient.id));
+  const unscheduled=pending.filter(item=>!scheduledIds.has(item.patient.id));
+  const selected=week.find(item=>item.id===selectedAppointment);
+  const nextAppointments=selected ? [selected,...upcoming.filter(item=>item.id!==selected.id).slice(0,3)] : upcoming.slice(0,4);
+  const shortDate=date=>new Date(date+"T12:00:00Z").toLocaleDateString("es-CO",{day:"numeric",month:"short",timeZone:"UTC"});
+  const actionFor=item=>actions.get(item.patient.id)||{tab:"sesiones",action:"Ver sesiones"};
 
   return (
     <div className="nf-worklist">
-      <Card style={{padding:20}}>
-        <h2>Pendientes clínicos</h2>
-        <div className="nf-worklist-filters" role="group" aria-label="Filtrar pendientes">
-          <button type="button" aria-pressed={filter===-1} onClick={()=>setFilter(-1)}>Todos · {count}</button>
-          {pendingGroups.map((group,index)=><button key={group.title} type="button"
-            aria-pressed={filter===index} onClick={()=>setFilter(index)}>
-            {group.title} · {group.items.length}
-          </button>)}
+      <Card style={{padding:20,minWidth:0}}>
+        <h2>Agenda clínica</h2>
+        <div className="nf-agenda-controls">
+          <BtnSecondary aria-label="Semana anterior" onClick={()=>{setWeekOffset(value=>value-1);setSelectedAppointment(null);}}>←</BtnSecondary>
+          <strong>{shortDate(weekStart)} – {shortDate(weekDays[6])}</strong>
+          <BtnSecondary aria-label="Semana siguiente" onClick={()=>{setWeekOffset(value=>value+1);setSelectedAppointment(null);}}>→</BtnSecondary>
+          <BtnSecondary onClick={()=>{setWeekOffset(0);setSelectedAppointment(null);}}>Hoy</BtnSecondary>
         </div>
-        {visible.length ? visible.map(({patient,tab,action,group})=><div key={patient.id} className="nf-worklist-row">
-          <div><strong>{patient.nombre}</strong><small>{group.title}</small></div>
-          <BtnSecondary onClick={()=>onOpen(patient,tab)}>{action}</BtnSecondary>
-        </div>) : <p role="status">Sin pendientes en esta vista.</p>}
+        <NFAgendaEditor user={user} patients={activePatients} onSave={(id,clinicalSchedule)=>{
+          setNow(new Date());
+          setPacientes(current=>current.map(patient=>patient.id===id?{...patient,clinicalSchedule}:patient));
+        }}/>
+        <div style={{overflowX:"auto"}}>
+          <div className="nf-agenda-week">
+            {weekDays.map((date,index)=><div className="nf-agenda-day" key={date}>
+              <strong>{NF_AGENDA_DAYS[index]} {Number(date.slice(-2))}</strong>
+              {week.filter(item=>item.date===date).map(item=><button key={item.id} type="button"
+                aria-pressed={item.id===selectedAppointment} data-evaluation={!getActiveEvaluation(item.patient)}
+                onClick={()=>setSelectedAppointment(current=>current===item.id?null:item.id)}>
+                <strong>{item.time}</strong><br/>{item.patient.nombre}
+              </button>)}
+            </div>)}
+          </div>
+        </div>
       </Card>
-
+      <div style={{minWidth:0}}>
+      <Card style={{padding:20,marginBottom:16}}>
+        <h2>Próximas citas</h2>
+        {nextAppointments.length ? nextAppointments.map(item=>{
+          const action=actionFor(item);
+          return <div key={item.id} className="nf-worklist-row">
+            <div><small>{shortDate(item.date)} · {item.time}</small><strong>{item.patient.nombre}</strong></div>
+            <BtnSecondary onClick={()=>onOpen(item.patient,action.tab)}>{action.action}</BtnSecondary>
+          </div>;
+        }) : <p>Sin citas en los próximos 28 días.</p>}
+        {!!unscheduled.length && <details style={{marginTop:12}}>
+          <summary>Pendientes sin cita · {unscheduled.length}</summary>
+          {unscheduled.map(({patient,action,tab})=><div key={patient.id} className="nf-worklist-row">
+            <strong>{patient.nombre}</strong><BtnSecondary onClick={()=>onOpen(patient,tab)}>{action}</BtnSecondary>
+          </div>)}
+        </details>}
+      </Card>
       {/* Actividad reciente */}
       <Card style={{ marginBottom: 20 }}>
         <div className="nf-dashboard-section-title"><span className="nf-dashboard-title-icon"><NFIcon name="history" size={18} color={COLORS.primary}/></span><div><p>Actividad reciente</p><span>Últimas sesiones registradas</span></div></div>
@@ -16024,6 +16156,7 @@ function DashboardProfesional({ user, onOpen }) {
         ))}
       </Card>
 
+      </div>
     </div>
   );
 }
