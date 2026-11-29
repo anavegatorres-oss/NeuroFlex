@@ -1,3 +1,4 @@
+import { getFirestore as getReadFirestore, getDocs as readDocs, collection as readCollection, query as readQuery, where as readWhere } from "firebase/firestore/lite";
 import React, { useState, useEffect, useRef, useMemo, useContext, createContext } from "react";
 import { initializeApp } from "firebase/app";
 import { getFirestore, runTransaction, doc, setDoc, getDoc, getDocs, collection, deleteDoc, query, where, orderBy, addDoc, updateDoc } from "firebase/firestore";
@@ -15881,22 +15882,28 @@ function DashboardProfesional({ user, onOpen }) {
   const [pacientes, setPacientes] = useState([]);
   const [status,setStatus] = useState("loading");
   const [attempt,setAttempt] = useState(0);
+  const [loadCode,setLoadCode] = useState("");
 
   useEffect(() => {
     let current = true;
     setStatus("loading");
+    setLoadCode("");
     const timeout = setTimeout(() => {
       if (current) setStatus("timeout");
     }, 10000);
 
-    getDocs(query(collection(firestore,"pacientes"),where("profesionalId","==",user.uid)))
+    Promise.resolve().then(()=>readDocs(readQuery(
+      readCollection(getReadFirestore(firebaseApp),"pacientes"),readWhere("profesionalId","==",user.uid)
+    )))
       .then(snapshot=>{
         if (!current) return;
         setPacientes(snapshot.docs.map(item=>({...item.data(),id:item.id})));
         setStatus("ready");
       })
-      .catch(()=>{
-        if (current) setStatus("error");
+      .catch(error=>{
+        if (!current) return;
+        setLoadCode(error.code || "");
+        setStatus("error");
       })
       .finally(()=>clearTimeout(timeout));
 
@@ -15939,7 +15946,9 @@ function DashboardProfesional({ user, onOpen }) {
   if (status !== "ready") return <Card>
     <p role="alert">{status==="timeout"
       ? "El panel está tardando más de lo esperado."
-      : "No se pudo cargar el panel clínico."}</p>
+      : loadCode==="permission-denied"
+        ? "El servidor no autorizó la consulta de pacientes de esta cuenta."
+        : "No se pudo conectar con el servidor para cargar el panel clínico."}</p>
     <BtnSecondary style={{marginTop:12}} onClick={()=>setAttempt(value=>value+1)}>Reintentar</BtnSecondary>
   </Card>;
 
