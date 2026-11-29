@@ -64,6 +64,16 @@ const FONTS = {
 
 // ─── ESTILOS BASE ─────────────────────────────────────────────────────────────
 const baseStyles = `
+.nf-program-header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;margin-bottom:18px}
+.nf-program-progress{max-width:400px;margin:10px 0 16px}
+.nf-program-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin-top:18px}
+.nf-program-card{border:1px solid #d5e0ed;border-radius:15px;padding:15px;background:#f8faff;min-width:0}
+.nf-program-card[data-next="true"]{border-color:#368483;background:#f2faf9}
+.nf-program-card h4{margin:0 0 4px;color:#17324d}
+.nf-program-card p,.nf-program-card li{color:#405571;font-size:.88rem}
+.nf-program-card ul{padding-left:20px;margin:10px 0 0;line-height:1.5}
+.nf-program-card li+li{margin-top:5px}
+
   @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
   html { background: ${COLORS.bg}; }
@@ -3154,6 +3164,9 @@ function intelligentExerciseScore(paciente, domId, ex, context = {}) {
   // 3. Favorecer ejercicios menos practicados a largo plazo.
   score -= Math.min(adaptiveRecord.attempts || 0, 8) * 2;
 
+  if (context.suggestedIds?.includes(ex.id)) score += 24;
+  score -= (context.activityUse?.get(ex.id) || 0) * 13;
+
   // 4. Variar subcomponentes cuando la metadata lo permite.
   if (meta.subcomponente && usedSubcomponents.includes(meta.subcomponente)) score -= 10;
   else if (meta.subcomponente) score += 5;
@@ -3212,7 +3225,7 @@ function chooseIntelligentExercise(paciente, domId, exs, context = {}) {
   // Mantiene una pequeña variedad controlada entre candidatos prácticamente equivalentes.
   const topScore = scored[0]?.score ?? 0;
   const topCandidates = scored.filter(x => x.score >= topScore - 3).slice(0, 3);
-  const chosen = topCandidates[Math.floor(Math.random() * topCandidates.length)] || scored[0];
+  const chosen = context.activityUse ? scored[0] : topCandidates[Math.floor(Math.random() * topCandidates.length)] || scored[0];
 
   return chosen ? {
     ex: chosen.ex,
@@ -16608,6 +16621,34 @@ function nfProgramBaselineId(paciente) {
   return paciente.activeEvaluationId || paciente.eval?.evaluationId || `legacy:${paciente.eval?.date || "baseline"}`;
 }
 
+function nfProgramSessionConfig(paciente,program,session) {
+  const [primary,...secondary] = session.areas;
+  const complements = secondary.length
+    ? Array.from({length:2},(_,index)=>secondary[((session.number-1)*2+index)%secondary.length])
+    : [primary,primary];
+  return {
+    modo:"auto",areas:[primary,primary,complements[0],primary,complements[1],primary],
+    duracion:6,avanceManual:true,adaptativo:true,seleccionInteligente:true,
+    preparacionTarea:"auto",modoMayor:esModoMayor(paciente),
+    programSession:{programId:program.id,number:session.number},
+  };
+}
+
+function nfProposeProgramSessions(paciente,program) {
+  const baselineAreas = buildRehabilitationPlanFromEvaluation(paciente);
+  const activityUse = new Map();
+  return program.sessions.map(session=>{
+    const config = nfProgramSessionConfig(paciente,program,session);
+    const prescription = session.prescription?.length ? session.prescription :
+      buildSessionPrescription(paciente,{...config,baselineAreas,activityUse}).map((item,index)=>({
+        id:`program_${session.number}_${index}`,
+        domId:item.domId,exId:item.exId,adaptiveLevel:item.adaptiveLevel,
+      }));
+    prescription.forEach(item=>activityUse.set(item.exId,(activityUse.get(item.exId)||0)+1));
+    return {...session,prescription};
+  });
+}
+
 function NFSessionProgram({paciente,onUpdate,onStart}) {
   const baselineId = nfProgramBaselineId(paciente);
   const saved = paciente.sessionProgram?.baselineId === baselineId ? paciente.sessionProgram : null;
@@ -16623,21 +16664,22 @@ function NFSessionProgram({paciente,onUpdate,onStart}) {
   const completed = new Set((paciente.sesiones || [])
     .filter(session => saved && session.programSession?.programId === saved.id)
     .map(session => session.programSession.number));
-  const next = saved?.sessions.find(session => !completed.has(session.number));
   const complementary = secondary.filter(id => id !== primary);
+  const proposal = useMemo(()=>{
+    const program = saved || {primary,sessions:primary ? Array.from({length:NF_PROGRAM_SESSION_COUNT},(_,index)=>({
+      number:index+1,minutes:NF_PROGRAM_SESSION_MINUTES,areas:[primary,...secondary.filter(id=>id!==primary)],
+    })) : []};
+    return nfProposeProgramSessions(paciente,program);
+  },[paciente,saved,primary,secondary]);
+  const next = saved && proposal.find(session => !completed.has(session.number));
 
   const save = async () => {
     if (!primary || saving) return;
     setSaving(true);
     setError("");
     try {
-      const sessions = Array.from({length:NF_PROGRAM_SESSION_COUNT},(_,index) => ({
-        number:index+1,
-        minutes:NF_PROGRAM_SESSION_MINUTES,
-        areas:[primary,...complementary],
-      }));
       const sessionProgram = {
-        id:crypto.randomUUID(),baselineId,primary,secondary:complementary,sessions,
+        id:crypto.randomUUID(),baselineId,primary,secondary:complementary,sessions:proposal,
         createdAt:new Date().toISOString(),
       };
       const patientRef = doc(firestore,"pacientes",paciente.id);
@@ -16663,21 +16705,19 @@ function NFSessionProgram({paciente,onUpdate,onStart}) {
   };
 
   return <Card style={{marginBottom:18,padding:20}}>
-    <h3>Programa de 15 sesiones</h3>
-    <p style={{margin:"8px 0 14px"}}>{saved
-      ? `${completed.size} de ${NF_PROGRAM_SESSION_COUNT} completadas · ${NF_PROGRAM_SESSION_MINUTES} minutos estimados por sesión`
-      : "Propuesta de 15 sesiones de unos 25 minutos a partir de la evaluación vigente. Confirma el área principal y las complementarias."}</p>
-    {saved ? <>
-      <p>Principal · {DOMINIOS_ADULTO[saved.primary]?.label}</p>
-      {!!saved.secondary.length && <p>Complementarias · {saved.secondary.map(id=>DOMINIOS_ADULTO[id]?.label).join(", ")}</p>}
-      <ol style={{paddingLeft:24,margin:"10px 0"}}>
-        {saved.sessions.map(session=><li key={session.number}>
-          Sesión {session.number} · {session.minutes} min · {completed.has(session.number)?"Completada":"Pendiente"}
-        </li>)}
-      </ol>
+    <div className="nf-program-header">
+      <div>
+        <h3>Programa de 15 sesiones</h3>
+        <p>{saved ? `${completed.size} de 15 completadas` : "Propuesta según la evaluación vigente"} · 25 min estimados por sesión</p>
+      </div>
       {next && <BtnPrimary disabled={!!paciente.supervisedSessionDraft} onClick={()=>onStart(saved,next)}>
         Revisar sesión {next.number}
       </BtnPrimary>}
+    </div>
+    {saved ? <>
+      <div className="nf-program-progress"><ProgressBar value={completed.size/15*100} color={COLORS.accent}/></div>
+      <p><strong>Área principal:</strong> {DOMINIOS_ADULTO[saved.primary]?.label}</p>
+      {!!saved.secondary.length && <p><strong>Complementarias:</strong> {saved.secondary.map(id=>DOMINIOS_ADULTO[id]?.label).join(", ")}</p>}
       {next && paciente.supervisedSessionDraft && <p>Retoma la sesión pendiente antes de iniciar otra.</p>}
     </> : <>
       <NFDropdown label="Área principal" value={primary} onChange={e=>setPrimary(e.target.value)}>
@@ -16696,6 +16736,21 @@ function NFSessionProgram({paciente,onUpdate,onStart}) {
       </fieldset>
       <BtnPrimary disabled={!primary || saving} onClick={save}>{saving?"Guardando…":"Guardar las 15 sesiones"}</BtnPrimary>
     </>}
+    {!!proposal.length && <div className="nf-program-grid">
+      {proposal.map(session=>{
+        const result = saved && (paciente.sesiones || []).find(item=>
+          item.programSession?.programId===saved.id && item.programSession.number===session.number);
+        const exercises = result ? (result.results || []) : session.prescription;
+        return <article key={session.number} className="nf-program-card" data-next={session.number===next?.number}>
+          <h4>Sesión {session.number}</h4>
+          <p>{result?"Completada":session.number===next?.number?"Próxima":saved?"Pendiente":"Propuesta"} · {session.minutes} min</p>
+          <ul>{exercises.map((item,index)=>{
+            const {ex} = resolvePrescriptionItem(item);
+            return <li key={index}>{ex?.nombre || item.exName || item.nombre || "Ejercicio registrado"}</li>;
+          })}</ul>
+        </article>;
+      })}
+    </div>}
     {error && <p role="alert" style={{marginTop:8}}>{error}</p>}
   </Card>;
 }
@@ -18798,6 +18853,8 @@ function buildSessionPrescription(paciente, config) {
 
     if (intelligent) {
       const choice = chooseIntelligentExercise(paciente, domId, exs, {
+        suggestedIds: config?.baselineAreas?.find(area=>area.id===domId)?.suggestedExerciseIds,
+        activityUse: config?.activityUse,
         usedIds: usedByDomain[domId],
         usedSubcomponents: usedSubcomponentsByDomain[domId],
         intelligent: true,
@@ -19141,9 +19198,9 @@ function PerfilPacienteWrapper({ paciente: pacienteInit, onVolver, profesionalUi
     return paciente;
   };
 
-  const prepararPrescripcion = cfg => {
+  const prepararPrescripcion = (cfg, proposed) => {
     setConfig(cfg);
-    const proposal = buildSessionPrescription(paciente, cfg);
+    const proposal = proposed || buildSessionPrescription(paciente, cfg);
     setPrescription(proposal);
     setFlow("prescription");
   };
@@ -19274,18 +19331,15 @@ function PerfilPacienteWrapper({ paciente: pacienteInit, onVolver, profesionalUi
         else setFlow("config");
       }}
       initialTab={config?.programSession ? "intervencion" : "info"}
-      onProgramaSesion={(program,session)=>{
-        const [primary,...secondary] = session.areas;
-        const complements = secondary.length
-          ? Array.from({length:2},(_,i)=>secondary[((session.number-1)*2+i)%secondary.length])
-          : [primary,primary];
-        prepararPrescripcion({
-          modo:"auto",areas:[primary,primary,complements[0],primary,complements[1],primary],
-          duracion:6,avanceManual:true,adaptativo:true,seleccionInteligente:true,
-          preparacionTarea:"auto",modoMayor:esModoMayor(paciente),
-          programSession:{programId:program.id,number:session.number},
-        });
-      }}
+      onProgramaSesion={(program,session)=>prepararPrescripcion(
+        nfProgramSessionConfig(paciente,program,session),
+        session.prescription.map(item=>({
+          ...item,selectedBy:"intelligent",
+          adaptiveLevel:resolvePrescriptionItem(item).ex
+            ? getRecommendedLevel(paciente,item.domId,resolvePrescriptionItem(item).ex)
+            : item.adaptiveLevel,
+        }))
+      )}
       onPacienteUpdate={p => setPaciente(p)}
     />
   );
