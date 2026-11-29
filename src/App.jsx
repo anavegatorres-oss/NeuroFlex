@@ -17015,6 +17015,10 @@ function PerfilPaciente({ paciente: pacienteInit, onVolver, profesionalUid, onIn
             </div>
           </div>
 
+          {getActiveEvaluation(paciente) && <NFSessionProgram
+            key={nfProgramBaselineId(paciente)} paciente={paciente} onUpdate={setPac} onStart={onProgramaSesion}/>}
+          <h3 style={{margin:"16px 0 10px"}}>Sesiones realizadas</h3>
+
           {!paciente.sesiones?.length ? (
             <Card>
               <div className="nf-empty-state">
@@ -19175,7 +19179,55 @@ function PrescriptionReview({ paciente, config, prescriptionInit, onStart, onBac
 }
 
 // ─── CONTROLADOR DEL FLUJO DEL PACIENTE ────────────────────────────────────────
-function PerfilPacienteWrapper({ paciente: pacienteInit, onVolver, profesionalUid }) {
+function NFProfessionalPatientSection({user,section,onSelect}) {
+  const [patients,setPatients] = useState(null);
+  const [error,setError] = useState(false);
+  const [retry,setRetry] = useState(0);
+  const [search,setSearch] = useState("");
+
+  useEffect(()=>{
+    let active = true;
+    setError(false);
+    getDocs(query(collection(firestore,"pacientes"),where("profesionalId","==",user.uid)))
+      .then(snapshot=>{
+        if (active) setPatients(snapshot.docs.map(item=>({...item.data(),id:item.id}))
+          .sort((a,b)=>String(a.nombre || "").localeCompare(String(b.nombre || ""),"es")));
+      })
+      .catch(()=>{if (active) setError(true);});
+    return ()=>{active=false;};
+  },[user.uid,retry]);
+
+  const reports = section === "reportes";
+  const visible = (patients || []).filter(patient=>
+    String(patient.nombre || "").toLocaleLowerCase("es").includes(search.trim().toLocaleLowerCase("es")));
+
+  return <Card style={{padding:22}}>
+    <h2>{reports ? "Reportes clínicos" : "Sesiones por paciente"}</h2>
+    <p style={{margin:"6px 0 16px"}}>{reports
+      ? "Selecciona un paciente para abrir sus reportes de evaluación y sesión."
+      : "Selecciona un paciente para ver sus sesiones propuestas y realizadas."}</p>
+    {error ? <div role="alert">
+      <p>No se pudo cargar la lista de pacientes.</p>
+      <BtnSecondary onClick={()=>setRetry(value=>value+1)}>Reintentar</BtnSecondary>
+    </div> : patients === null ? <p role="status">Cargando pacientes…</p> : <>
+      {!!patients.length && <input value={search} onChange={e=>setSearch(e.target.value)}
+        aria-label="Buscar paciente" placeholder="Buscar paciente por nombre"
+        style={{width:"min(100%, 400px)",padding:12,border:`1px solid ${COLORS.border}`,borderRadius:10}}/>}
+      <div className="nf-program-grid">
+        {visible.map(patient=><article key={patient.id} className="nf-program-card">
+          <h4>{patient.nombre}</h4>
+          <p>{patient.sesiones?.length || 0} sesiones realizadas · {getActiveEvaluation(patient)?"Evaluación disponible":"Evaluación pendiente"}</p>
+          <BtnSecondary style={{marginTop:12}} onClick={()=>onSelect(patient)}>
+            {reports ? "Abrir reportes" : "Abrir sesiones"}
+          </BtnSecondary>
+        </article>)}
+      </div>
+      {!visible.length && <p>{patients.length ? "No hay coincidencias." : "Todavía no tienes pacientes asignados."}</p>}
+    </>}
+  </Card>;
+}
+
+function PerfilPacienteWrapper({ paciente: pacienteInit, onVolver, profesionalUid, initialTab = "info" }) {
   const [paciente, setPaciente] = useState(pacienteInit);
   const [flow, setFlow] = useState("perfil"); // perfil | config | prescription | sesion | reporte
   const [config, setConfig] = useState(null);
@@ -19330,7 +19382,7 @@ function PerfilPacienteWrapper({ paciente: pacienteInit, onVolver, profesionalUi
         if (draft) iniciarSesion(draft.config,draft);
         else setFlow("config");
       }}
-      initialTab={config?.programSession ? "intervencion" : "info"}
+      initialTab={config?.programSession ? "intervencion" : initialTab}
       onProgramaSesion={(program,session)=>prepararPrescripcion(
         nfProgramSessionConfig(paciente,program,session),
         session.prescription.map(item=>({
@@ -21755,8 +21807,12 @@ export default function App() {
         );
         return <GestionPacientes user={currentUser} onVerPaciente={p => { setSelectedPaciente(p); }} />;
       }
-      if (screen === "sesiones") return <p style={{ color: COLORS.textMuted }}>Historial de sesiones — próximamente</p>;
-      if (screen === "reportes") return <p style={{ color: COLORS.textMuted }}>Reportes — próximamente</p>;
+      if (screen === "sesiones" || screen === "reportes") {
+        return selectedPaciente ? <PerfilPacienteWrapper
+          key={`${screen}:${selectedPaciente.id}`} paciente={selectedPaciente}
+          onVolver={()=>setSelectedPaciente(null)} profesionalUid={currentUser.uid} initialTab={screen}
+        /> : <NFProfessionalPatientSection key={screen} user={currentUser} section={screen} onSelect={setSelectedPaciente}/>;
+      }
     }
 
     // Paciente
