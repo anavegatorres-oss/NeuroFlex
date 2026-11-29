@@ -1113,9 +1113,12 @@ h1,h2,h3,h4,h5,h6{font-family:var(--nf-font)!important;font-weight:700}
 .nf-assessment-interpretation-list>.nf-assessment-interpretation{padding:14px;border:1px solid #E0E8F1;border-radius:12px;background:#fff}
 .nf-assessment-interpretation__title em{padding:4px 8px;border-radius:8px;background:#EEF4F8;color:#38536B}
 .nf-assessment-observation{margin:8px 0 12px!important}
-.nf-assessment-explanation{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0}
-.nf-assessment-explanation>div{min-width:0;background:#F5F8FC;padding:9px 10px;border-radius:8px}
-.nf-assessment-explanation dt{color:#233C56;font-size:max(.72rem,var(--nf-readable-size,0px));font-weight:800}
+.nf-assessment-explanation{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr) minmax(0,1fr);gap:12px;margin:0}
+.nf-assessment-explanation>div{min-width:0;background:var(--nf-explanation-bg,#F5F8FC);border:1px solid var(--nf-explanation-border,#E0E8F1);padding:10px 12px;border-radius:9px}
+.nf-assessment-explanation__function{--nf-explanation-bg:#EFF6FE;--nf-explanation-border:#DBE8F7;--nf-explanation-heading:#244D7D}
+.nf-assessment-explanation__mechanism{--nf-explanation-bg:#F5F1FC;--nf-explanation-border:#E7DEF5;--nf-explanation-heading:#533C77}
+.nf-assessment-explanation__daily{--nf-explanation-bg:#EDF8F5;--nf-explanation-border:#D8EEE7;--nf-explanation-heading:#21594F}
+.nf-assessment-explanation dt{color:var(--nf-explanation-heading,#233C56);font-size:max(.72rem,var(--nf-readable-size,0px));font-weight:800}
 .nf-assessment-explanation dd{margin:4px 0 0;color:#40516A;font-size:max(.7rem,var(--nf-readable-size,0px));line-height:1.45}
 @media screen and (max-width:900px){.nf-assessment-explanation{grid-template-columns:1fr}}
 .nf-assessment-processes{color:#667085!important}
@@ -17811,9 +17814,9 @@ function ReporteEvolucionImprimible({ paciente }) {
                 </div>
                 <p className="nf-assessment-observation"><b>Desempeño en la evaluación.</b> {interpretation.observation}</p>
                 <dl className="nf-assessment-explanation">
-                  <div><dt>Función cognitiva</dt><dd>{interpretation.definition}</dd></div>
-                  {interpretation.neuropsychology && <div><dt>Explicación neuropsicológica</dt><dd>{interpretation.neuropsychology}</dd></div>}
-                  {interpretation.dailyExample && <div><dt>En la vida cotidiana</dt><dd>{interpretation.dailyExample}</dd></div>}
+                  <div className="nf-assessment-explanation__function"><dt>Función cognitiva</dt><dd>{interpretation.definition}</dd></div>
+                  {interpretation.neuropsychology && <div className="nf-assessment-explanation__mechanism"><dt>Explicación neuropsicológica</dt><dd>{interpretation.neuropsychology}</dd></div>}
+                  {interpretation.dailyExample && <div className="nf-assessment-explanation__daily"><dt>En la vida cotidiana</dt><dd>{interpretation.dailyExample}</dd></div>}
                 </dl>
                 {!!interpretation.subcomponents.length&&<p className="nf-assessment-processes"><b>Procesos explorados:</b> {interpretation.subcomponents.join(" · ")}</p>}
               </div>)}
