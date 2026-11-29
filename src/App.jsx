@@ -7055,7 +7055,13 @@ function NFE02Cancellation({ paciente, onDone }) {
     <div>
     <div className={`nf-cancellation-grid${mayor ? ' is-senior' : ''}`}>
       {items.map(it=><button key={it.id} onClick={()=>toggle(it.id)} aria-label={it.symbol === "◌" ? "Círculo punteado" : `Figura ${it.symbol}`} style={{borderRadius:10,border:`2px solid ${selected.includes(it.id)?COLORS.primary:COLORS.border}`,background:selected.includes(it.id)?COLORS.primary+'12':'#fff',fontSize:mayor?'2rem':'1.7rem',fontWeight:800,lineHeight:1}}>{it.symbol === "◌"
-        ? <svg aria-hidden="true" width="1em" height="1em" viewBox="0 0 32 32"><circle cx="16" cy="16" r="11" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeDasharray="0.5 5" /></svg>
+        ? <svg aria-hidden="true" width={mayor ? 36 : 32} height={mayor ? 36 : 32} viewBox="0 0 32 32" style={{display:"block",margin:"auto",maxWidth:"100%"}}>
+            <g fill="#172B4D">
+              {[[16,4],[24.5,7.5],[28,16],[24.5,24.5],[16,28],[7.5,24.5],[4,16],[7.5,7.5]].map(([x,y]) => (
+                <circle key={x + "," + y} cx={x} cy={y} r="2.35"/>
+              ))}
+            </g>
+          </svg>
         : it.symbol}</button>)}
     </div>
     <div style={{display:'flex',justifyContent:'space-between',alignItems:'center',marginTop:6,gap:10}}>
