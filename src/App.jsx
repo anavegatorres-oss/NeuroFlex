@@ -1432,7 +1432,20 @@ const NF_STIMULUS_OBJECTS = {
   magnet:"Imán",accordion:"Acordeón",sun:"Sol"
 };
 
+const NF_OBJECT_PNGS = {
+  umbrella: "/neuroflex-assets/stimuli/objects/umbrella.png",
+  key: "/neuroflex-assets/stimuli/objects/key.png",
+  anchor: "/neuroflex-assets/stimuli/objects/anchor.png",
+};
+
+function NFObjectPng({src, size, label}) {
+  return <img src={src} alt={label} width={size} height={size} draggable={false}
+    style={{display:"block",objectFit:"contain",margin:"0 auto"}}/>;
+}
+
 function NFStimulusObject({kind,size=58,stroke="#12265A",accent="#2A9D8F",label=null}) {
+  const png=NF_OBJECT_PNGS[kind];
+  if(png) return <NFObjectPng src={png} size={size} label={label||NF_STIMULUS_OBJECTS[kind]}/>;
   const c={fill:"none",stroke,strokeWidth:2.15,strokeLinecap:"round",strokeLinejoin:"round"};
   const a={...c,stroke:accent};
   const style={width:size,height:size,display:"block"};
@@ -1458,8 +1471,6 @@ function NFStimulusObject({kind,size=58,stroke="#12265A",accent="#2A9D8F",label=
     if(kind==="apple")return <><path d="M24 17c-7-5-16 0-15 10 1 12 9 18 15 14 6 4 14-2 15-14 1-10-8-15-15-10Z" {...c}/><path d="M24 17c0-6 4-9 8-10M25 12c-5-5-9-3-10 1" {...a}/></>;
     if(kind==="scissors")return <><circle cx="13" cy="34" r="6" {...c}/><circle cx="13" cy="18" r="6" {...c}/><path d="m18 22 25 19M18 30 43 9" {...c}/></>;
     if(kind==="moon")return <path d="M33 8c-14 3-17 22-5 30 5 3 11 3 16 0-16 0-19-22-11-30Z" {...c}/>;
-    if(kind==="key")return <><circle cx="15" cy="24" r="8" {...c}/><path d="m22 29 20 14M32 36l5-6M38 40l5-6" {...c}/></>;
-    if(kind==="umbrella")return <><path d="M6 25c7-17 29-17 36 0-4-3-8-3-12 0-4-3-8-3-12 0-4-3-8-3-12 0Z" {...c}/><path d="M24 25v14c0 7 9 7 9 1" {...c}/></>;
     if(kind==="ball")return <><circle cx="24" cy="26" r="17" {...c}/><path d="m24 9 6 9-4 8H15l-4-8 6-7M26 26l9 7M15 26l-8 6M30 18l9-3" {...c}/></>;
     if(kind==="puzzle")return <path d="M10 12h10c-2-6 8-6 6 0h12v11c6-2 6 8 0 6v11H27c2 6-8 6-6 0H10V29c-6 2-6-8 0-6Z" {...c}/>;
     if(kind==="lemon")return <><path d="M12 30c6-16 20-20 28-12-2 15-15 23-28 12Z" {...c}/><path d="M35 16c3-4 6-5 9-4" {...a}/></>;
@@ -1467,7 +1478,6 @@ function NFStimulusObject({kind,size=58,stroke="#12265A",accent="#2A9D8F",label=
     if(kind==="gift")return <><path d="M8 22h32v22H8zM6 16h36v8H6zM24 16v28" {...c}/><path d="M24 16c-10 0-11-9-5-9 4 0 5 5 5 9Zm0 0c10 0 11-9 5-9-4 0-5 5-5 9Z" {...a}/></>;
     if(kind==="cactus")return <><path d="M20 43V16c0-5 8-5 8 0v27M20 27h-5c-4 0-4-7-4-10M28 31h5c4 0 4-7 4-10M14 43h20" {...c}/></>;
     if(kind==="thermometer")return <><path d="M21 12a5 5 0 0 1 10 0v20a9 9 0 1 1-10 0Z" {...c}/><path d="M26 17v19" {...a}/></>;
-    if(kind==="anchor")return <><circle cx="24" cy="10" r="5" {...c}/><path d="M24 15v25M14 23h20M8 31c2 9 8 13 16 13s14-4 16-13M8 31l-4 3M40 31l4 3" {...c}/></>;
     if(kind==="violin")return <><path d="M24 14c-6 3-7 8-3 12-6 4-5 13 3 16 8-3 9-12 3-16 4-4 3-9-3-12Z" {...c}/><path d="M24 6v36M21 8h6M20 34h8" {...c}/></>;
     if(kind==="otter")return <><ellipse cx="24" cy="29" rx="13" ry="12" {...c}/><circle cx="24" cy="17" r="9" {...c}/><path d="M17 12 13 8M31 12l4-4M20 17h.01M28 17h.01M21 21c2 2 4 2 6 0M13 32 7 38M35 32l6 6" {...c}/></>;
     if(kind==="magnet")return <><path d="M13 10v20c0 15 22 15 22 0V10h-8v20c0 5-6 5-6 0V10Z" {...c}/><path d="M13 17h8M27 17h8" {...a}/></>;
@@ -2082,7 +2092,7 @@ const ASSESSMENT_TASKS_V2 = {
     limitations: ["Necesita integrarse longitudinalmente dentro de la batería."],
   },
   "NF-E12": {
-    id: "NF-E12", name: "¿Qué es?", version: "2.0",
+    id: "NF-E12", name: "¿Qué es?", version: "2.1",
     primaryDomain: "lenguaje", secondaryDomains: ["gnosias"],
     processes: ["denominacion","acceso_lexico"],
     conceptualReferences: ["Boston Naming / paradigmas de denominación"],
@@ -2091,7 +2101,7 @@ const ASSESSMENT_TASKS_V2 = {
     modes: ["adulto","adulto_mayor","rehabilitacion"],
     reuseExerciseIds: ["naming"],
     implementationStatus: "reuse_candidate",
-    scoringNote: "Usar dibujos vectoriales originales NeuroFlex con apariencia estable entre dispositivos y registrar latencia cuando sea fiable.",
+    scoringNote: "Usar los estímulos visuales de NeuroFlex con apariencia estable entre dispositivos y registrar latencia cuando sea fiable.",
     allowedInterpretations: ["acceso léxico y denominación observados"],
     limitations: ["No usar imágenes ni puntuaciones de pruebas de denominación comerciales; la claridad y familiaridad de los dibujos requiere validación empírica."],
   },
@@ -7836,29 +7846,16 @@ function EvaluationV2Phase35Block({ paciente, onExit }) {
 
 // ─── FASE 36 · NF-E12–NF-E17 · LENGUAJE Y RAZONAMIENTO ─────────────────────
 function NFNamingObject({ kind, size = 150 }) {
+  const png=NF_OBJECT_PNGS[kind];
+  if(png) return <NFObjectPng src={png} size={size} label="Objeto para denominar"/>;
   const stroke=COLORS.primary;
   const common={fill:"none",stroke,strokeWidth:5,strokeLinecap:"round",strokeLinejoin:"round"};
   const style={display:"block",width:size,height:size,margin:"0 auto"};
-
-  if(kind==="umbrella") return <svg viewBox="0 0 160 160" style={style} role="img" aria-label="Objeto para denominar">
-    <path d="M25 75 Q80 25 135 75 Q122 65 108 75 Q94 65 80 75 Q66 65 52 75 Q38 65 25 75 Z" {...common}/>
-    <path d="M80 75 V125 Q80 142 95 142 Q107 142 107 130" {...common}/>
-  </svg>;
-
-  if(kind==="anchor") return <svg viewBox="0 0 160 160" style={style} role="img" aria-label="Objeto para denominar">
-    <circle cx="80" cy="28" r="12" {...common}/>
-    <path d="M80 40 V120 M52 66 H108 M34 100 Q42 130 80 136 Q118 130 126 100 M34 100 L22 94 M126 100 L138 94" {...common}/>
-  </svg>;
 
   if(kind==="bell") return <svg viewBox="0 0 160 160" style={style} role="img" aria-label="Objeto para denominar">
     <path d="M48 104 H112 Q104 92 104 66 Q104 40 80 40 Q56 40 56 66 Q56 92 48 104 Z" {...common}/>
     <path d="M67 112 Q80 130 93 112" {...common}/>
     <path d="M75 35 Q80 25 85 35" {...common}/>
-  </svg>;
-
-  if(kind==="key") return <svg viewBox="0 0 160 160" style={style} role="img" aria-label="Objeto para denominar">
-    <circle cx="48" cy="70" r="24" {...common}/>
-    <path d="M68 82 L125 125 M102 102 L118 86 M116 116 L132 100" {...common}/>
   </svg>;
 
   if(kind==="compass") return <svg viewBox="0 0 160 160" style={style} role="img" aria-label="Objeto para denominar">
@@ -7921,9 +7918,9 @@ function NFE12Naming({ paciente, onDone }) {
         meanResponseMs:meanNum(rs.map(r=>r.rt)),
         medianResponseMs:medianNum(rs.map(r=>r.rt)),
         responseVariabilityMs:sdNum(rs.map(r=>r.rt)),
-        taskVersionAdministered:"NF-E12-2.0"
+        taskVersionAdministered:"NF-E12-2.1"
       },{
-        notes:"Versión 2.0 con ocho dibujos vectoriales originales NeuroFlex. La apariencia no depende de emojis o pictogramas del sistema operativo. Las respuestas se comparan con términos aceptados predefinidos y la interpretación sigue siendo descriptiva."
+        notes:"Versión 2.1 con ocho estímulos NeuroFlex en PNG y SVG. La apariencia no depende de emojis o pictogramas del sistema operativo. Las respuestas se comparan con términos aceptados predefinidos y la interpretación sigue siendo descriptiva."
       }));
       return;
     }
@@ -7932,7 +7929,7 @@ function NFE12Naming({ paciente, onDone }) {
     started.current=Date.now();
   };
 
-  return <AssessmentTaskShell taskId="NF-E12" paciente={paciente} note="Versión 2.0: dibujos vectoriales originales NeuroFlex. No utiliza láminas del Boston Naming Test ni pictogramas dependientes del dispositivo.">
+  return <AssessmentTaskShell taskId="NF-E12" paciente={paciente} note="Versión 2.1 con estímulos visuales NeuroFlex. No utiliza láminas del Boston Naming Test ni pictogramas dependientes del dispositivo.">
     <div style={{textAlign:"center"}}>
       <p style={{fontWeight:700}}>Escribe el nombre del objeto.</p>
       <div style={{
