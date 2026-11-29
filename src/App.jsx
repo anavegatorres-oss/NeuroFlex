@@ -68,7 +68,10 @@ const baseStyles = `
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
   html { background: ${COLORS.bg}; }
   body { font-family: 'Manrope', sans-serif; background: ${COLORS.bg}; color: ${COLORS.textPrimary}; line-height: 1.5; }
-  input, button, textarea, select { font-family: inherit; }
+  #root { text-transform: uppercase; }
+  input, button, textarea, select { font-family: inherit; text-transform: inherit; }
+  input:not([type="button"]):not([type="submit"]), textarea, pre, code { text-transform: none; }
+  input::placeholder, textarea::placeholder { text-transform: uppercase; }
   button { cursor: pointer; min-height: 44px; }
   button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid ${COLORS.primaryLight}55; outline-offset: 2px; }
   @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; } }
@@ -321,6 +324,10 @@ const baseStyles = `
 .nf-eval-task-card,.nf-exercise-card{border:1px solid #DCE5E3!important;box-shadow:0 8px 28px rgba(36,59,83,.045)!important}
 .nf-eval-admin-note{display:flex;align-items:flex-start;gap:8px;background:#F7F9F8;border:1px solid #DCE5E3;border-radius:10px;padding:11px 13px;font-size:max(.76rem, var(--nf-readable-size, 0px));color:#64747A;line-height:1.55;margin-bottom:22px}
 .nf-protected-stimulus-zone{position:relative;background:#fff!important;color:#263238;isolation:isolate;font-size:1rem;line-height:1.6}.nf-protected-stimulus-zone>p:first-child{font-size:1.02rem;line-height:1.55;margin-bottom:22px}.nf-evaluation-focus.is-senior .nf-protected-stimulus-zone{font-size:1.08rem}.nf-evaluation-focus.is-senior .nf-protected-stimulus-zone>p:first-child{font-size:1.16rem}.nf-evaluation-focus button{line-height:1.35}
+.nf-question-audio{display:flex;justify-content:flex-end;margin:12px 0 16px}
+.nf-question-text{font-size:var(--nf-activity-text, 1rem);font-weight:700;line-height:1.6}
+.nf-text-options{margin-top:18px;gap:14px}
+.nf-text-options > button{min-height:56px;font-size:var(--nf-activity-text, 1rem);line-height:1.35;overflow-wrap:anywhere}
 .nf-protected-stimulus-zone:before,.nf-protected-stimulus-zone:after{display:none!important;content:none!important}
 .nf-eval-intro-card{position:relative;overflow:hidden;border:1px solid #DCE5E3!important;box-shadow:0 12px 36px rgba(36,59,83,.07)!important}
 .nf-eval-intro-card:before{content:"";position:absolute;width:180px;height:180px;right:-70px;top:-80px;border-radius:50%;background:radial-gradient(circle,rgba(114,103,168,.09),transparent 70%);pointer-events:none}
@@ -4805,7 +4812,7 @@ const EX_ADULTO = {
               minHeight:M?72:64,padding:12,borderRadius:12,
               border:`2px solid ${!sel?COLORS.border:opt.toLowerCase()===item.answer.toLowerCase()?COLORS.success:sel===opt?COLORS.error:COLORS.border}`,
               background:!sel?"#fff":opt.toLowerCase()===item.answer.toLowerCase()?COLORS.success+"0D":sel===opt?COLORS.error+"0D":"#fff",
-              fontFamily:"inherit",fontSize:M?"1.05rem":"var(--nf-activity-text, .9rem)",fontWeight:800,cursor:"pointer",textTransform:"capitalize"
+              fontFamily:"inherit",fontSize:M?"1.05rem":"var(--nf-activity-text, .9rem)",fontWeight:800,cursor:"pointer",textTransform:"uppercase"
             }}>{opt}</button>)}
           </div>
         </div>;
@@ -7993,11 +8000,11 @@ function NFE13SemanticRelations({ paciente, onDone }) {
   return <AssessmentTaskShell taskId="NF-E13" paciente={paciente} note="Versión 2.0: relaciones semánticas y analogías originales NeuroFlex con posición de respuesta correcta distribuida; no reproduce reactivos WAIS.">
     <div>
       <p style={{fontSize:"var(--nf-activity-meta, .74rem)",color:"var(--nf-activity-muted, "+COLORS.textMuted+")"}}>Ítem {idx+1}/{items.length}</p>
-      <div style={{display:"flex",justifyContent:"flex-end",marginBottom:8}}>
+      <div className="nf-question-audio">
         <NFAudioReadButton text={`${items[idx].q} Opciones: ${items[idx].opts.join(", ")}.`} label="Escuchar pregunta" mayor={esModoMayor(paciente)}/>
       </div>
-      <p style={{fontWeight:700,lineHeight:1.6}}>{items[idx].q}</p>
-      <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(170px,1fr))",gap:9}}>
+      <p className="nf-question-text">{items[idx].q}</p>
+    <div className="nf-text-options" style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(min(100%, 180px), 1fr))"}}>
         {items[idx].opts.map((o,i)=><button key={o} onClick={()=>pick(i)} style={{padding:13,borderRadius:10,border:`1px solid ${COLORS.border}`,background:"#fff",fontWeight:650,cursor:"pointer"}}>{o}</button>)}
       </div>
     </div>
@@ -8164,11 +8171,11 @@ function NFE16Similarities({ paciente, onDone }) {
   };
   return <AssessmentTaskShell taskId="NF-E16" paciente={paciente} note="Versión 2.0: conceptos originales con alternativas balanceadas por posición. No reproduce reactivos ni criterios WAIS.">
     <p style={{fontSize:"var(--nf-activity-meta, .74rem)",color:"var(--nf-activity-muted, "+COLORS.textMuted+")"}}>Concepto {idx+1}/{items.length}</p>
-    <div style={{display:"flex",justifyContent:"flex-end",marginBottom:8}}>
+    <div className="nf-question-audio">
       <NFAudioReadButton text={`${items[idx].q} Opciones: ${items[idx].opts.join(", ")}.`} label="Escuchar pregunta" mayor={esModoMayor(paciente)}/>
     </div>
-    <p style={{fontWeight:700,lineHeight:1.6}}>{items[idx].q}</p>
-    <div style={{display:"flex",flexDirection:"column",gap:8}}>
+    <p className="nf-question-text">{items[idx].q}</p>
+    <div className="nf-text-options" style={{display:"flex",flexDirection:"column"}}>
       {items[idx].opts.map((o,i)=><button key={i} onClick={()=>pick(i)} style={{padding:"12px 14px",borderRadius:10,border:`1px solid ${COLORS.border}`,background:"#fff",textAlign:"left",fontWeight:620}}>{o}</button>)}
     </div>
   </AssessmentTaskShell>;
@@ -8204,11 +8211,11 @@ function NFE17Logic({ paciente, onDone }) {
   };
   return <AssessmentTaskShell taskId="NF-E17" paciente={paciente} note="Versión 2.0: problemas originales NeuroFlex con posición correcta distribuida. El rendimiento se describe por tipo de razonamiento y no como una medida global de inteligencia.">
     <Badge label={items[idx].type.toUpperCase()} color={COLORS.primary}/>
-    <div style={{display:"flex",justifyContent:"flex-end",margin:"8px 0"}}>
+    <div className="nf-question-audio">
       <NFAudioReadButton text={`${items[idx].q} Opciones: ${items[idx].opts.join(", ")}.`} label="Escuchar pregunta" mayor={esModoMayor(paciente)}/>
     </div>
-    <p style={{fontWeight:700,lineHeight:1.65,marginTop:15}}>{items[idx].q}</p>
-    <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(150px,1fr))",gap:8}}>
+    <p className="nf-question-text">{items[idx].q}</p>
+    <div className="nf-text-options" style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(min(100%, 180px), 1fr))"}}>
       {items[idx].opts.map((o,i)=><button key={i} onClick={()=>pick(i)} style={{padding:12,borderRadius:10,border:`1px solid ${COLORS.border}`,background:"#fff",fontWeight:650}}>{o}</button>)}
     </div>
   </AssessmentTaskShell>;
@@ -8952,10 +8959,11 @@ function NFE31SocialCognition({ paciente, onDone }) {
   const [idx,setIdx]=useState(0);const rec=useRef([]);const trial=useRef(Date.now());
   const pick=(i)=>{rec.current.push({ok:i===items[idx].a,rt:Date.now()-trial.current});if(idx+1>=items.length){const correct=rec.current.filter(x=>x.ok).length;onDone(nfTaskResult("NF-E31",{precision:pctSafe(correct,items.length),correct,total:items.length,errors:items.length-correct,meanResponseMs:meanNum(rec.current.map(x=>x.rt)),taskVersionAdministered:"NF-E31-1.0"}))}else{setIdx(x=>x+1);trial.current=Date.now()}};
   return <AssessmentTaskShell taskId="NF-E31" paciente={paciente}>
-    <div style={{display:"flex",justifyContent:"flex-end",marginBottom:8}}>
+    <div className="nf-question-audio">
       <NFAudioReadButton text={`${items[idx].q} Opciones: ${items[idx].opts.join(", ")}.`} label="Escuchar situación" mayor={esModoMayor(paciente)}/>
     </div>
-    <p style={{fontWeight:700,lineHeight:1.6}}>{items[idx].q}</p><div style={{display:"grid",gap:9}}>{items[idx].opts.map((o,i)=><button key={o} onClick={()=>pick(i)} style={{padding:13,borderRadius:10,border:`1px solid ${COLORS.border}`,background:"#fff",textAlign:"left"}}>{o}</button>)}</div></AssessmentTaskShell>;
+    <p className="nf-question-text">{items[idx].q}</p>
+    <div className="nf-text-options" style={{display:"grid"}}>{items[idx].opts.map((o,i)=><button key={o} onClick={()=>pick(i)} style={{padding:13,borderRadius:10,border:`1px solid ${COLORS.border}`,background:"#fff",textAlign:"left"}}>{o}</button>)}</div></AssessmentTaskShell>;
 }
 
 function NFE32Metacognition({ paciente, onDone }) {
@@ -18891,8 +18899,8 @@ function PrescriptionReview({ paciente, config, prescriptionInit, onStart, onBac
                         {meta?.subcomponente || "Subcomponente no especificado"}
                       </div>
                       <div style={{display:"flex",gap:6,flexWrap:"wrap",marginTop:7}}>
-                        <span style={{padding:"3px 7px",borderRadius:999,background:COLORS.primary+"0A",color:COLORS.primary,fontSize:"var(--nf-activity-meta, .62rem)",fontWeight:800,textTransform:"capitalize"}}>{item.sessionRole==="complementario"?"complemento":item.sessionRole}</span>
-                        <span style={{padding:"3px 7px",borderRadius:999,background:COLORS.bg,color:"var(--nf-activity-muted, "+COLORS.textMuted+")",fontSize:"var(--nf-activity-meta, .62rem)",fontWeight:700,textTransform:"capitalize"}}>{nfSessionVarietyProfile(item.exId).modality.replaceAll("_"," ")}</span>
+                        <span style={{padding:"3px 7px",borderRadius:999,background:COLORS.primary+"0A",color:COLORS.primary,fontSize:"var(--nf-activity-meta, .62rem)",fontWeight:800,textTransform:"uppercase"}}>{item.sessionRole==="complementario"?"complemento":item.sessionRole}</span>
+                        <span style={{padding:"3px 7px",borderRadius:999,background:COLORS.bg,color:"var(--nf-activity-muted, "+COLORS.textMuted+")",fontSize:"var(--nf-activity-meta, .62rem)",fontWeight:700,textTransform:"uppercase"}}>{nfSessionVarietyProfile(item.exId).modality.replaceAll("_"," ")}</span>
                         <span style={{padding:"3px 7px",borderRadius:999,background:COLORS.bg,color:"var(--nf-activity-muted, "+COLORS.textMuted+")",fontSize:"var(--nf-activity-meta, .62rem)",fontWeight:700}}>{nfSessionVarietyProfile(item.exId).mechanic.replaceAll("_"," ")}</span>
                         <span style={{padding:"3px 7px",borderRadius:999,background:nfF64CurveLabel(nfF64EffectiveLoad(item)).tone+"12",color:nfF64CurveLabel(nfF64EffectiveLoad(item)).tone,fontSize:"var(--nf-activity-meta, .62rem)",fontWeight:800}}>{nfF64CurveLabel(nfF64EffectiveLoad(item)).label} · {nfF64EffectiveLoad(item).toFixed(1)}</span>
                       </div>
@@ -18950,7 +18958,7 @@ function PrescriptionReview({ paciente, config, prescriptionInit, onStart, onBac
               <div title={`Carga ${row.load}`} style={{width:"72%",maxWidth:46,minWidth:22,height:`${Math.max(22,Math.min(76,row.load/5*76))}px`,borderRadius:"8px 8px 4px 4px",background:info.tone+"22",border:`1px solid ${info.tone}55`}}/>
             </div>
             <div style={{fontSize:"var(--nf-activity-meta, .65rem)",fontWeight:850,color:COLORS.textSecond,marginTop:5}}>{i+1}</div>
-            <div style={{fontSize:"var(--nf-activity-meta, .57rem)",color:"var(--nf-activity-muted, "+COLORS.textMuted+")",textTransform:"capitalize"}}>{row.role==="complementario"?"complemento":row.role}</div>
+            <div style={{fontSize:"var(--nf-activity-meta, .57rem)",color:"var(--nf-activity-muted, "+COLORS.textMuted+")",textTransform:"uppercase"}}>{row.role==="complementario"?"complemento":row.role}</div>
             <div style={{fontSize:"var(--nf-activity-meta, .59rem)",fontWeight:800,color:info.tone}}>{row.load.toFixed(1)}</div>
           </div>})}
         </div>
@@ -20905,7 +20913,7 @@ function ContenidoSesionActiva({ paciente, config, sesionNum, onFinalizar, onCan
             <span style={{ fontSize: mayor ? "var(--nf-activity-text, .95rem)" : "var(--nf-activity-text, .78rem)", color:"var(--nf-activity-muted, "+COLORS.textMuted+")" }}>Ejercicio {cur + 1} de {queue.length}</span>
             <div style={{fontWeight:650,fontSize:mayor?"1.2rem":"1rem",color:COLORS.textPrimary,marginTop:2}}>{curItem?.ex?.nombre}</div>
             <div style={{display:"flex",gap:6,flexWrap:"wrap",marginTop:5}}>
-              {curItem?.sessionRole&&<span style={{fontSize:mayor?"var(--nf-activity-meta, .72rem)":"var(--nf-activity-meta, .62rem)",fontWeight:800,color:COLORS.primary,textTransform:"capitalize"}}>{curItem.sessionRole==="complementario"?"complemento":curItem.sessionRole}</span>}
+              {curItem?.sessionRole&&<span style={{fontSize:mayor?"var(--nf-activity-meta, .72rem)":"var(--nf-activity-meta, .62rem)",fontWeight:800,color:COLORS.primary,textTransform:"uppercase"}}>{curItem.sessionRole==="complementario"?"complemento":curItem.sessionRole}</span>}
               <span style={{fontSize:mayor?"var(--nf-activity-meta, .72rem)":"var(--nf-activity-meta, .62rem)",fontWeight:750,color:nfF64CurveLabel(nfF64EffectiveLoad({exId:curItem?.ex?.id,adaptiveLevel:curItem?.adaptiveLevel})).tone}}>{nfF64CurveLabel(nfF64EffectiveLoad({exId:curItem?.ex?.id,adaptiveLevel:curItem?.adaptiveLevel})).label}</span>
             </div>
           </div>
