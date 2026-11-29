@@ -273,7 +273,24 @@ const baseStyles = `
 .nf-sidebar-brand img{max-width:205px!important;width:100%;height:auto;display:block}
 
 /* Clinical Calm + Cognitive Energy */
-.nf-profile-tabs{display:flex;gap:5px;margin-bottom:22px;background:#fff;padding:5px;border-radius:15px;border:1px solid #DCE5E3;width:fit-content;max-width:100%;overflow-x:auto;box-shadow:0 4px 16px rgba(36,59,83,.035)}
+.nf-patient-nav{background:#fff;border:1px solid #DCE5E3;border-radius:16px;padding:8px 12px;margin-bottom:20px}
+.nf-patient-nav__row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+@media(max-width:700px){.nf-patient-nav__row{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.nf-patient-nav__row+.nf-patient-nav__row{border-top:1px solid #E4ECF1;margin-top:5px;padding-top:5px}
+.nf-patient-nav .nf-profile-tab{text-align:left;white-space:normal}
+.nf-patient-nav .nf-profile-tab__icon{flex-shrink:0}
+.nf-patient-content{min-width:0}
+.nf-patient-history{display:grid;gap:24px}
+.nf-patient-treatment-title{margin:0 0 12px;font-size:1.45rem}
+.nf-v2-patient-profile-head__row{flex-wrap:wrap;gap:14px}
+.nf-clinical-status.nf-patient-header-status{margin:14px 0 0;padding:10px 12px}
+.nf-patient-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.nf-patient-program-areas{display:grid;gap:12px;margin:0 0 16px}
+.nf-patient-program-areas dt{font-weight:650;margin-bottom:5px}
+.nf-patient-program-areas dd{margin:0;display:flex;gap:7px;flex-wrap:wrap}
+.nf-patient-program-actions{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+
+
 .nf-profile-tab{position:relative;display:inline-flex;align-items:center;gap:8px;padding:8px 13px;border-radius:11px;border:0;background:transparent;color:#52646A;font:inherit;font-size:max(.79rem, var(--nf-readable-size, 0px));cursor:pointer;white-space:nowrap;transition:transform .15s ease,background .15s ease,color .15s ease}
 .nf-profile-tab__icon{width:29px;height:29px;border-radius:9px;display:flex;align-items:center;justify-content:center;background:#F2F7F6;color:#287F83;transition:inherit}
 .nf-profile-tab[data-accent="1"] .nf-profile-tab__icon{background:#F1EFF8;color:#7267A8}
@@ -1287,8 +1304,8 @@ const BtnPrimary = ({ children, onClick, disabled, style = {} }) => (
 );
 
 // Botón secundario
-const BtnSecondary = ({ children, onClick, style = {} }) => (
-  <button onClick={onClick} style={{
+const BtnSecondary = ({ children, onClick, style = {}, ...buttonProps }) => (
+  <button {...buttonProps} onClick={onClick} style={{
     background: COLORS.white, color: COLORS.primaryDark,
     border: `1.5px solid ${COLORS.borderDark}`, borderRadius: 13,
     minHeight: 48, padding: "11px 24px", fontWeight: 700, fontSize: "1rem",
@@ -14911,8 +14928,7 @@ function buildSessionPdfLines(paciente, sesion) {
 // ─── UX CLÍNICA Y SIMPLIFICACIÓN ───────────────────────────────────────────────
 const PROFILE_TAB_INFO = {
   info:{icon:"person",help:"Datos generales y estado actual."},
-  datos:{icon:"info",help:"Identificación, contacto y motivo de consulta."},
-  hc:{icon:"clinical",help:"Antecedentes e información clínica registrada."},
+  hc:{icon:"clinical",help:"Datos del paciente, antecedentes e información clínica registrada."},
   "perfil-cognitivo":{icon:"brain",help:"Desempeño observado en la evaluación."},
   intervencion:{icon:"plan",help:"Objetivos, prioridades y revisión del plan."},
   sesiones:{icon:"session",help:"Historial de sesiones realizadas."},
@@ -14920,7 +14936,7 @@ const PROFILE_TAB_INFO = {
   reportes:{icon:"report",help:"Reportes de sesión y evolución."},
 };
 
-function ClinicalStatusBanner({paciente,onGo,onSession}) {
+function ClinicalStatusBanner({paciente,onGo}) {
   const hasEval=!!getActiveEvaluation(paciente);
   const hasPlan=!!paciente?.interventionPlan;
   const active=(paciente?.interventionPlan?.areas||[]).filter(a=>a.estado==="objetivo"||a.estado==="seguimiento");
@@ -14928,9 +14944,9 @@ function ClinicalStatusBanner({paciente,onGo,onSession}) {
   let icon="brain",title="Evaluación pendiente",detail="Realiza la evaluación para construir el perfil cognitivo.",action,fn;
   if(hasEval&&!hasPlan){icon="plan";title="Evaluación completada";detail="El siguiente paso es definir los objetivos del plan de intervención.";action="Crear plan";fn=()=>onGo?.("intervencion");}
   else if(hasEval&&hasPlan&&active.length===0){icon="settings";title="Plan sin objetivos activos";detail="Revisa el plan antes de utilizar el modo automático.";action="Revisar plan";fn=()=>onGo?.("intervencion");}
-  else if(hasEval&&active.length>0&&sessions===0){icon="next";title="Listo para intervenir";detail=`${active.length} área(s) activa(s). Puedes preparar la primera sesión.`;action="Configurar sesión";fn=onSession;}
+  else if(hasEval&&active.length>0&&sessions===0){icon="next";title="Listo para intervenir";detail=`${active.length} área(s) activa(s). Puedes preparar la primera sesión.`;}
   else if(sessions>0){icon="followup";title="Seguimiento en curso";detail=`${sessions} sesión(es) registrada(s). Revisa la evolución o continúa la intervención.`;action="Ver progreso";fn=()=>onGo?.("progreso");}
-  return <div className="nf-clinical-status">
+  return <div className="nf-clinical-status nf-patient-header-status">
     <div className="nf-clinical-status__content"><span className="nf-clinical-status__icon"><NFLineIcon name={icon} size={20}/></span><div><div className="nf-clinical-status__title">{title}</div><div className="nf-clinical-status__detail">{detail}</div></div></div>
     {action && <BtnSecondary onClick={fn} style={{fontSize:"max(.76rem, var(--nf-readable-size, 0px))",whiteSpace:"nowrap"}}>{action}</BtnSecondary>}
   </div>;
@@ -16798,12 +16814,14 @@ function NFSessionProgram({paciente,onUpdate,onStart}) {
     .map(area => area.id);
   const [primary,setPrimary] = useState(saved?.primary || suggested[0] || "");
   const [secondary,setSecondary] = useState(saved?.secondary || suggested.slice(1,3));
+  const [editingAreas,setEditingAreas] = useState(false);
   const [saving,setSaving] = useState(false);
   const [error,setError] = useState("");
   const completed = new Set((paciente.sesiones || [])
     .filter(session => saved && session.programSession?.programId === saved.id)
     .map(session => session.programSession.number));
-  const complementary = secondary.filter(id => id !== primary);
+  const displayedPrimary = saved?.primary || primary;
+  const complementary = (saved?.secondary || secondary).filter(id => id !== displayedPrimary);
   const proposal = useMemo(()=>{
     const program = saved || {primary,sessions:primary ? Array.from({length:NF_PROGRAM_SESSION_COUNT},(_,index)=>({
       number:index+1,minutes:NF_PROGRAM_SESSION_MINUTES,areas:[primary,...secondary.filter(id=>id!==primary)],
@@ -16853,12 +16871,22 @@ function NFSessionProgram({paciente,onUpdate,onStart}) {
         Revisar sesión {next.number}
       </BtnPrimary>}
     </div>
-    {saved ? <>
-      <div className="nf-program-progress"><ProgressBar value={completed.size/15*100} color={COLORS.accent}/></div>
-      <p><strong>Área principal:</strong> {DOMINIOS_ADULTO[saved.primary]?.label}</p>
-      {!!saved.secondary.length && <p><strong>Complementarias:</strong> {saved.secondary.map(id=>DOMINIOS_ADULTO[id]?.label).join(", ")}</p>}
-      {next && paciente.supervisedSessionDraft && <p>Retoma la sesión pendiente antes de iniciar otra.</p>}
-    </> : <>
+    {saved && <div className="nf-program-progress"><ProgressBar value={completed.size/15*100} color={COLORS.accent}/></div>}
+    <dl className="nf-patient-program-areas">
+      <div>
+        <dt>Área principal</dt>
+        <dd>{displayedPrimary ? <Badge label={DOMINIOS_ADULTO[displayedPrimary]?.label} color={COLORS.cognitive}/> : "Por seleccionar"}</dd>
+      </div>
+      <div>
+        <dt>Áreas complementarias</dt>
+        <dd>{complementary.length ? complementary.map(id => (
+          <Badge key={id} label={DOMINIOS_ADULTO[id]?.label} color={COLORS.success}/>
+        )) : "Sin áreas complementarias"}</dd>
+      </div>
+    </dl>
+    {next && paciente.supervisedSessionDraft && <p>Retoma la sesión pendiente antes de iniciar otra.</p>}
+    {!saved && <>
+      {editingAreas && <>
       <NFDropdown label="Área principal" value={primary} onChange={e=>setPrimary(e.target.value)}>
         <option value="">Selecciona el área principal</option>
         {domains.map(id=><option value={id} key={id}>{DOMINIOS_ADULTO[id].label}</option>)}
@@ -16873,7 +16901,13 @@ function NFSessionProgram({paciente,onUpdate,onStart}) {
           </label>)}
         </div>
       </fieldset>
-      <BtnPrimary disabled={!primary || saving} onClick={save}>{saving?"Guardando…":"Guardar las 15 sesiones"}</BtnPrimary>
+      </>}
+      <div className="nf-patient-program-actions">
+        <BtnSecondary onClick={() => setEditingAreas(open => !open)}>
+          {editingAreas ? "Cerrar edición" : "Editar áreas"}
+        </BtnSecondary>
+        <BtnPrimary disabled={!primary || saving} onClick={save}>{saving ? "Guardando…" : "Guardar programa"}</BtnPrimary>
+      </div>
     </>}
     {!!proposal.length && <div className="nf-program-grid">
       {proposal.map(session=>{
@@ -16898,21 +16932,25 @@ function PerfilPaciente({ paciente: pacienteInit, onVolver, profesionalUid, onIn
   const [paciente, setPaciente] = useState(pacienteInit);
   useEffect(() => { setPaciente(pacienteInit); }, [pacienteInit]);
   const setPac = (p) => { setPaciente(p); onPacienteUpdate?.(p); };
-  const [tab, setTab] = useState(initialTab==="retomar-evaluacion" ? "perfil-cognitivo" : initialTab);
+  const [tab, setTab] = useState(initialTab === "datos" ? "hc" : initialTab === "retomar-evaluacion" ? "perfil-cognitivo" : initialTab);
   const [showEval, setShowEval] = useState(initialTab==="retomar-evaluacion" && pacienteInit.evaluationDraft?.assessmentMode==="full");
   const savingEvaluation = useRef(false);
   const [reportSessionNumber, setReportSessionNumber] = useState(null);
-  const TABS = [
-    { id: "info", label: "Resumen clínico" },
-    { id: "datos", label: "Información" },
-    { id: "hc", label: "Historia clínica" },
-    { id: "perfil-cognitivo", label: "Perfil cognitivo" },
-    { id: "intervencion", label: "Intervención" },
-    { id: "sesiones", label: "Sesiones" },
-    { id: "progreso", label: "Progreso" },
-    { id: "reportes", label: "Reportes" },
-    { id: "portal", label: "Acceso domiciliario" },
+  const menuRows = [
+    [
+      { id: "info", label: "Resumen clínico" },
+      { id: "hc", label: "Historia clínica" },
+      { id: "perfil-cognitivo", label: "Perfil cognitivo" },
+    ],
+    [
+      { id: "intervencion", label: "Intervención" },
+      { id: "sesiones", label: "Sesiones" },
+      { id: "progreso", label: "Progreso" },
+      { id: "reportes", label: "Reportes" },
+    ],
   ];
+  const hasEvaluation = !!getActiveEvaluation(paciente);
+  const accessLabel = paciente.portalUid ? "Gestionar acceso" : "Crear acceso del paciente";
 
   const portalView = tab === "portal" ? <NFPortalProfessional paciente={paciente} profesionalUid={profesionalUid} onUpdate={setPac}/> : null;
 
@@ -16998,19 +17036,27 @@ function PerfilPaciente({ paciente: pacienteInit, onVolver, profesionalUid, onIn
       <Card className="nf-v2-patient-profile-head" style={{ marginBottom: 22, padding: "20px 24px" }}>
         <div className="nf-v2-patient-profile-head__row" style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
           <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
-            <button onClick={onVolver} style={{ background: "transparent", border: "none", color: COLORS.textMuted, cursor: "pointer", fontSize: "1.1rem" }}>←</button>
+            <button aria-label="Volver a mis pacientes" onClick={onVolver} style={{ background: "transparent", border: "none", color: COLORS.textMuted, cursor: "pointer", fontSize: "1.1rem" }}>←</button>
             <Avatar name={paciente.nombre} size={48} />
             <div>
               <h2 style={{ fontWeight: 700, fontSize: "1.15rem", margin: "0 0 4px" }}>{paciente.nombre}</h2>
               <p style={{ color: COLORS.textMuted, fontSize: "max(.82rem, var(--nf-readable-size, 0px))", margin: 0 }}>
-                {paciente.edad} años · {paciente.diagnostico || "Sin diagnóstico"} · {paciente.sesiones?.length || 0} sesiones
+                {paciente.edad} años · {paciente.activo ? "Activo" : "Inactivo"}
               </p>
             </div>
           </div>
-          <div style={{ display: "flex", gap: 10, alignItems: "center", flexWrap: "wrap" }}>
-            <Badge label={paciente.activo ? "Activo" : "Inactivo"} color={paciente.activo ? COLORS.success : COLORS.textMuted} />
+          <div className="nf-patient-actions">
+            <BtnSecondary onClick={() => setTab("portal")} aria-current={tab === "portal" ? "page" : undefined}>
+              {accessLabel}
+            </BtnSecondary>
+            {hasEvaluation
+              ? <BtnPrimary onClick={onIniciarSesion} style={{ padding: "8px 16px", fontSize: "max(.82rem, var(--nf-readable-size, 0px))" }}><span style={{display:"inline-flex",alignItems:"center",gap:7}}><NFLineIcon name="next" size={16}/>Iniciar sesión</span></BtnPrimary>
+              : <BtnPrimary onClick={() => setShowEval(true)} style={{ padding: "8px 16px", fontSize: "max(.82rem, var(--nf-readable-size, 0px))", background: `linear-gradient(135deg, ${COLORS.accent}, ${COLORS.primary})` }}>
+                  <span style={{display:"inline-flex",alignItems:"center",gap:7}}><NFLineIcon name="brain" size={16}/>{getEvaluationHistory(paciente).length ? "Reevaluar" : "Evaluar"}</span>
+                </BtnPrimary>
+            }
             {/* Toggle modo adulto mayor */}
-            <button onClick={async () => {
+            <button type="button" aria-pressed={!!paciente.modoMayor} onClick={async () => {
               const nuevo = !paciente.modoMayor;
               await updateDoc(doc(firestore, "pacientes", paciente.id), { modoMayor: nuevo });
               setPac({ ...paciente, modoMayor: nuevo });
@@ -17022,8 +17068,7 @@ function PerfilPaciente({ paciente: pacienteInit, onVolver, profesionalUid, onIn
             }}>
               <span style={{display:"inline-flex",alignItems:"center",gap:6}}><NFLineIcon name="person" size={15}/>{paciente.modoMayor ? "Modo accesible ON" : "Modo accesible"}</span>
             </button>
-            {/* Toggle demostración */}
-            <button onClick={async () => {
+            {!hasEvaluation && <button type="button" aria-pressed={!!paciente.showDemo} onClick={async () => {
               const nuevo = !paciente.showDemo;
               await updateDoc(doc(firestore, "pacientes", paciente.id), { showDemo: nuevo });
               setPac({ ...paciente, showDemo: nuevo });
@@ -17034,32 +17079,31 @@ function PerfilPaciente({ paciente: pacienteInit, onVolver, profesionalUid, onIn
               cursor: "pointer", fontSize: "max(.78rem, var(--nf-readable-size, 0px))", fontWeight: 600, fontFamily: "inherit"
             }}>
               <span style={{display:"inline-flex",alignItems:"center",gap:6}}><NFLineIcon name="next" size={15}/>{paciente.showDemo ? "Demo ON" : "Demo"}</span>
-            </button>
-            {getActiveEvaluation(paciente)
-              ? <BtnPrimary onClick={onIniciarSesion} style={{ padding: "8px 16px", fontSize: "max(.82rem, var(--nf-readable-size, 0px))" }}><span style={{display:"inline-flex",alignItems:"center",gap:7}}><NFLineIcon name="next" size={16}/>Iniciar sesión</span></BtnPrimary>
-              : <BtnPrimary onClick={() => setShowEval(true)} style={{ padding: "8px 16px", fontSize: "max(.82rem, var(--nf-readable-size, 0px))", background: `linear-gradient(135deg, ${COLORS.accent}, ${COLORS.primary})` }}>
-                  <span style={{display:"inline-flex",alignItems:"center",gap:7}}><NFLineIcon name="brain" size={16}/>{getEvaluationHistory(paciente).length ? "Reevaluar" : "Evaluar"}</span>
-                </BtnPrimary>
-            }
+            </button>}
           </div>
         </div>
+        <ClinicalStatusBanner paciente={paciente} onGo={setTab} />
       </Card>
 
-      {/* Tabs */}
-      <div className="nf-profile-tabs">
-        {TABS.map((t,idx) => (
-          <button key={t.id} className={`nf-profile-tab ${tab === t.id ? "is-active" : ""}`} data-accent={idx % 4} onClick={() => setTab(t.id)} title={PROFILE_TAB_INFO[t.id]?.help}>
-            <span className="nf-profile-tab__icon"><NFLineIcon name={PROFILE_TAB_INFO[t.id]?.icon || "default"} size={17}/></span>
-            <span>{t.label}</span>
-          </button>
+      <nav className="nf-patient-nav" aria-label="Ficha del paciente">
+        {menuRows.map(row => (
+          <div className="nf-patient-nav__row" key={row[0].id}>
+            {row.map((item, index) => (
+              <button type="button" key={item.id} className={`nf-profile-tab ${tab === item.id ? "is-active" : ""}`}
+                data-accent={index % 4} aria-current={tab === item.id ? "page" : undefined} onClick={() => setTab(item.id)}>
+                <span className="nf-profile-tab__icon"><NFLineIcon name={PROFILE_TAB_INFO[item.id].icon} size={17}/></span>
+                <span>{item.label}</span>
+              </button>
+            ))}
+          </div>
         ))}
-      </div>
-
+      </nav>
+      <section className="nf-patient-content" aria-label="Contenido de la ficha">
+        {tab === "intervencion" && <h2 className="nf-patient-treatment-title">Plan de intervención</h2>}
       {paciente.supervisedSessionDraft && <Card style={{marginBottom:16}}>
         <p>Sesión pendiente · {paciente.supervisedSessionDraft.results.length} ejercicios guardados</p>
         <BtnSecondary onClick={onIniciarSesion}>Retomar sesión</BtnSecondary>
       </Card>}
-      <ClinicalStatusBanner paciente={paciente} onGo={setTab} onSession={onIniciarSesion} />
 
       {/* Tab content */}
       {portalView}
@@ -17071,12 +17115,11 @@ function PerfilPaciente({ paciente: pacienteInit, onVolver, profesionalUid, onIn
         />
       )}
 
-      {tab === "datos" && (
-        <NFPatientPersonalInfoEditor paciente={paciente} onUpdate={p => { setPac(p); }} />
-      )}
-
       {tab === "hc" && (
-        <HistoriaClinicaEditor paciente={paciente} onUpdate={p => { setPac(p); }} />
+        <div className="nf-patient-history">
+          <NFPatientPersonalInfoEditor paciente={paciente} onUpdate={setPac} />
+          <HistoriaClinicaEditor paciente={paciente} onUpdate={setPac} />
+        </div>
       )}
 
       {tab === "perfil-cognitivo" && (
@@ -17216,6 +17259,7 @@ function PerfilPaciente({ paciente: pacienteInit, onVolver, profesionalUid, onIn
           onClearInitialSession={() => setReportSessionNumber(null)}
         />
       )}
+      </section>
     </>
   );
 }
@@ -21982,7 +22026,7 @@ export default function App() {
         mobileOpen={mobileMenuOpen}
         onClose={() => setMobileMenuOpen(false)}
       />
-      <MainLayout title={selectedPaciente && screen === "pacientes" ? selectedPaciente.nombre : getTitleForScreen()} role={role} onMenuClick={() => setMobileMenuOpen(true)}>
+      <MainLayout title={selectedPaciente && screen === "pacientes" ? "Ficha del paciente" : getTitleForScreen()} role={role} onMenuClick={() => setMobileMenuOpen(true)}>
         {renderContent()}
       </MainLayout>
     </>
