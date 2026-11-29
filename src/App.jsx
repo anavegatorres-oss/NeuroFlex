@@ -13265,18 +13265,28 @@ function FamiliarizacionEvaluacion({ paciente, onComplete, onCancel }) {
 
         <ProgressBar value={Math.round(((step + 1) / steps.length) * 100)} color={COLORS.primary} />
 
-        {(current.id === "select" || current.id === "respondConfirm") && (
+        {current.id === "select" && (
           <p style={{fontSize:"1.2rem",fontWeight:700,textAlign:"center",margin:"16px 0 0"}}>
-            {current.id === "select" ? current.instruction : "Elige la palabra “AZUL”"}
+            {current.instruction}
           </p>
         )}
 
-        {current.id === "listen" && (
+        {(current.id === "listen" || current.id === "respondConfirm") && (
           <div className="nf-familiarization-audio">
-            <BtnPrimary onClick={()=>{setListenChoice(null);playInstruction();}} >
-                <span style={{display:"inline-flex",alignItems:"center",justifyContent:"center",gap:8}}><NFIcon name="volume" size={22}/>Escuchar instrucción</span>
-              </BtnPrimary>
+            <BtnPrimary disabled={current.id === "respondConfirm" && !speechAvailable} onClick={() => {
+              if (current.id === "respondConfirm") {
+                speakInstruction("Elige la palabra azul y confirma tu respuesta.", {immediate:true});
+              } else {
+                setListenChoice(null);
+                playInstruction();
+              }
+            }}>
+              <span style={{display:"inline-flex",alignItems:"center",justifyContent:"center",gap:8}}><NFIcon name="volume" size={22}/>Escuchar instrucción</span>
+            </BtnPrimary>
           </div>
+        )}
+        {current.id === "respondConfirm" && !speechAvailable && (
+          <p style={{textAlign:"center",marginTop:8}}>El audio no está disponible en este dispositivo.</p>
         )}
 
         <div className="nf-familiarization-stimulus">
