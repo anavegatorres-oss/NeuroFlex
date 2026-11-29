@@ -1,3 +1,4 @@
+import { CognitiveReportCharts } from "./ReportCharts";
 import { getFirestore as getReadFirestore, getDocs as readDocs, collection as readCollection, query as readQuery, where as readWhere } from "firebase/firestore/lite";
 import React, { useState, useEffect, useRef, useMemo, useContext, createContext } from "react";
 import { initializeApp } from "firebase/app";
@@ -17861,6 +17862,30 @@ function buildFamilyPdfLines(paciente) {
   return lines;
 }
 
+function sessionReportResponses(results = []) {
+  return results.filter(r => r && !r.requiresReview).map(r => {
+    const search = ["sustained_attention","divided_attention","find_animal"].includes(r.exId);
+    return {
+      correct:r.correct,
+      // In search exercises, the error count only records false alarms.
+      errors:search ? null : r.errors,
+      omissions:r.specificMetrics?.omissions,
+      commissions:r.specificMetrics?.commissions,
+      falseAlarms:r.specificMetrics?.falseAlarms ?? (search ? r.errors : null),
+      errorsIncludeDetails:!search,
+    };
+  });
+}
+
+function sessionReportAreas(session) {
+  const storedAreas = session.byDom || {};
+  const areas = Object.keys(storedAreas).length ? storedAreas : buildDomainMetrics((session.results || []).filter(Boolean));
+  return Object.keys(areas).map(id => ({
+    label:DOMINIOS_ADULTO[id]?.label || id,
+    value:nfSessionDomainSnapshot({ byDom:areas }, id)?.pct,
+  }));
+}
+
 function ReporteEvolucionImprimible({ paciente }) {
   // F70.1: este documento es exclusivamente de evaluación cognitiva.
   // Los datos de intervención/sesiones se mantienen fuera para evitar comparaciones
@@ -17873,6 +17898,13 @@ function ReporteEvolucionImprimible({ paciente }) {
     const pct = typeof h.pct === "number" && !Number.isNaN(h.pct) ? h.pct : null;
     return { h, pct, dom: DOMINIOS_ADULTO[h.id], interpretation: buildDomainInterpretation(paciente,h.id,pct,h) };
   });
+  const chartAreas = isV2
+    ? domainProfile.map(d => ({ label:d.label || ASSESSMENT_DOMAINS_V2[d.domainId]?.label || d.domainId, value:d.descriptiveIndex }))
+    : interpreted.filter(({ h }) => !h.requiresReview).map(({ h, dom, pct }) => ({ label:dom?.label || h.id, value:pct }));
+  const chartResponses = isV2
+    ? (baselineEval.taskResults || []).filter(r => r?.metrics && !r.requiresProfessionalReview)
+      .map(r => ({ ...r.metrics, errorsIncludeDetails:true }))
+    : evalHist.filter(h => !h.requiresReview).map(h => ({ ...h, errorsIncludeDetails:true }));
   const strengths=interpreted.filter(x=>x.interpretation.tone==="high");
   const followUp=interpreted.filter(x=>x.interpretation.tone==="mid");
   const opportunities=interpreted.filter(x=>x.interpretation.tone==="low");
@@ -17926,6 +17958,8 @@ function ReporteEvolucionImprimible({ paciente }) {
             <p style={{fontSize:"max(.72rem, var(--nf-readable-size, 0px))",color:"#667085",lineHeight:1.5,margin:"0 0 11px"}}>
               Los índices son descriptivos del desempeño dentro de NeuroFlex. No corresponden a puntuaciones normativas.
             </p>
+            <CognitiveReportCharts areas={chartAreas} responses={chartResponses}
+              areaTitle={isV2 ? "Índice descriptivo por área" : "Desempeño por área"} unit={isV2 ? "/100" : "%"}/>
             <div className="nf-assessment-domain-grid">
               {isV2 ? domainProfile.map(d=>{
                 const band=assessmentPerformanceBand(d.descriptiveIndex);
@@ -18147,6 +18181,11 @@ function ReporteIntervencionEvolucionImprimible({ paciente }) {
 
       <section style={{marginBottom:22}}>
         <h3 style={{fontSize:"1rem",marginBottom:7}}>5. Registro de sesiones</h3>
+        <CognitiveReportCharts
+          areas={followRows.map(row => ({ label:row.label, value:row.latest?.pct }))}
+          responses={sesiones.flatMap(session => sessionReportResponses(session.results))}
+          areaTitle="Desempeño reciente por área"/>
+
         <div className="nf-intervention-session-table">
           <div className="nf-intervention-session-row is-head">
             <span>Sesión</span><span>Fecha</span><span>Desempeño</span><span>Autonomía</span><span>Nivel</span><span>Duración</span>
@@ -18205,6 +18244,9 @@ function ReporteSesionImprimible({ paciente, sesion }) {
           </div>
         ))}
       </div>
+
+      <CognitiveReportCharts areas={sessionReportAreas(sesion)}
+        responses={sessionReportResponses(sesion.results)} areaTitle="Desempeño por área en la sesión"/>
 
       <h3 style={{ fontSize: "1rem", marginBottom: 10 }}>Resultados por ejercicio</h3>
       {(sesion.results || []).map((r, i) => (
