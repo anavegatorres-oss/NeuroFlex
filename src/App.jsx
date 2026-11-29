@@ -1155,6 +1155,17 @@ h1,h2,h3,h4,h5,h6{font-family:var(--nf-font)!important;font-weight:700}
 .nf-assessment-interpretation__title em{font-style:normal;font-size:max(.64rem, var(--nf-readable-size, 0px));font-weight:700;color:#667085;margin-left:auto}
 .nf-assessment-interpretation p{font-size:max(.68rem, var(--nf-readable-size, 0px));color:#475467;line-height:1.5;margin:4px 0 0}
 .nf-v2-assessment-report{text-transform:none}
+.nf-assessment-identity{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1.4fr);gap:12px 20px;margin:0;padding:14px 16px;border:1px solid #E5E9EF;border-radius:10px;background:#FAFBFC;break-inside:avoid}
+.nf-assessment-identity dd{margin:0;color:#24364B;font-size:max(.82rem, var(--nf-readable-size, 0px));font-weight:700;overflow-wrap:anywhere}
+.nf-assessment-identity .nf-report-field-label{color:#52647A}
+.nf-assessment-reason,.nf-assessment-empty{margin:20px 0 22px}
+.nf-assessment-reason h3,.nf-assessment-empty h3{font-size:1rem;margin:0 0 6px}
+.nf-assessment-reason p,.nf-assessment-empty p{margin:0;color:#475467;font-size:max(.82rem, var(--nf-readable-size, 0px));line-height:1.6;overflow-wrap:anywhere}
+.nf-assessment-reason p{white-space:pre-line;orphans:2;widows:2}
+.nf-v2-print-report section.nf-assessment-reason{break-inside:auto}
+.nf-assessment-empty{padding:12px 16px;border-left:3px solid #55758D;background:#F3F7FA;border-radius:4px 8px 8px 4px}
+@media screen and (max-width:560px){.nf-assessment-identity{grid-template-columns:repeat(2,minmax(0,1fr))}.nf-assessment-identity>div:first-child{grid-column:1/-1}}
+
 .nf-v2-print-report section.nf-assessment-area-section{break-inside:auto}
 .nf-assessment-interpretation-list{display:grid;gap:14px}
 .nf-assessment-interpretation-list>.nf-assessment-interpretation{padding:14px;border:1px solid #E0E8F1;border-radius:12px;background:#fff}
@@ -17881,25 +17892,23 @@ function ReporteEvolucionImprimible({ paciente }) {
       <NFReportBrandHeader
         title="Informe de evaluación cognitiva"
         subtitle="Descripción del perfil cognitivo observado en las tareas administradas mediante NeuroFlex."
-        patientName={paciente?.nombre || "Paciente"}
-        dateText={baselineEval?.date
-          ? new Date(baselineEval.date).toLocaleDateString("es",{year:"numeric",month:"long",day:"numeric"})
-          : new Date().toLocaleDateString("es",{year:"numeric",month:"long",day:"numeric"})}
       />
 
-      <section className="nf-report-identity" style={{marginBottom:22}}>
-        <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(180px,1fr))",gap:12}}>
-          <div><span className="nf-report-field-label">Paciente</span><strong>{paciente?.nombre || "No registrado"}</strong></div>
-          <div><span className="nf-report-field-label">Edad</span><strong>{paciente?.edad ?? "—"}{paciente?.edad!=null?" años":""}</strong></div>
-          <div><span className="nf-report-field-label">Motivo de consulta</span><strong>{paciente?.motivo || "No registrado"}</strong></div>
-          <div><span className="nf-report-field-label">Fecha de evaluación</span><strong>{baselineEval?.date ? new Date(baselineEval.date).toLocaleDateString("es") : "No registrada"}</strong></div>
-        </div>
+      <dl className="nf-assessment-identity">
+        <div><dt className="nf-report-field-label">Paciente</dt><dd>{paciente?.nombre || "No registrado"}</dd></div>
+        <div><dt className="nf-report-field-label">Edad</dt><dd>{paciente?.edad != null ? `${paciente.edad} años` : "No registrada"}</dd></div>
+        <div><dt className="nf-report-field-label">Fecha de evaluación</dt><dd>{baselineEval?.date ? new Date(baselineEval.date).toLocaleDateString("es") : "No registrada"}</dd></div>
+      </dl>
+
+      <section className="nf-assessment-reason">
+        <h3>Motivo de consulta</h3>
+        <p>{paciente?.motivo?.trim() || "No registrado"}</p>
       </section>
 
       {!baselineEval ? (
-        <section style={{marginBottom:22}}>
-          <h3 style={{fontSize:"1rem",marginBottom:8}}>Evaluación cognitiva</h3>
-          <p style={{color:"#667085",fontSize:"max(.76rem, var(--nf-readable-size, 0px))"}}>No se registra una evaluación válida activa para generar este informe.</p>
+        <section className="nf-assessment-empty">
+          <h3>Resultados pendientes</h3>
+          <p>El paciente no tiene una evaluación cognitiva válida activa en NeuroFlex.</p>
         </section>
       ) : (
         <>
