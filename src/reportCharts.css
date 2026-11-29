@@ -37,3 +37,16 @@
 .nf-report-chart-dot { width: 12px; height: 12px; flex-shrink: 0; border-radius: 50%; }
 .nf-report-chart-track { flex-basis: 100%; height: 6px; border-radius: 4px; background: #eee9f7; }
 .nf-report-chart-track span { display: block; height: 100%; border-radius: inherit; background: #6544aa; }
+
+.nf-report-response-column { min-width: 0; display: grid; gap: 12px; }
+.nf-report-task-chart { break-inside: auto; }
+.nf-report-task-list, .nf-report-task-counts { list-style: none; padding: 0; margin: 0; }
+.nf-report-task-row { break-inside: avoid; padding: 10px 0; border-bottom: 1px solid #edf0f5; }
+.nf-report-task-row:last-child { border-bottom: 0; padding-bottom: 0; }
+.nf-report-task-title { display: flex; justify-content: space-between; gap: 8px; font-size: .83rem; }
+.nf-report-task-title > span { white-space: nowrap; color: #475467; }
+.nf-report-task-bar { display: flex; height: 13px; border-radius: 4px; overflow: hidden; margin: 6px 0; }
+.nf-report-task-bar > span + span { box-shadow: inset 1px 0 #fff; }
+.nf-report-task-counts { display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: .75rem; }
+.nf-report-task-counts li { display: inline-flex; align-items: center; gap: 4px; }
+.nf-report-task-counts .nf-report-chart-dot { width: 8px; height: 8px; }
