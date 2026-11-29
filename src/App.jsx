@@ -14710,7 +14710,7 @@ async function downloadVisualReportPdf({ filename }) {
     const cssPxPerMm=96/25.4;
     const pageContentPx=(297-20)*cssPxPerMm;
     const breakCandidates=[...clone.querySelectorAll(
-      "section, .nf-v2-profile-domain-card, .nf-v2-longitudinal-domain-card, table, h3"
+      "section, .nf-v2-profile-domain-card, .nf-v2-longitudinal-domain-card, .nf-report-task-row, table, h3"
     )];
     breakCandidates.forEach(el=>{
       const top=el.offsetTop;
@@ -17903,8 +17903,8 @@ function ReporteEvolucionImprimible({ paciente }) {
     : interpreted.filter(({ h }) => !h.requiresReview).map(({ h, dom, pct }) => ({ label:dom?.label || h.id, value:pct }));
   const chartResponses = isV2
     ? (baselineEval.taskResults || []).filter(r => r?.metrics && !r.requiresProfessionalReview)
-      .map(r => ({ ...r.metrics, errorsIncludeDetails:true }))
-    : evalHist.filter(h => !h.requiresReview).map(h => ({ ...h, errorsIncludeDetails:true }));
+      .map(r => ({ ...r.metrics, errorsIncludeDetails:true, taskLabel:getAssessmentTaskDefinition(r.taskId)?.name || r.taskId }))
+    : evalHist.filter(h => !h.requiresReview).map(h => ({ ...h, errorsIncludeDetails:true, taskLabel:h.exName || DOMINIOS_ADULTO[h.id]?.label || h.id }));
   const strengths=interpreted.filter(x=>x.interpretation.tone==="high");
   const followUp=interpreted.filter(x=>x.interpretation.tone==="mid");
   const opportunities=interpreted.filter(x=>x.interpretation.tone==="low");
@@ -17958,7 +17958,7 @@ function ReporteEvolucionImprimible({ paciente }) {
             <p style={{fontSize:"max(.72rem, var(--nf-readable-size, 0px))",color:"#667085",lineHeight:1.5,margin:"0 0 11px"}}>
               Los índices son descriptivos del desempeño dentro de NeuroFlex. No corresponden a puntuaciones normativas.
             </p>
-            <CognitiveReportCharts areas={chartAreas} responses={chartResponses}
+            <CognitiveReportCharts areas={chartAreas} responses={chartResponses} showTaskBreakdown
               areaTitle={isV2 ? "Índice descriptivo por área" : "Desempeño por área"} unit={isV2 ? "/100" : "%"}/>
             <div className="nf-assessment-domain-grid">
               {isV2 ? domainProfile.map(d=>{

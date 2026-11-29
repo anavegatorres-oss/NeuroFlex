@@ -21,7 +21,7 @@ function responseCounts({ correct, errors, omissions, commissions, falseAlarms, 
   return [count(correct), otherErrors, ...details];
 }
 
-export function CognitiveReportCharts({ areas, responses, areaTitle, unit = "%" }) {
+export function CognitiveReportCharts({ areas, responses, areaTitle, unit = "%", showTaskBreakdown = false }) {
   const points = areas.filter(({ value }) => Number.isFinite(value) && value >= 0 && value <= 100);
   const tallies = outcomes.map(() => ({ total: 0, recorded: 0 }));
   let recordedRows = 0;
@@ -41,11 +41,13 @@ export function CognitiveReportCharts({ areas, responses, areaTitle, unit = "%" 
       <h3>{areaTitle}</h3>
       <AreaChart points={points} unit={unit}/>
     </section>}
-    {!!recordedRows && <section className="nf-report-chart">
+    {!!recordedRows && <div className="nf-report-response-column"><section className="nf-report-chart">
       <h3>Distribución de respuestas</h3>
       <ResponseChart tallies={tallies} recordedRows={recordedRows}/>
       <p className="nf-report-chart-note">Los porcentajes se calculan sobre los eventos registrados. La cobertura puede variar entre métricas.</p>
-    </section>}
+    </section>
+      {showTaskBreakdown && <TaskResponseChart responses={responses}/>}
+    </div>}
   </div>;
 }
 
@@ -110,4 +112,30 @@ function ResponseChart({ tallies, recordedRows }) {
       </li>)}
     </ul>
   </>;
+}
+
+function TaskResponseChart({ responses }) {
+  const tasks = responses.filter(({ taskLabel }) => taskLabel).map(response => {
+    const counts = responseCounts(response);
+    return { label:response.taskLabel, counts, total:counts.reduce((sum, value) => sum + (value ?? 0), 0) };
+  }).filter(({ total }) => total > 0);
+  if (!tasks.length) return null;
+
+  return <section className="nf-report-chart nf-report-task-chart">
+    <h3>Respuestas por tarea</h3>
+    <p className="nf-report-chart-note">Cada barra representa los eventos registrados en esa tarea. Un guion indica que la métrica no se registró.</p>
+    <ul className="nf-report-task-list">
+      {tasks.map(({ label, counts, total }, index) => <li key={index} className="nf-report-task-row">
+        <div className="nf-report-task-title"><strong>{label}</strong><span>{percent.format(total)} eventos</span></div>
+        <div className="nf-report-task-bar" aria-hidden="true">
+          {counts.map((value, i) => value > 0 && <span key={i} style={{ width:`${100 * value / total}%`, backgroundColor:outcomes[i][1] }}/>)}
+        </div>
+        <ul className="nf-report-task-counts">
+          {counts.map((value, i) => <li key={outcomes[i][0]}>
+            <span className="nf-report-chart-dot" style={{ backgroundColor:outcomes[i][1] }}/> {outcomes[i][0]} <b>{value === null ? "—" : percent.format(value)}</b>
+          </li>)}
+        </ul>
+      </li>)}
+    </ul>
+  </section>;
 }
