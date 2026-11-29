@@ -65,6 +65,16 @@ const FONTS = {
 
 // ─── ESTILOS BASE ─────────────────────────────────────────────────────────────
 const baseStyles = `
+.nf-worklist{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:18px;align-items:start;text-transform:none}
+.nf-worklist h2{font-size:1.18rem}
+.nf-worklist-filters{display:flex;flex-wrap:wrap;gap:7px;margin:15px 0}
+.nf-worklist-filters button{padding:6px 10px;border:1px solid #D9E4EE;border-radius:9px;background:#fff;color:#36536e;font-weight:700}
+.nf-worklist-filters button[aria-pressed=true]{background:#E9F5F3;border-color:#86BDB6;color:#205F58}
+.nf-worklist-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-top:1px solid #E3EAF2}
+.nf-worklist-row small{display:block;color:#526880}
+.nf-worklist-row button{flex-shrink:0}
+@media(max-width:1150px){.nf-worklist{grid-template-columns:1fr}}
+@media(max-width:480px){.nf-worklist-row{align-items:flex-start;flex-wrap:wrap}}
 .nf-program-header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;margin-bottom:18px}
 .nf-program-progress{max-width:400px;margin:10px 0 16px}
 .nf-program-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin-top:18px}
@@ -15881,6 +15891,7 @@ function getPatientProgressDelta(paciente) {
 function DashboardProfesional({ user, onOpen }) {
   const [pacientes, setPacientes] = useState([]);
   const [status,setStatus] = useState("loading");
+  const [filter,setFilter] = useState(-1);
   const [attempt,setAttempt] = useState(0);
   const [loadCode,setLoadCode] = useState("");
 
@@ -15952,25 +15963,26 @@ function DashboardProfesional({ user, onOpen }) {
     <BtnSecondary style={{marginTop:12}} onClick={()=>setAttempt(value=>value+1)}>Reintentar</BtnSecondary>
   </Card>;
 
+  const visible = pendingGroups.flatMap((group,index)=>
+    filter===-1 || filter===index ? group.items.map(item=>({...item,group})) : []);
+  const count = pendingGroups.reduce((total,group)=>total+group.items.length,0);
+
   return (
-    <>
-      <div style={{marginBottom:18}}>
+    <div className="nf-worklist">
+      <Card style={{padding:20}}>
         <h2>Pendientes clínicos</h2>
-        <p style={{color:COLORS.textMuted}}>{activePatients.length} pacientes activos</p>
-      </div>
-      <div className="nf-program-grid" style={{marginBottom:22}}>
-        {pendingGroups.map(group=><Card key={group.title} style={{padding:17}}>
-          <div className="nf-dashboard-section-title">
-            <span className="nf-dashboard-title-icon"><NFLineIcon name={group.icon} size={18}/></span>
-            <div><h3 style={{fontSize:"1rem"}}>{group.title}</h3><strong style={{color:group.color}}>{group.items.length}</strong></div>
-          </div>
-          {group.items.length ? group.items.map(({patient,tab,action})=><div key={patient.id}
-            style={{padding:"10px 0",borderTop:`1px solid ${COLORS.border}`}}>
-            <p style={{fontWeight:700,marginBottom:4}}>{patient.nombre}</p>
-            <BtnSecondary onClick={()=>onOpen(patient,tab)}>{action}</BtnSecondary>
-          </div>) : <p style={{color:COLORS.textMuted}}>Sin pendientes.</p>}
-        </Card>)}
-      </div>
+        <div className="nf-worklist-filters" role="group" aria-label="Filtrar pendientes">
+          <button type="button" aria-pressed={filter===-1} onClick={()=>setFilter(-1)}>Todos · {count}</button>
+          {pendingGroups.map((group,index)=><button key={group.title} type="button"
+            aria-pressed={filter===index} onClick={()=>setFilter(index)}>
+            {group.title} · {group.items.length}
+          </button>)}
+        </div>
+        {visible.length ? visible.map(({patient,tab,action,group})=><div key={patient.id} className="nf-worklist-row">
+          <div><strong>{patient.nombre}</strong><small>{group.title}</small></div>
+          <BtnSecondary onClick={()=>onOpen(patient,tab)}>{action}</BtnSecondary>
+        </div>) : <p role="status">Sin pendientes en esta vista.</p>}
+      </Card>
 
       {/* Actividad reciente */}
       <Card style={{ marginBottom: 20 }}>
@@ -16012,7 +16024,7 @@ function DashboardProfesional({ user, onOpen }) {
         ))}
       </Card>
 
-    </>
+    </div>
   );
 }
 
