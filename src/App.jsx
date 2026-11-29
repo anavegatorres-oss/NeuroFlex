@@ -12764,18 +12764,18 @@ function LongitudinalV2ReportOverview({ paciente }) {
 function SessionFollowUpReportBlock({ sesion }) {
   const follow=sesion?.therapeuticFollowUp;
   if(!follow?.domainFollowUp?.length) return null;
-  return <section style={{marginTop:20,marginBottom:20}}>
-    <h3 style={{fontSize:"1rem",marginBottom:8}}>Seguimiento terapéutico posterior a la sesión</h3>
-    <p style={{fontSize:"var(--nf-activity-meta, .72rem)",color:"#667085",lineHeight:1.5}}>
-      Snapshot generado al guardar la sesión. No modifica automáticamente objetivos ni prescripción.
-    </p>
-    {follow.domainFollowUp.map(d=>{
-      const a=nfFollowUpActionLabel(d.action);
-      return <div key={d.domainId} style={{display:"flex",justifyContent:"space-between",gap:10,padding:"7px 0",borderBottom:"1px solid #eceef3"}}>
-        <span style={{fontSize:"var(--nf-activity-meta, .72rem)",fontWeight:700}}>{DOMINIOS_ADULTO[d.domainId]?.label || d.domainId}</span>
-        <span style={{fontSize:"var(--nf-activity-meta, .68rem)",color:a.color}}>{a.label}</span>
-      </div>
-    })}
+  const actionable = follow.domainFollowUp.filter(d => d.action && d.action !== "insufficient");
+  const pending = follow.domainFollowUp.length - actionable.length;
+  return <section className="nf-report-chart nf-session-section">
+    <h3>Seguimiento terapéutico</h3>
+    {actionable.length > 0 && <ul className="nf-session-follow">
+      {actionable.map(d => {
+        const action = nfFollowUpActionLabel(d.action);
+        return <li key={d.domainId}><strong>{DOMINIOS_ADULTO[d.domainId]?.label || d.domainId}</strong>
+          <span style={{color:action.color}}>{action.label}</span></li>;
+      })}
+    </ul>}
+    {pending > 0 && <p className="nf-report-chart-note">{pending === 1 ? "1 área aún sin evidencia suficiente." : `${pending} áreas aún sin evidencia suficiente.`}</p>}
   </section>;
 }
 
@@ -14710,7 +14710,7 @@ async function downloadVisualReportPdf({ filename }) {
     const cssPxPerMm=96/25.4;
     const pageContentPx=(297-20)*cssPxPerMm;
     const breakCandidates=[...clone.querySelectorAll(
-      "section, .nf-v2-profile-domain-card, .nf-v2-longitudinal-domain-card, .nf-report-task-row, table, h3"
+      "section, .nf-v2-profile-domain-card, .nf-v2-longitudinal-domain-card, .nf-report-task-row, .nf-session-exercise, table, h3"
     )];
     breakCandidates.forEach(el=>{
       const top=el.offsetTop;
@@ -17866,6 +17866,7 @@ function sessionReportResponses(results = []) {
   return results.filter(r => r && !r.requiresReview).map(r => {
     const search = ["sustained_attention","divided_attention","find_animal"].includes(r.exId);
     return {
+      taskLabel:r.nombre || r.exId,
       correct:r.correct,
       // In search exercises, the error count only records false alarms.
       errors:search ? null : r.errors,
@@ -18221,6 +18222,7 @@ function ReporteIntervencionEvolucionImprimible({ paciente }) {
 
 function ReporteSesionImprimible({ paciente, sesion }) {
   if (!sesion) return null;
+  const results = (sesion.results || []).filter(Boolean);
   const indicator = getSessionMetric(sesion, "taskIndicator");
   return (
     <div id="neuroflex-clinical-report" className="nf-v2-print-report nf-v2-session-report">
@@ -18233,7 +18235,7 @@ function ReporteSesionImprimible({ paciente, sesion }) {
 
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(125px, 1fr))", gap: 8, marginBottom: 20 }}>
         {[
-          ["Indicador", indicator !== null ? `${indicator}%` : "—"],
+          ["Desempeño medio", indicator !== null ? `${indicator}%` : "—"],
           ["Autonomía", getSessionMetric(sesion, "autonomyRate") !== null ? `${getSessionMetric(sesion, "autonomyRate")}%` : "—"],
           ["Nivel medio", getSessionMetric(sesion, "averageAdaptiveLevel") !== null ? `${getSessionMetric(sesion, "averageAdaptiveLevel")}/5` : "—"],
           ["Duración", fmt(sesion.secs || 0)],
@@ -18246,37 +18248,49 @@ function ReporteSesionImprimible({ paciente, sesion }) {
       </div>
 
       <CognitiveReportCharts areas={sessionReportAreas(sesion)}
-        responses={sessionReportResponses(sesion.results)} areaTitle="Desempeño por área en la sesión"/>
+        responses={sessionReportResponses(results)} showTaskBreakdown areaTitle="Desempeño por área en la sesión"/>
 
-      <h3 style={{ fontSize: "1rem", marginBottom: 10 }}>Resultados por ejercicio</h3>
-      {(sesion.results || []).map((r, i) => (
-        <div key={i} style={{ padding: "8px 0", borderBottom: "1px solid #eceef3" }}>
-          <div style={{ display: "flex", justifyContent: "space-between", gap: 10 }}>
-            <strong style={{ fontSize: "max(.78rem, var(--nf-readable-size, 0px))" }}><NFLineIcon name={DOMINIOS_ADULTO[r.domId]?.icon || "default"} size={17}/> {r.nombre}</strong>
-            <span style={{ fontSize: "max(.75rem, var(--nf-readable-size, 0px))" }}>{typeof r.pct === "number" ? `${r.pct}%` : "Valoración profesional"}</span>
-          </div>
-          <div style={{ color: "#667085", fontSize: "max(.7rem, var(--nf-readable-size, 0px))", marginTop: 2 }}>
-            Nivel {r.adaptiveLevel ?? "—"}/5 · Apoyo: {supportLabel(getTrackedSupportLevel(r))}
-            {typeof r.seconds === "number" ? ` · ${fmt(r.seconds)}` : ""}
-            {r.professionalOverride ? " · Ajuste profesional" : ""}
-          </div>
-          {r.specificMetrics && Object.keys(r.specificMetrics).length > 0 && (
-            <div style={{ color:"#667085",fontSize:"max(.68rem, var(--nf-readable-size, 0px))",marginTop:3 }}>
-              Métricas específicas: {Object.entries(r.specificMetrics)
-                .filter(([k]) => !["adaptiveLevel","supportLevel","totalSeconds"].includes(k))
-                .map(([k,v]) => `${specificMetricLabel(k)}: ${formatSpecificMetric(k,v)}`)
-                .join(" · ")}
-            </div>
-          )}
-          {r.metacognition && (
-            <div style={{ color:"#667085",fontSize:"max(.68rem, var(--nf-readable-size, 0px))",marginTop:3 }}>
-              Estrategia percibida: {r.metacognition.strategy || "—"}
-              {typeof r.metacognition.perceivedDifficulty === "number" ? ` · Dificultad percibida: ${["","Fácil","Adecuada","Difícil"][r.metacognition.perceivedDifficulty]}` : ""}
-              {r.metacognition.changedStrategy === true ? " · Cambió de estrategia" : ""}
-            </div>
-          )}
+      {!!results.length && <section className="nf-session-section">
+        <h3>Desempeño y apoyo por ejercicio</h3>
+        <div className="nf-session-exercises">
+          {results.map((r, i) => {
+            const scored = !r.requiresReview && nfFinite(r.pct) && r.pct >= 0 && r.pct <= 100;
+            const metrics = r.specificMetrics || {};
+            const measures = [
+              ["Aciertos en reconocimiento", metrics.recognitionHits],
+              ["Respuestas a la señal", metrics.goHits, metrics.goTrials],
+              ["Detenciones correctas", metrics.stopSuccess, metrics.stopTrials],
+              ["Precisión al cambiar de regla", metrics.switchAccuracy, "%"],
+              ["Precisión al mantener la regla", metrics.repeatAccuracy, "%"],
+              ["Tiempo medio de respuesta", metrics.meanGoReactionMs ?? metrics.meanReactionMs ?? metrics.averageReactionMs, " ms"],
+              ["Errores de secuencia", metrics.sequenceErrors],
+              ["Palabras producidas", metrics.producedWords],
+            ].filter(([, value]) => nfFinite(value));
+            const support = getTrackedSupportLevel(r);
+            const difficulty = ["", "Fácil", "Adecuada", "Difícil"][r.metacognition?.perceivedDifficulty];
+            return <article key={i} className="nf-report-chart nf-session-exercise">
+              <div className="nf-session-exercise-head">
+                <h4>{r.nombre || r.exId || "Ejercicio"}</h4>
+                <strong>{scored ? `${r.pct}%` : r.requiresReview ? "Valoración profesional" : "Sin puntuación"}</strong>
+              </div>
+              {scored && <div className="nf-session-score-track" aria-hidden="true"><span style={{width:`${r.pct}%`}}/></div>}
+              <ul className="nf-session-tags">
+                {nfFinite(r.adaptiveLevel) && <li>Nivel {r.adaptiveLevel}/5</li>}
+                <li>{nfFinite(support) ? supportLabel(support) : "Apoyo sin registro"}</li>
+                {nfFinite(r.seconds) && <li>{fmt(r.seconds)}</li>}
+                {r.professionalOverride && <li>Ajuste profesional</li>}
+              </ul>
+              {!!measures.length && <dl className="nf-session-measures">{measures.map(([label, value, suffix]) =>
+                <div key={label}><dt>{label}</dt><dd>{value}{typeof suffix === "string" ? suffix : nfFinite(suffix) ? `/${suffix}` : ""}</dd></div>
+              )}</dl>}
+              {r.metacognition?.strategy && <p className="nf-report-chart-note">Estrategia: {r.metacognition.strategy}</p>}
+              {(difficulty || r.metacognition?.changedStrategy) && <p className="nf-report-chart-note">
+                {[difficulty && `Dificultad percibida: ${difficulty}`, r.metacognition?.changedStrategy && "Cambió de estrategia"].filter(Boolean).join(" · ")}
+              </p>}
+            </article>;
+          })}
         </div>
-      ))}
+      </section>}
 
       <ClinicalSynthesisBlock
         title="Síntesis de la sesión"

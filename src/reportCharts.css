@@ -50,3 +50,20 @@
 .nf-report-task-counts { display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: .75rem; }
 .nf-report-task-counts li { display: inline-flex; align-items: center; gap: 4px; }
 .nf-report-task-counts .nf-report-chart-dot { width: 8px; height: 8px; }
+
+.nf-v2-session-report * { text-transform: none !important; }
+.nf-v2-session-report .nf-report-charts { gap: 18px; margin-bottom: 28px; }
+.nf-session-section { margin: 24px 0; }
+.nf-session-section > h3 { margin: 0 0 12px; font-size: 1.05rem; }
+.nf-session-exercises { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); gap: 14px; align-items: start; }
+.nf-session-exercise-head { display: flex; gap: 10px; align-items: baseline; justify-content: space-between; }
+.nf-session-exercise-head h4 { margin: 0; font-size: .96rem; }
+.nf-session-exercise-head strong { color: #6544aa; text-align: right; font-size: .86rem; }
+.nf-session-score-track { height: 8px; margin: 9px 0; border-radius: 8px; background: #eee9f7; }
+.nf-session-score-track span { display: block; height: 100%; border-radius: inherit; background: #6544aa; }
+.nf-session-tags, .nf-session-follow { list-style: none; margin: 10px 0 0; padding: 0; }
+.nf-session-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.nf-session-tags li { padding: 4px 7px; border-radius: 5px; background: #eff4fa; color: #344054; font-size: .78rem; }
+.nf-session-measures { margin: 10px 0 0; font-size: .8rem; }
+.nf-session-measures div, .nf-session-follow li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 10px; border-top: 1px solid #edf0f5; padding: 6px 0; }
+.nf-session-measures dd { margin: 0; font-weight: 700; }
