@@ -1107,6 +1107,17 @@ h1,h2,h3,h4,h5,h6{font-family:var(--nf-font)!important;font-weight:700}
 .nf-assessment-interpretation__title strong{font-size:max(.77rem, var(--nf-readable-size, 0px));color:#24364B}
 .nf-assessment-interpretation__title em{font-style:normal;font-size:max(.64rem, var(--nf-readable-size, 0px));font-weight:700;color:#667085;margin-left:auto}
 .nf-assessment-interpretation p{font-size:max(.68rem, var(--nf-readable-size, 0px));color:#475467;line-height:1.5;margin:4px 0 0}
+.nf-v2-assessment-report{text-transform:none}
+.nf-v2-print-report section.nf-assessment-area-section{break-inside:auto}
+.nf-assessment-interpretation-list{display:grid;gap:14px}
+.nf-assessment-interpretation-list>.nf-assessment-interpretation{padding:14px;border:1px solid #E0E8F1;border-radius:12px;background:#fff}
+.nf-assessment-interpretation__title em{padding:4px 8px;border-radius:8px;background:#EEF4F8;color:#38536B}
+.nf-assessment-observation{margin:8px 0 12px!important}
+.nf-assessment-explanation{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0}
+.nf-assessment-explanation>div{min-width:0;background:#F5F8FC;padding:9px 10px;border-radius:8px}
+.nf-assessment-explanation dt{color:#233C56;font-size:max(.72rem,var(--nf-readable-size,0px));font-weight:800}
+.nf-assessment-explanation dd{margin:4px 0 0;color:#40516A;font-size:max(.7rem,var(--nf-readable-size,0px));line-height:1.45}
+@media screen and (max-width:900px){.nf-assessment-explanation{grid-template-columns:1fr}}
 .nf-assessment-processes{color:#667085!important}
 .nf-assessment-integration-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .nf-assessment-integration-grid>div{padding:11px;border:1px solid #E8EBF0;border-radius:10px;break-inside:avoid}
@@ -13902,73 +13913,97 @@ function ContenidoEvaluacionAdulto({ paciente, onFinish, onCancel, onSaveDraft }
 // no usa categorías normativas y reutiliza la misma lógica en pantalla y reportes.
 const DOMAIN_INTERPRETATION_LIBRARY = {
   memoria_trabajo: {
-    definition: "Capacidad para mantener información activa durante un periodo breve y manipularla mientras se realiza una tarea.",
+    definition: "Mantener datos presentes unos segundos y operar con ellos.",
+    neuropsychology: "Coordina la atención con la actualización y reorganización de información verbal o visual mientras se resuelve una tarea. La carga aumenta cuando hay que retener varios datos y procesarlos a la vez.",
+    dailyExample: "Seguir una indicación de varios pasos mientras se realizan los primeros y se mantienen presentes los que faltan.",
     low: "En las tareas realizadas se observó menor eficiencia relativa para mantener y manipular información simultáneamente, especialmente cuando aumentó la cantidad de elementos o la necesidad de reorganizarlos mentalmente.",
     mid: "El desempeño fue variable en tareas que exigieron mantener y manipular información. La ejecución puede beneficiarse de seguimiento cuando aumenta la carga mental o se combinan varias operaciones.",
     high: "Se observó un desempeño eficiente para mantener y manipular información durante las tareas administradas, incluso cuando fue necesario reorganizarla o actualizarla.",
   },
   memoria_episodica: {
-    definition: "Capacidad para codificar, almacenar y recuperar información vinculada con experiencias, palabras o acontecimientos previamente presentados.",
+    definition: "Aprender información nueva y recuperarla más tarde.",
+    neuropsychology: "Incluye registrar la información, conservarla y acceder a ella. Recordar espontáneamente y reconocer con opciones son formas distintas de recuperación.",
+    dailyExample: "Recordar qué se acordó en una llamada de la mañana al organizar las tareas de la tarde.",
     low: "En las tareas realizadas se observó menor eficiencia relativa para codificar o recuperar información presentada previamente, con mayor demanda cuando aumentó la cantidad o el contenido debía evocarse después de un intervalo.",
     mid: "El desempeño mostró variaciones en la codificación y evocación de información. Conviene observar la estabilidad del recuerdo y el beneficio de estrategias de organización.",
     high: "Se observó un desempeño eficiente para registrar y recuperar información presentada previamente dentro de las tareas administradas.",
   },
   atencion: {
-    definition: "Capacidad para seleccionar información relevante, mantener el foco durante una actividad y responder mientras se controlan estímulos distractores.",
+    definition: "Elegir a qué prestar atención y mantener el foco.",
+    neuropsychology: "La atención selectiva prioriza estímulos relevantes entre distractores. La atención sostenida mantiene ese foco durante un intervalo. Algunas tareas también exigen atender dos fuentes de información.",
+    dailyExample: "Seguir una conversación en un lugar concurrido sin perder el hilo cuando alguien más habla cerca.",
     low: "En las tareas realizadas se observó menor eficiencia relativa para sostener el foco y seleccionar estímulos relevantes, especialmente cuando aumentó la cantidad de información, los distractores o la necesidad de atender más de una condición.",
     mid: "El desempeño atencional fue funcional pero variable. La ejecución puede disminuir cuando aumenta la duración, la cantidad de estímulos o la necesidad de dividir el foco.",
     high: "Se observó un desempeño eficiente para mantener el foco y seleccionar información relevante durante las tareas administradas.",
   },
   funciones_exec: {
-    definition: "Conjunto de procesos que permiten organizar la conducta, planificar, secuenciar acciones, supervisar la respuesta y ajustarla cuando cambian las demandas.",
+    definition: "Organizar acciones y supervisarlas para alcanzar una meta.",
+    neuropsychology: "La planificación ordena los pasos, la inhibición ayuda a frenar respuestas automáticas y la supervisión permite detectar errores y ajustar la estrategia. Estos procesos suelen actuar juntos.",
+    dailyExample: "Preparar una comida con dos platos, coordinar los tiempos de cocción y cambiar el orden si uno se retrasa.",
     low: "En las tareas realizadas se observó menor eficiencia relativa para organizar o secuenciar la respuesta y mantener una estrategia cuando la actividad exigió control y supervisión.",
     mid: "El desempeño ejecutivo mostró variaciones ante tareas que exigieron organización, secuenciación o control de la respuesta. Conviene seguir observando el funcionamiento al aumentar la complejidad.",
     high: "Se observó un desempeño eficiente en tareas que requirieron organización, secuenciación y control de la respuesta.",
   },
   velocidad_proc: {
-    definition: "Eficiencia con la que se percibe, procesa y responde a información sencilla, considerando conjuntamente rapidez y precisión.",
+    definition: "Responder con agilidad y precisión ante información sencilla.",
+    neuropsychology: "El tiempo de respuesta combina detectar el estímulo, identificarlo y ejecutar una respuesta. Por eso, la rapidez se interpreta junto con la precisión y la modalidad de respuesta.",
+    dailyExample: "Localizar un dato en una lista breve y señalarlo con precisión dentro del tiempo disponible.",
     low: "En las tareas realizadas se observó mayor demanda de tiempo o menor estabilidad de respuesta al procesar información. La velocidad debe interpretarse junto con la precisión y no de forma aislada.",
     mid: "La eficiencia de procesamiento fue variable entre tareas. Conviene observar conjuntamente tiempo, precisión y estabilidad de la respuesta.",
     high: "Se observó una respuesta eficiente y estable en las tareas de procesamiento administradas, considerando conjuntamente rapidez y precisión.",
   },
   lenguaje: {
-    definition: "Procesos relacionados con comprensión y producción verbal, acceso al vocabulario, denominación y establecimiento de relaciones semánticas.",
+    definition: "Comprender mensajes y expresar ideas con palabras.",
+    neuropsychology: "Comprender implica acceder al significado de las palabras e integrarlas en contexto. Denominar exige reconocer el objeto, recuperar su nombre y producirlo. La fluidez añade búsqueda y control de repeticiones.",
+    dailyExample: "Explicar cómo llegar a un lugar y recuperar el nombre de una calle o de un punto de referencia.",
     low: "En las tareas realizadas se observó menor eficiencia relativa en uno o más procesos verbales, como acceso a palabras, denominación, comprensión o establecimiento de relaciones semánticas.",
     mid: "El desempeño verbal fue funcional pero variable entre las tareas administradas. Conviene considerar qué subcomponentes lingüísticos concentraron la mayor demanda.",
     high: "Se observó un desempeño eficiente en las tareas verbales administradas, incluyendo acceso al vocabulario, comprensión o relaciones semánticas según las actividades realizadas.",
   },
   percepcion_visual: {
-    definition: "Capacidad para discriminar, organizar e interpretar características visuales, relaciones espaciales y patrones.",
+    definition: "Reconocer formas, detalles y relaciones espaciales.",
+    neuropsychology: "Integra rasgos como contorno, orientación y posición. Distinguir una figura del fondo y reconocerla cuando parte está oculta requieren seleccionar e integrar los rasgos visibles.",
+    dailyExample: "Encontrar las llaves entre varios objetos de un cajón, aunque estén parcialmente cubiertas.",
     low: "En las tareas realizadas se observó menor eficiencia relativa para discriminar, organizar o analizar información visual, especialmente cuando aumentó la similitud, la cantidad de estímulos o la transformación espacial.",
     mid: "El desempeño visuoperceptivo mostró variaciones según la complejidad de los estímulos y la demanda de análisis visual.",
     high: "Se observó un desempeño eficiente para discriminar y analizar información visual en las tareas administradas.",
   },
   orientacion: {
-    definition: "Capacidad para utilizar referencias personales, temporales, espaciales y situacionales que permiten ubicarse en el contexto.",
+    definition: "Ubicarse en relación con el tiempo, el lugar y la situación.",
+    neuropsychology: "Combina información del entorno con conocimientos y recuerdos recientes para situarse y entender qué está ocurriendo. Las referencias disponibles influyen en la respuesta.",
+    dailyExample: "Al llegar a una cita, identificar el lugar, la fecha y el motivo de la visita.",
     low: "Las respuestas de orientación requieren interpretación contextual y profesional; un resultado aislado en NeuroFlex no debe utilizarse para establecer por sí solo una dificultad de orientación.",
     mid: "Las respuestas de orientación deben interpretarse considerando contexto, antecedentes y condiciones de aplicación.",
     high: "Las respuestas observadas fueron consistentes con las referencias solicitadas en las tareas administradas, sin sustituir la valoración clínica de la orientación.",
   },
   razonamiento: {
-    definition: "Capacidad para identificar relaciones, reglas y patrones, extraer conclusiones y resolver problemas a partir de la información disponible.",
+    definition: "Inferir una regla o usar la información disponible para resolver un problema.",
+    neuropsychology: "Implica comparar elementos, detectar relaciones relevantes y comprobar si una regla explica los datos. Las tareas nuevas también requieren mantener las alternativas en mente.",
+    dailyExample: "Deducir dónde está una falla al comparar qué aparatos funcionan y cuáles dejaron de hacerlo.",
     low: "En las tareas realizadas se observó menor eficiencia relativa para identificar reglas, relaciones o patrones y utilizarlos para resolver problemas.",
     mid: "El desempeño de razonamiento fue variable según la complejidad de las relaciones y la necesidad de inferir reglas.",
     high: "Se observó un desempeño eficiente para identificar relaciones, reglas y patrones en las tareas administradas.",
   },
   calculo: {
-    definition: "Capacidad para comprender relaciones numéricas, realizar operaciones y manipular cantidades para resolver problemas.",
+    definition: "Comprender cantidades y realizar operaciones con ellas.",
+    neuropsychology: "El desempeño numérico integra la representación de magnitudes, la recuperación de hechos aritméticos y el seguimiento de procedimientos. Los cálculos de varios pasos también demandan memoria de trabajo.",
+    dailyExample: "Estimar cuánto queda de un presupuesto después de sumar dos compras y restarlas del total disponible.",
     low: "En las tareas realizadas se observó menor eficiencia relativa al operar con cantidades o identificar relaciones numéricas, especialmente cuando aumentó la carga de cálculo o fue necesario trabajar de forma inversa.",
     mid: "El desempeño numérico fue variable según la complejidad de las operaciones y la cantidad de pasos requeridos.",
     high: "Se observó un desempeño eficiente en las tareas de cálculo y razonamiento numérico administradas.",
   },
   flexibilidad: {
-    definition: "Capacidad para cambiar de criterio o estrategia, inhibir una respuesta previa y adaptarse cuando se modifica una regla.",
+    definition: "Cambiar de criterio cuando cambian las condiciones.",
+    neuropsychology: "Alternar reglas exige dejar de aplicar la anterior y activar la nueva. La supervisión ayuda a detectar si seguimos respondiendo con el criterio previo.",
+    dailyExample: "Reorganizar el recorrido cuando una vía está cerrada y seguir las indicaciones de una ruta alternativa.",
     low: "En las tareas realizadas se observó mayor demanda para cambiar de criterio o inhibir una respuesta previamente utilizada cuando se modificaron las reglas.",
     mid: "El desempeño fue variable cuando fue necesario cambiar de criterio o adaptar la respuesta. Conviene observar la estabilidad ante cambios sucesivos.",
     high: "Se observó un desempeño eficiente para cambiar de criterio y adaptar la respuesta ante nuevas reglas dentro de las tareas administradas.",
   },
   comprension: {
-    definition: "Capacidad para comprender información escrita, identificar elementos relevantes, establecer relaciones e inferir conclusiones sustentadas por el texto.",
+    definition: "Construir el significado de lo que se lee.",
+    neuropsychology: "Integra lo que dicen las frases con información previa del texto. Comprender una inferencia exige conectar pistas y distinguir lo que el texto permite concluir de una suposición.",
+    dailyExample: "Leer un mensaje sobre una cita y deducir qué documento hay que llevar a partir de las indicaciones.",
     low: "En las tareas realizadas se observó menor eficiencia relativa para integrar información escrita, identificar relaciones o elaborar inferencias sustentadas por el contenido.",
     mid: "La comprensión fue funcional pero variable según la cantidad de información y el nivel de inferencia requerido.",
     high: "Se observó un desempeño eficiente para comprender e integrar información escrita y responder a relaciones explícitas o inferenciales según las tareas administradas.",
@@ -14026,6 +14061,8 @@ function buildDomainInterpretation(paciente, domId, pct, evalItem = null) {
   return {
     domId,
     definition: lib.definition,
+    neuropsychology: lib.neuropsychology,
+    dailyExample: lib.dailyExample,
     status,
     tone,
     observation,
@@ -17760,10 +17797,10 @@ function ReporteEvolucionImprimible({ paciente }) {
             </div>
           </section>
 
-          {!!interpreted.length && <section style={{marginBottom:22}}>
+          {!!interpreted.length && <section className="nf-assessment-area-section" style={{marginBottom:22}}>
             <h3 style={{fontSize:"1rem",marginBottom:7}}>3. Interpretación descriptiva por áreas</h3>
             <p style={{fontSize:"max(.72rem, var(--nf-readable-size, 0px))",color:"#667085",lineHeight:1.5,margin:"0 0 11px"}}>
-              Esta lectura describe el patrón observado en la evaluación y los procesos explorados. Las categorías expresan diferencias relativas dentro de las tareas administradas.
+              El desempeño se refiere a las tareas realizadas. Los ejemplos cotidianos ilustran cada función y sirven para conversar sobre cómo se manifiesta fuera de la evaluación.
             </p>
             <div className="nf-assessment-interpretation-list">
               {interpreted.map(({h,pct,dom,interpretation})=><div key={h.id} className="nf-assessment-interpretation">
@@ -17772,8 +17809,12 @@ function ReporteEvolucionImprimible({ paciente }) {
                   <strong>{dom?.label || h.id}</strong>
                   <em>{interpretation.status}{pct!==null?` · ${pct}%`:""}</em>
                 </div>
-                <p><b>Función explorada:</b> {interpretation.definition}</p>
-                <p><b>Desempeño observado:</b> {interpretation.observation}</p>
+                <p className="nf-assessment-observation"><b>Desempeño en la evaluación.</b> {interpretation.observation}</p>
+                <dl className="nf-assessment-explanation">
+                  <div><dt>Función cognitiva</dt><dd>{interpretation.definition}</dd></div>
+                  {interpretation.neuropsychology && <div><dt>Explicación neuropsicológica</dt><dd>{interpretation.neuropsychology}</dd></div>}
+                  {interpretation.dailyExample && <div><dt>En la vida cotidiana</dt><dd>{interpretation.dailyExample}</dd></div>}
+                </dl>
                 {!!interpretation.subcomponents.length&&<p className="nf-assessment-processes"><b>Procesos explorados:</b> {interpretation.subcomponents.join(" · ")}</p>}
               </div>)}
             </div>
