@@ -4,11 +4,11 @@ import "./reportCharts.css";
 const percent = new Intl.NumberFormat("es-CO", { maximumFractionDigits: 1 });
 const count = value => Number.isSafeInteger(value) && value >= 0 ? value : null;
 const outcomes = [
-  ["Aciertos", "#087e80"],
-  ["Errores", "#c74954"],
-  ["Omisiones", "#a66a10"],
-  ["Comisiones", "#7050b9"],
-  ["Falsas alarmas", "#376aa5"],
+  ["Aciertos", "#087c50"],
+  ["Errores", "#c52c44"],
+  ["Omisiones", "#e6a000"],
+  ["Comisiones", "#7535b7"],
+  ["Falsas alarmas", "#1675cd"],
 ];
 
 function responseCounts({ correct, errors, omissions, commissions, falseAlarms, errorsIncludeDetails }) {
@@ -86,14 +86,16 @@ function AreaChart({ points, unit }) {
 function ResponseChart({ tallies, recordedRows }) {
   const total = tallies.reduce((sum, row) => sum + row.total, 0);
   const circumference = 2 * Math.PI * 40;
+  const showSeparators = tallies.filter(({ total }) => total > 0).length > 1;
   let offset = 0;
   return <>
     {total > 0 && <svg className="nf-report-donut" viewBox="0 0 110 110" aria-hidden="true">
       {tallies.map(({ total: value }, index) => {
         if (!value) return null;
         const length = circumference * value / total;
+        const gap = showSeparators ? Math.min(1.3, length * .22) : 0;
         const segment = <circle key={index} cx="55" cy="55" r="40" fill="none" stroke={outcomes[index][1]}
-          strokeWidth="16" strokeDasharray={`${length} ${circumference}`} strokeDashoffset={-offset} transform="rotate(-90 55 55)"/>;
+          strokeWidth="20" strokeDasharray={`${length - gap} ${circumference}`} strokeDashoffset={-offset - gap / 2} transform="rotate(-90 55 55)"/>;
         offset += length;
         return segment;
       })}
