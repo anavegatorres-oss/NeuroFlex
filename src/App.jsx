@@ -1430,6 +1430,7 @@ const NFLineIcon = ({ name = "default", size = 20, stroke = "currentColor" }) =>
 // La identidad visual comparte lenguaje con la interfaz, pero estos componentes
 // se mantienen separados para no alterar accidentalmente una tarea clínica.
 const NF_STIMULUS_OBJECTS = {
+  leaf:"Hoja",
   dog:"Perro",cat:"Gato",bird:"Ave",fish:"Pez",rabbit:"Conejo",butterfly:"Mariposa",
   turtle:"Tortuga",cow:"Vaca",elephant:"Elefante",frog:"Rana",penguin:"Pingüino",bee:"Abeja",
   flower:"Flor",car:"Automóvil",house:"Casa",book:"Libro",clock:"Reloj",balloon:"Globo",
@@ -1440,6 +1441,7 @@ const NF_STIMULUS_OBJECTS = {
 };
 
 const NF_OBJECT_PNGS = {
+  leaf: "/neuroflex-assets/stimuli/objects/hoja.png",
   umbrella: "/neuroflex-assets/stimuli/objects/umbrella.png",
   key: "/neuroflex-assets/stimuli/objects/key.png",
   anchor: "/neuroflex-assets/stimuli/objects/anchor.png",
@@ -2099,7 +2101,7 @@ const ASSESSMENT_TASKS_V2 = {
     limitations: ["Necesita integrarse longitudinalmente dentro de la batería."],
   },
   "NF-E12": {
-    id: "NF-E12", name: "¿Qué es?", version: "2.1",
+    id: "NF-E12", name: "¿Qué es?", version: "2.2",
     primaryDomain: "lenguaje", secondaryDomains: ["gnosias"],
     processes: ["denominacion","acceso_lexico"],
     conceptualReferences: ["Boston Naming / paradigmas de denominación"],
@@ -4313,6 +4315,7 @@ const EX_ADULTO = {
       Component: ({ onDone, modoMayor, difficultyLevel = 3 }) => {
         const M=!!modoMayor,L=clampAdaptiveLevel(difficultyLevel);
         const EASY=[
+          {kind:"leaf",label:"hoja"},
           {kind:"clock",label:"reloj"},{kind:"scissors",label:"tijeras"},{kind:"key",label:"llave"},{kind:"cactus",label:"cactus"}
         ];
         const HARD=[
@@ -7871,11 +7874,6 @@ function NFNamingObject({ kind, size = 150 }) {
     <circle cx="80" cy="80" r="5" fill={stroke}/>
   </svg>;
 
-  if(kind==="feather") return <svg viewBox="0 0 160 160" style={style} role="img" aria-label="Objeto para denominar">
-    <path d="M38 128 Q42 62 116 28 Q120 82 62 119 Q50 126 38 128 Z" {...common}/>
-    <path d="M42 126 L104 48 M70 86 L52 78 M84 70 L103 67 M58 103 L43 99" {...common}/>
-  </svg>;
-
   if(kind==="ladder") return <svg viewBox="0 0 160 160" style={style} role="img" aria-label="Objeto para denominar">
     <path d="M48 25 L38 136 M112 25 L122 136" {...common}/>
     {[48,68,88,108,128].map(y=><path key={y} d={`M46 ${y} H114`} {...common}/>)}
@@ -7897,7 +7895,7 @@ function NFE12Naming({ paciente, onDone }) {
     {kind:"bell",answer:"campana",accepted:["campana"]},
     {kind:"key",answer:"llave",accepted:["llave"]},
     {kind:"compass",answer:"brújula",accepted:["brujula"]},
-    {kind:"feather",answer:"pluma",accepted:["pluma"]},
+    {kind:"leaf",answer:"hoja",accepted:["hoja","hoja de árbol","hoja de planta"]},
     {kind:"ladder",answer:"escalera",accepted:["escalera"]},
     {kind:"magnet",answer:"imán",accepted:["iman"]},
   ];
@@ -7925,9 +7923,9 @@ function NFE12Naming({ paciente, onDone }) {
         meanResponseMs:meanNum(rs.map(r=>r.rt)),
         medianResponseMs:medianNum(rs.map(r=>r.rt)),
         responseVariabilityMs:sdNum(rs.map(r=>r.rt)),
-        taskVersionAdministered:"NF-E12-2.1"
+        taskVersionAdministered:"NF-E12-2.2"
       },{
-        notes:"Versión 2.1 con ocho estímulos NeuroFlex en PNG y SVG. La apariencia no depende de emojis o pictogramas del sistema operativo. Las respuestas se comparan con términos aceptados predefinidos y la interpretación sigue siendo descriptiva."
+        notes:"Versión 2.2 con ocho estímulos NeuroFlex en PNG y SVG. La apariencia no depende de emojis o pictogramas del sistema operativo. Las respuestas se comparan con términos aceptados predefinidos y la interpretación sigue siendo descriptiva."
       }));
       return;
     }
@@ -7936,7 +7934,7 @@ function NFE12Naming({ paciente, onDone }) {
     started.current=Date.now();
   };
 
-  return <AssessmentTaskShell taskId="NF-E12" paciente={paciente} note="Versión 2.1 con estímulos visuales NeuroFlex. No utiliza láminas del Boston Naming Test ni pictogramas dependientes del dispositivo.">
+  return <AssessmentTaskShell taskId="NF-E12" paciente={paciente} note="Versión 2.2 con estímulos visuales NeuroFlex. No utiliza láminas del Boston Naming Test ni pictogramas dependientes del dispositivo.">
     <div style={{textAlign:"center"}}>
       <p style={{fontWeight:700}}>Escribe el nombre del objeto.</p>
       <div style={{
