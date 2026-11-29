@@ -15879,18 +15879,32 @@ function getPatientProgressDelta(paciente) {
 
 function DashboardProfesional({ user, onOpen }) {
   const [pacientes, setPacientes] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [loadError,setLoadError] = useState(false);
+  const [status,setStatus] = useState("loading");
+  const [attempt,setAttempt] = useState(0);
 
   useEffect(() => {
-    (async () => {
-      try {
-        const snap = await getDocs(query(collection(firestore, "pacientes"), where("profesionalId", "==", user.uid)));
-        setPacientes(snap.docs.map(d => ({ id: d.id, ...d.data() })));
-      } catch(e) { setLoadError(true); }
-      setLoading(false);
-    })();
-  }, []);
+    let current = true;
+    setStatus("loading");
+    const timeout = setTimeout(() => {
+      if (current) setStatus("timeout");
+    }, 10000);
+
+    getDocs(query(collection(firestore,"pacientes"),where("profesionalId","==",user.uid)))
+      .then(snapshot=>{
+        if (!current) return;
+        setPacientes(snapshot.docs.map(item=>({...item.data(),id:item.id})));
+        setStatus("ready");
+      })
+      .catch(()=>{
+        if (current) setStatus("error");
+      })
+      .finally(()=>clearTimeout(timeout));
+
+    return ()=>{
+      current=false;
+      clearTimeout(timeout);
+    };
+  }, [user.uid,attempt]);
 
   const pendingGroups = [
     {title:"Avances por retomar",icon:"history",color:COLORS.warning,items:[]},
@@ -15921,10 +15935,13 @@ function DashboardProfesional({ user, onOpen }) {
     .sort((a, b) => new Date(b.date) - new Date(a.date))
     .slice(0, 6);
 
-  if (loading) return <div style={{ textAlign: "center", padding: 60, color: COLORS.textMuted }}>Cargando...</div>;
-
-  if (loadError) return <Card><p role="alert">No se pudo cargar el panel clínico.</p>
-    <BtnSecondary onClick={()=>window.location.reload()}>Reintentar</BtnSecondary></Card>;
+  if (status === "loading") return <Card><p role="status">Cargando el panel clínico…</p></Card>;
+  if (status !== "ready") return <Card>
+    <p role="alert">{status==="timeout"
+      ? "El panel está tardando más de lo esperado."
+      : "No se pudo cargar el panel clínico."}</p>
+    <BtnSecondary style={{marginTop:12}} onClick={()=>setAttempt(value=>value+1)}>Reintentar</BtnSecondary>
+  </Card>;
 
   return (
     <>
