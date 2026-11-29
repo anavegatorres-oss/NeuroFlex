@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef, useMemo, useContext, createContext } from "react";
 import { initializeApp } from "firebase/app";
-import { getFirestore, doc, setDoc, getDoc, getDocs, collection, deleteDoc, query, where, orderBy, addDoc, updateDoc } from "firebase/firestore";
+import { getFirestore, runTransaction, doc, setDoc, getDoc, getDocs, collection, deleteDoc, query, where, orderBy, addDoc, updateDoc } from "firebase/firestore";
 import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged, createUserWithEmailAndPassword } from "firebase/auth";
 
 // ─── FIREBASE CONFIG ───────────────────────────────────────────────────────────
@@ -9978,7 +9978,7 @@ function EvaluationV2FullProtocol({ paciente, familiarization, onSave, onExit, r
     "NF-E34":NFE34VisualLearning,
   };
 
-  const [step,setStep]=useState(()=>resumeDraft?.assessmentMode==="full"?Math.min(resumeDraft.step||0,protocol.length-1):0);
+  const [step,setStep]=useState(()=>resumeDraft?.assessmentMode==="full"?Math.min(resumeDraft.step||0,protocol.length):0);
   useWorkspaceScrollReset(step);
   const [taskResults,setTaskResults]=useState(()=>resumeDraft?.assessmentMode==="full"?(resumeDraft.taskResults||[]):[]);
   const [verbalMemory,setVerbalMemory]=useState(()=>resumeDraft?.assessmentMode==="full"?(resumeDraft.verbalMemory||null):null);
@@ -9988,29 +9988,90 @@ function EvaluationV2FullProtocol({ paciente, familiarization, onSave, onExit, r
   const [finalRecord,setFinalRecord]=useState(null);
   const startedAt=useRef(resumeDraft?.startedAt || new Date().toISOString());
 
-  const advance=()=>setStep(s=>s+1);
-  const pushResult=(r)=>{
-    setTaskResults(prev=>[...prev.filter(x=>x?.taskId!==r?.taskId),r]);
-    advance();
+  const [checkpointStatus, setCheckpointStatus] = useState("idle");
+  const pendingCheckpoint = useRef(null);
+  const savingCheckpoint = useRef(false);
+  const effectiveFamiliarization = resumeDraft?.familiarization ?? familiarization;
+
+  const saveCheckpoint = async () => {
+    const pending = pendingCheckpoint.current;
+    if (!pending || savingCheckpoint.current) return;
+    savingCheckpoint.current = true;
+    setCheckpointStatus("saving");
+    try {
+      await onSaveDraft?.(pending.draft, pending.previousStep);
+      const draft = pending.draft;
+      pendingCheckpoint.current = null;
+      setTaskResults(draft.taskResults);
+      setVerbalMemory(draft.verbalMemory);
+      setProspective(draft.prospective);
+      setPauses(draft.pauses);
+      setInterruptions(draft.interruptions);
+      setStep(draft.step);
+      setCheckpointStatus("saved");
+      if (pending.exit) onExit?.();
+    } catch (error) {
+      console.error("Error guardando avance de evaluación:", error);
+      setCheckpointStatus("error");
+    } finally {
+      savingCheckpoint.current = false;
+    }
   };
+
+  const advance = (updates = {}, exit = false) => {
+    if (pendingCheckpoint.current) return;
+    const draft = {
+      version:"NF-EVAL-DRAFT-1.0",assessmentMode:"full",step:step+1,
+      taskResults,verbalMemory,prospective,pauses,interruptions,
+      familiarization:effectiveFamiliarization||null,startedAt:startedAt.current,
+      savedAt:new Date().toISOString(),totalTaskCount:34,...updates,
+    };
+    draft.completedTaskCount = draft.taskResults.filter(Boolean).length;
+    pendingCheckpoint.current = {draft, previousStep:step, exit};
+    void saveCheckpoint();
+  };
+
+  const pushResult = r => advance({taskResults:[...taskResults.filter(x=>x?.taskId!==r?.taskId),r]});
+  const finishPause = (data, exit = false) => advance({
+    pauses:[...pauses,data],
+    interruptions:data.interruptionNote ? [...interruptions,{...data,type:"pause_interruption"}] : interruptions,
+  }, exit);
+
+  useEffect(() => {
+    if (checkpointStatus !== "saving" && checkpointStatus !== "error") return;
+    const preventLoss = event => { event.preventDefault(); event.returnValue = ""; };
+    window.addEventListener("beforeunload", preventLoss);
+    return () => window.removeEventListener("beforeunload", preventLoss);
+  }, [checkpointStatus]);
 
   useEffect(()=>{
     if(step<protocol.length || finalRecord) return;
     const record=makeFullAssessmentRecordV2({
       taskResults,
-      familiarization,
+      familiarization:effectiveFamiliarization,
       pauses,
       interruptions,
       startedAt:startedAt.current,
     });
     setFinalRecord(record);
-  },[step,finalRecord,taskResults,familiarization,pauses,interruptions]);
+  },[step,finalRecord,taskResults,effectiveFamiliarization,pauses,interruptions]);
+
+  if (checkpointStatus === "saving" || checkpointStatus === "error") {
+    return <Card style={{maxWidth:600,margin:"24px auto",textAlign:"center"}}>
+      {checkpointStatus === "saving"
+        ? <p role="status">Guardando el avance de la evaluación…</p>
+        : <>
+          <p role="alert">El avance aún no se confirmó. Conserva esta pantalla abierta y vuelve a intentar.</p>
+          <BtnPrimary onClick={saveCheckpoint} style={{marginTop:12}}>Reintentar guardado</BtnPrimary>
+        </>}
+    </Card>;
+  }
 
   if(finalRecord){
     return <div style={{maxWidth:940,margin:"0 auto"}}>
       <AssessmentV2ProfileView evalData={finalRecord} paciente={paciente}/>
       <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:10,marginTop:14}}>
-        <BtnSecondary onClick={onExit}>Salir sin guardar</BtnSecondary>
+        <BtnSecondary onClick={onExit}>Continuar en otra cita</BtnSecondary>
         <BtnPrimary onClick={()=>onSave(finalRecord)}>Guardar como evaluación activa</BtnPrimary>
       </div>
     </div>;
@@ -10026,21 +10087,8 @@ function EvaluationV2FullProtocol({ paciente, familiarization, onSave, onExit, r
 
   if(current.type==="pause"){
     return <AssessmentPauseScreen number={current.number} total={4}
-      onSaveForLater={onSaveDraft?async(data)=>{
-        const nextPauses=[...pauses,data];
-        await onSaveDraft({
-          version:"NF-EVAL-DRAFT-1.0",assessmentMode:"full",step:step+1,
-          taskResults,verbalMemory,prospective,pauses:nextPauses,interruptions,
-          familiarization:familiarization||null,startedAt:startedAt.current,
-          savedAt:new Date().toISOString(),completedTaskCount:taskResults.filter(Boolean).length,totalTaskCount:34
-        });
-        onExit?.();
-      }:null}
-      onContinue={(data)=>{
-        setPauses(p=>[...p,data]);
-        if(data.interruptionNote) setInterruptions(x=>[...x,{...data,type:"pause_interruption"}]);
-        advance();
-      }}
+      onSaveForLater={onSaveDraft ? data=>finishPause(data,true) : null}
+      onContinue={finishPause}
     />;
   }
 
@@ -10050,15 +10098,19 @@ function EvaluationV2FullProtocol({ paciente, familiarization, onSave, onExit, r
         <span>Evaluación cognitiva completa · {completed}/34 tareas registradas</span><span>{progress}%</span>
       </div>
       <ProgressBar value={progress} color={COLORS.primary}/>
+      {onSaveDraft && completed > 0 && <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",gap:8,flexWrap:"wrap",marginTop:6}}>
+        <span role="status">Avance guardado</span>
+        <BtnSecondary onClick={onExit}>Continuar en otra cita</BtnSecondary>
+      </div>}
     </div>
     {child}
   </div>;
 
   if(current.id==="NF-E09-encode"){
-    return wrapper(<NFE09LearningPhase paciente={paciente} onEncoded={data=>{setVerbalMemory(data);advance()}}/>);
+    return wrapper(<NFE09LearningPhase paciente={paciente} onEncoded={data=>advance({verbalMemory:data})}/>);
   }
   if(current.id==="NF-E11-encode"){
-    return wrapper(<NFE11ProspectiveEncode paciente={paciente} onEncoded={data=>{setProspective(data);advance()}}/>);
+    return wrapper(<NFE11ProspectiveEncode paciente={paciente} onEncoded={data=>advance({prospective:data})}/>);
   }
   if(current.id==="NF-E09-delayed"){
     return wrapper(<NFE09DelayedPhase paciente={paciente} memoryData={verbalMemory} onDone={pushResult}/>);
@@ -13559,7 +13611,9 @@ function ContenidoEvaluacionAdulto({ paciente, onFinish, onCancel, onSaveDraft }
       {paciente?.evaluationDraft?.assessmentMode === "full" && (
         <div className="nf-workspace-notice">
           <strong>Evaluación completa pendiente</strong>
-          <p>Hay {paciente.evaluationDraft.completedTaskCount || 0} de 34 tareas guardadas. Elige la batería completa para retomar desde el siguiente bloque.</p>
+          <p>Hay {paciente.evaluationDraft.completedTaskCount || 0} de 34 tareas guardadas. Retoma desde la siguiente tarea pendiente.</p>
+          <BtnSecondary onClick={()=>{setFamiliarization(paciente.evaluationDraft.familiarization ?? null);setPhase("phase39");}}
+            style={{marginTop:8}}>Retomar evaluación</BtnSecondary>
         </div>
       )}
 
@@ -16528,6 +16582,7 @@ function PerfilPaciente({ paciente: pacienteInit, onVolver, profesionalUid, onIn
   const setPac = (p) => { setPaciente(p); onPacienteUpdate?.(p); };
   const [tab, setTab] = useState("info");
   const [showEval, setShowEval] = useState(false);
+  const savingEvaluation = useRef(false);
   const [reportSessionNumber, setReportSessionNumber] = useState(null);
   const TABS = [
     { id: "info", label: "Resumen clínico" },
@@ -16543,18 +16598,25 @@ function PerfilPaciente({ paciente: pacienteInit, onVolver, profesionalUid, onIn
 
   const portalView = tab === "portal" ? <NFPortalProfessional paciente={paciente} profesionalUid={profesionalUid} onUpdate={setPac}/> : null;
 
-  const saveEvaluationDraft = async (draft) => {
-    try {
-      await updateDoc(doc(firestore, "pacientes", paciente.id), { evaluationDraft: draft });
-      setPac({...paciente,evaluationDraft:draft});
-    } catch(e) {
-      console.error("Error guardando progreso de evaluación:", e);
-      alert("No se pudo guardar el progreso de la evaluación.");
-      throw e;
-    }
+  const saveEvaluationDraft = async (draft, previousStep) => {
+    const patientDoc = doc(firestore, "pacientes", paciente.id);
+    const cleanDraft = JSON.parse(JSON.stringify(draft));
+    await runTransaction(firestore, async transaction => {
+      const snapshot = await transaction.get(patientDoc);
+      const existing = snapshot.data()?.evaluationDraft;
+      if (existing?.startedAt === draft.startedAt && existing.step === draft.step && existing.savedAt === draft.savedAt) return;
+      if ((existing && (existing.startedAt !== draft.startedAt || existing.step !== previousStep)) ||
+          (!existing && previousStep > 0)) {
+        throw new Error("El borrador cambió en otra sesión");
+      }
+      transaction.update(patientDoc, {evaluationDraft:cleanDraft});
+    });
+    setPac({...paciente,evaluationDraft:cleanDraft});
   };
 
   const saveEval = async (evalData) => {
+    if (savingEvaluation.current) return;
+    savingEvaluation.current = true;
     try {
       const previousHistory = getEvaluationHistory(paciente);
       const normalized = normalizeEvaluationRecord(evalData, {
@@ -16589,6 +16651,8 @@ function PerfilPaciente({ paciente: pacienteInit, onVolver, profesionalUid, onIn
     } catch(e) {
       console.error("Error guardando evaluación:", e);
       alert("No se pudo guardar la evaluación. Los resultados no se reemplazaron.");
+    } finally {
+      savingEvaluation.current = false;
     }
   };
 
@@ -16673,6 +16737,10 @@ function PerfilPaciente({ paciente: pacienteInit, onVolver, profesionalUid, onIn
         ))}
       </div>
 
+      {paciente.supervisedSessionDraft && <Card style={{marginBottom:16}}>
+        <p>Sesión pendiente · {paciente.supervisedSessionDraft.results.length} ejercicios guardados</p>
+        <BtnSecondary onClick={onIniciarSesion}>Retomar sesión</BtnSecondary>
+      </Card>}
       <ClinicalStatusBanner paciente={paciente} onGo={setTab} onSession={onIniciarSesion} />
 
       {/* Tab content */}
@@ -18928,6 +18996,8 @@ function PerfilPacienteWrapper({ paciente: pacienteInit, onVolver, profesionalUi
   const [config, setConfig] = useState(null);
   const [prescription, setPrescription] = useState(null);
   const [ultimaSesion, setUltimaSesion] = useState(null);
+  const sessionRun = useRef(null);
+  const savingSession = useRef(false);
 
   const refreshPaciente = async () => {
     try {
@@ -18950,12 +19020,32 @@ function PerfilPacienteWrapper({ paciente: pacienteInit, onVolver, profesionalUi
     setFlow("prescription");
   };
 
-  const iniciarSesion = cfg => {
+  const iniciarSesion = (cfg, draft = null) => {
+    sessionRun.current = {id:draft?.id || crypto.randomUUID(), initialDraft:draft};
     setConfig(cfg);
     setFlow("sesion");
   };
 
+  const saveSessionDraft = async (results, _originalPrescription, prescription) => {
+    const patientDoc = doc(firestore, "pacientes", paciente.id);
+    const draft = JSON.parse(JSON.stringify({
+      id:sessionRun.current.id, config:{...config,prescription}, results,
+      savedAt:new Date().toISOString(),
+    }));
+    await runTransaction(firestore, async transaction => {
+      const current = (await transaction.get(patientDoc)).data()?.supervisedSessionDraft;
+      if (current && (current.id !== draft.id || current.results.length >= results.length)) {
+        throw new Error("La sesión cambió en otra pantalla");
+      }
+      if (!current && results.length > 1) throw new Error("El borrador ya no está activo");
+      transaction.update(patientDoc, {supervisedSessionDraft:draft});
+    });
+    setPaciente(current => ({...current,supervisedSessionDraft:draft}));
+  };
+
   const finalizarSesion = async sesion => {
+    if (savingSession.current) return;
+    savingSession.current = true;
     try {
       const adaptiveProfile = sesion.adaptiveEnabled
         ? buildUpdatedAdaptiveProfile(paciente, sesion.results || [])
@@ -18966,19 +19056,26 @@ function PerfilPacienteWrapper({ paciente: pacienteInit, onVolver, profesionalUi
         adaptiveProfileVersion: adaptiveProfile?.version || null,
       };
 
-      const sesiones = [...(paciente.sesiones || []), sesionConAdaptacion];
-      await updateDoc(doc(firestore, "pacientes", paciente.id), {
-        sesiones,
-        adaptiveProfile,
+      const patientDoc = doc(firestore,"pacientes",paciente.id);
+      const updated = await runTransaction(firestore, async transaction => {
+        const snapshot = await transaction.get(patientDoc);
+        const current = snapshot.data();
+        const draft = current?.supervisedSessionDraft;
+        if ((draft && (draft.id !== sessionRun.current.id || draft.results.length !== sesion.results.length)) || (sesion.results.length && !draft)) {
+          throw new Error("La sesión cambió en otra pantalla");
+        }
+        const sesiones = [...(current.sesiones || []),sesionConAdaptacion];
+        transaction.update(patientDoc, {sesiones,adaptiveProfile,supervisedSessionDraft:null});
+        return {...current,id:snapshot.id,sesiones,adaptiveProfile,supervisedSessionDraft:null};
       });
-
-      const updated = { ...paciente, sesiones, adaptiveProfile };
       setPaciente(updated);
       setUltimaSesion(sesionConAdaptacion);
       setFlow("reporte");
     } catch (e) {
       console.error("Error guardando sesión:", e);
       alert("No se pudo guardar la sesión. NeuroFlex no avanzará al reporte para evitar mostrar datos como guardados cuando no lo están. Intenta nuevamente.");
+    } finally {
+      savingSession.current = false;
     }
   };
 
@@ -19010,6 +19107,8 @@ function PerfilPacienteWrapper({ paciente: pacienteInit, onVolver, profesionalUi
         paciente={paciente}
         config={config}
         sesionNum={(paciente.sesiones?.length || 0) + 1}
+        restoreDraft={sessionRun.current.initialDraft}
+        onCheckpoint={saveSessionDraft}
         onFinalizar={finalizarSesion}
         onCancelar={() => setFlow("perfil")}
       />
@@ -19034,7 +19133,11 @@ function PerfilPacienteWrapper({ paciente: pacienteInit, onVolver, profesionalUi
       paciente={paciente}
       onVolver={onVolver}
       profesionalUid={profesionalUid}
-      onIniciarSesion={() => setFlow("config")}
+      onIniciarSesion={() => {
+        const draft = paciente.supervisedSessionDraft;
+        if (draft) iniciarSesion(draft.config,draft);
+        else setFlow("config");
+      }}
       onPacienteUpdate={p => setPaciente(p)}
     />
   );
@@ -20379,12 +20482,35 @@ function ContenidoSesionActiva({ paciente, config, sesionNum, onFinalizar, onCan
   const t0 = useRef(Date.now());
   const autoTimer = useRef();
 
-  // Guardado incremental de cada ejercicio, solo cuando el portal pasa onCheckpoint.
+  const [checkpointStatus, setCheckpointStatus] = useState("idle");
+  const savingCheckpoint = useRef(false);
+  const persistResults = async () => {
+    if (!onCheckpoint || savingCheckpoint.current) return;
+    savingCheckpoint.current = true;
+    setCheckpointStatus("saving");
+    try {
+      const prescription = queue.map(({ex,...item}) => ({...item,exId:ex.id}));
+      await onCheckpoint(results,config.prescription || [],prescription);
+      checkpointCount.current = results.length;
+      setCheckpointStatus("saved");
+    } catch (error) {
+      console.error("Error guardando avance de entrenamiento:",error);
+      setCheckpointStatus("error");
+    } finally {
+      savingCheckpoint.current = false;
+    }
+  };
+
   useEffect(() => {
-    if (!onCheckpoint || results.length <= checkpointCount.current) return;
-    checkpointCount.current = results.length;
-    onCheckpoint(results, config.prescription || []).catch(e => console.error("Guardado parcial domiciliario:", e));
-  }, [results, onCheckpoint, config.prescription]);
+    if (onCheckpoint && results.length > checkpointCount.current) void persistResults();
+  }, [results]);
+
+  useEffect(() => {
+    if (checkpointStatus !== "saving" && checkpointStatus !== "error") return;
+    const preventLoss = event => { event.preventDefault(); event.returnValue = ""; };
+    window.addEventListener("beforeunload",preventLoss);
+    return () => window.removeEventListener("beforeunload",preventLoss);
+  }, [checkpointStatus]);
 
   // Leer instrucción en voz al montar cada ejercicio
   useEffect(() => {
@@ -20520,7 +20646,6 @@ function ContenidoSesionActiva({ paciente, config, sesionNum, onFinalizar, onCan
       setPhase("done");
     } else {
       setPhase("between");
-      if (!avanceManual) autoTimer.current = setTimeout(() => siguiente(), 3000);
     }
   };
 
@@ -20534,7 +20659,6 @@ function ContenidoSesionActiva({ paciente, config, sesionNum, onFinalizar, onCan
       setPhase("done");
     } else {
       setPhase("between");
-      if (!avanceManual) autoTimer.current = setTimeout(() => siguiente(), 3000);
     }
   };
 
@@ -20624,6 +20748,21 @@ function ContenidoSesionActiva({ paciente, config, sesionNum, onFinalizar, onCan
 
   useWorkspaceScrollReset(cur, phase);
 
+  useEffect(() => {
+    if (phase !== "between" || avanceManual || (onCheckpoint && results.length > checkpointCount.current)) return;
+    autoTimer.current = setTimeout(siguiente,3000);
+    return () => clearTimeout(autoTimer.current);
+  }, [phase, avanceManual, checkpointStatus, results]);
+
+  if (onCheckpoint && results.length > checkpointCount.current) {
+    return <Card style={{maxWidth:600,margin:"24px auto",textAlign:"center"}}>
+      {checkpointStatus === "error" ? <>
+        <p role="alert">El avance aún no se confirmó. Conserva esta pantalla abierta y vuelve a intentar.</p>
+        <BtnPrimary onClick={persistResults} style={{marginTop:12}}>Reintentar guardado</BtnPrimary>
+      </> : <p role="status">Guardando el ejercicio…</p>}
+    </Card>;
+  }
+
   if (queue.length === 0) return (
     <Card style={{ textAlign: "center", padding: 40 }}>
       <p style={{ color:"var(--nf-activity-muted, "+COLORS.textMuted+")" }}>No hay ejercicios disponibles para las áreas seleccionadas.</p>
@@ -20712,6 +20851,10 @@ function ContenidoSesionActiva({ paciente, config, sesionNum, onFinalizar, onCan
         <p style={{ color:"var(--nf-activity-muted, "+COLORS.textMuted+")", fontSize: mayor ? "var(--nf-activity-text, .92rem)" : "var(--nf-activity-text, .78rem)", margin: "-12px 0 20px" }}>
           Nivel de apoyo: <strong>{supportLabel(getTrackedSupportLevel(lastResult))}</strong>
         </p>
+        {onCheckpoint && <div style={{marginBottom:16}}>
+          <p role="status">Avance guardado</p>
+          <BtnSecondary onClick={onCancelar} style={{marginTop:8}}>Continuar en otra cita</BtnSecondary>
+        </div>}
 
         {shouldMonitorLoad() && <div style={{margin:"0 0 20px",padding:mayor?18:14,borderRadius:14,border:`1px solid ${COLORS.border}`,background:COLORS.bg,textAlign:"left"}}>
           <div style={{display:"flex",justifyContent:"space-between",gap:8,alignItems:"center",marginBottom:8}}>
