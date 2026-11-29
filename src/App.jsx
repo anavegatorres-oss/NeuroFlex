@@ -16601,11 +16601,110 @@ function NFPatientPersonalInfoEditor({paciente,onUpdate}){
   </Card>;
 }
 
-function PerfilPaciente({ paciente: pacienteInit, onVolver, profesionalUid, onIniciarSesion, onPacienteUpdate }) {
+const NF_PROGRAM_SESSION_COUNT = 15;
+const NF_PROGRAM_SESSION_MINUTES = 25;
+
+function nfProgramBaselineId(paciente) {
+  return paciente.activeEvaluationId || paciente.eval?.evaluationId || `legacy:${paciente.eval?.date || "baseline"}`;
+}
+
+function NFSessionProgram({paciente,onUpdate,onStart}) {
+  const baselineId = nfProgramBaselineId(paciente);
+  const saved = paciente.sessionProgram?.baselineId === baselineId ? paciente.sessionProgram : null;
+  const domains = Object.keys(DOMINIOS_ADULTO).filter(id => EX_ADULTO[id]?.length);
+  const suggested = buildRehabilitationPlanFromEvaluation(paciente)
+    .filter(area => domains.includes(area.id) && ["objetivo","seguimiento"].includes(area.estado))
+    .sort((a,b) => Number(b.estado === "objetivo") - Number(a.estado === "objetivo"))
+    .map(area => area.id);
+  const [primary,setPrimary] = useState(saved?.primary || suggested[0] || "");
+  const [secondary,setSecondary] = useState(saved?.secondary || suggested.slice(1,3));
+  const [saving,setSaving] = useState(false);
+  const [error,setError] = useState("");
+  const completed = new Set((paciente.sesiones || [])
+    .filter(session => saved && session.programSession?.programId === saved.id)
+    .map(session => session.programSession.number));
+  const next = saved?.sessions.find(session => !completed.has(session.number));
+  const complementary = secondary.filter(id => id !== primary);
+
+  const save = async () => {
+    if (!primary || saving) return;
+    setSaving(true);
+    setError("");
+    try {
+      const sessions = Array.from({length:NF_PROGRAM_SESSION_COUNT},(_,index) => ({
+        number:index+1,
+        minutes:NF_PROGRAM_SESSION_MINUTES,
+        areas:[primary,...complementary],
+      }));
+      const sessionProgram = {
+        id:crypto.randomUUID(),baselineId,primary,secondary:complementary,sessions,
+        createdAt:new Date().toISOString(),
+      };
+      const patientRef = doc(firestore,"pacientes",paciente.id);
+      const updated = await runTransaction(firestore,async transaction => {
+        const snapshot = await transaction.get(patientRef);
+        const current = snapshot.data();
+        if (!current || !getActiveEvaluation(current) || nfProgramBaselineId(current) !== baselineId) {
+          throw new Error("La evaluación vigente cambió. Vuelve a abrir el perfil.");
+        }
+        if (current.sessionProgram?.baselineId === baselineId) {
+          return {...current,id:snapshot.id};
+        }
+        transaction.update(patientRef,{sessionProgram});
+        return {...current,id:snapshot.id,sessionProgram};
+      });
+      onUpdate(updated);
+    } catch (e) {
+      console.error("Error guardando programa de sesiones:",e);
+      setError("No se pudo guardar el programa. Puedes volver a intentarlo desde esta evaluación.");
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  return <Card style={{marginBottom:18,padding:20}}>
+    <h3>Programa de 15 sesiones</h3>
+    <p style={{margin:"8px 0 14px"}}>{saved
+      ? `${completed.size} de ${NF_PROGRAM_SESSION_COUNT} completadas · ${NF_PROGRAM_SESSION_MINUTES} minutos estimados por sesión`
+      : "Propuesta de 15 sesiones de unos 25 minutos a partir de la evaluación vigente. Confirma el área principal y las complementarias."}</p>
+    {saved ? <>
+      <p>Principal · {DOMINIOS_ADULTO[saved.primary]?.label}</p>
+      {!!saved.secondary.length && <p>Complementarias · {saved.secondary.map(id=>DOMINIOS_ADULTO[id]?.label).join(", ")}</p>}
+      <ol style={{paddingLeft:24,margin:"10px 0"}}>
+        {saved.sessions.map(session=><li key={session.number}>
+          Sesión {session.number} · {session.minutes} min · {completed.has(session.number)?"Completada":"Pendiente"}
+        </li>)}
+      </ol>
+      {next && <BtnPrimary disabled={!!paciente.supervisedSessionDraft} onClick={()=>onStart(saved,next)}>
+        Revisar sesión {next.number}
+      </BtnPrimary>}
+      {next && paciente.supervisedSessionDraft && <p>Retoma la sesión pendiente antes de iniciar otra.</p>}
+    </> : <>
+      <NFDropdown label="Área principal" value={primary} onChange={e=>setPrimary(e.target.value)}>
+        <option value="">Selecciona el área principal</option>
+        {domains.map(id=><option value={id} key={id}>{DOMINIOS_ADULTO[id].label}</option>)}
+      </NFDropdown>
+      <fieldset style={{margin:"12px 0",padding:12,border:`1px solid ${COLORS.border}`}}>
+        <legend>Áreas complementarias</legend>
+        <div style={{display:"flex",flexWrap:"wrap",gap:12}}>
+          {domains.filter(id=>id!==primary).map(id=><label key={id}>
+            <input type="checkbox" checked={secondary.includes(id)}
+              onChange={e=>setSecondary(list=>e.target.checked?[...list,id]:list.filter(item=>item!==id))}/>
+            {" "}{DOMINIOS_ADULTO[id].label}
+          </label>)}
+        </div>
+      </fieldset>
+      <BtnPrimary disabled={!primary || saving} onClick={save}>{saving?"Guardando…":"Guardar las 15 sesiones"}</BtnPrimary>
+    </>}
+    {error && <p role="alert" style={{marginTop:8}}>{error}</p>}
+  </Card>;
+}
+
+function PerfilPaciente({ paciente: pacienteInit, onVolver, profesionalUid, onIniciarSesion, onProgramaSesion, onPacienteUpdate, initialTab = "info" }) {
   const [paciente, setPaciente] = useState(pacienteInit);
   useEffect(() => { setPaciente(pacienteInit); }, [pacienteInit]);
   const setPac = (p) => { setPaciente(p); onPacienteUpdate?.(p); };
-  const [tab, setTab] = useState("info");
+  const [tab, setTab] = useState(initialTab);
   const [showEval, setShowEval] = useState(false);
   const savingEvaluation = useRef(false);
   const [reportSessionNumber, setReportSessionNumber] = useState(null);
@@ -16672,7 +16771,7 @@ function PerfilPaciente({ paciente: pacienteInit, onVolver, profesionalUid, onIn
 
       setPac(updated);
       setShowEval(false);
-      setTab("perfil-cognitivo");
+      setTab(preserveBaseline ? "perfil-cognitivo" : "intervencion");
     } catch(e) {
       console.error("Error guardando evaluación:", e);
       alert("No se pudo guardar la evaluación. Los resultados no se reemplazaron.");
@@ -16831,11 +16930,15 @@ function PerfilPaciente({ paciente: pacienteInit, onVolver, profesionalUid, onIn
 
       {tab === "intervencion" && (
         getActiveEvaluation(paciente)
-          ? <PerfilIntervencion
+          ? <>
+              <NFSessionProgram key={nfProgramBaselineId(paciente)} paciente={paciente}
+                onUpdate={setPac} onStart={onProgramaSesion}/>
+              <PerfilIntervencion
               paciente={paciente}
               onUpdate={p => setPac(p)}
               onIniciarSesion={onIniciarSesion}
             />
+            </>
           : (
             <Card>
               <div style={{ textAlign: "center", padding: "40px 0" }}>
@@ -18639,7 +18742,7 @@ function buildSessionPrescription(paciente, config) {
   const { areas = [], duracion = 6 } = config || {};
   const intelligent = config?.seleccionInteligente !== false;
 
-  const v2Blueprint = intelligent ? buildTherapeuticPrescriptionBlueprintV2(paciente, config) : null;
+  const v2Blueprint = intelligent && !config?.programSession ? buildTherapeuticPrescriptionBlueprintV2(paciente, config) : null;
   if (v2Blueprint?.slots?.length) {
     return v2Blueprint.slots.map((slot, idx) => ({
       id:`rxv2_${Date.now()}_${idx}_${Math.random().toString(36).slice(2,7)}`,
@@ -18676,7 +18779,7 @@ function buildSessionPrescription(paciente, config) {
 
   const domPool = areas.filter(id => EX_ADULTO[id]?.length > 0);
   if (!domPool.length) return [];
-  const domainSequence = intelligent
+  const domainSequence = config?.programSession ? areas : intelligent
     ? buildIntelligentDomainSequence(paciente, domPool, duracion)
     : Array.from({ length: duracion }, (_, idx) => domPool[idx % domPool.length]);
 
@@ -19078,6 +19181,7 @@ function PerfilPacienteWrapper({ paciente: pacienteInit, onVolver, profesionalUi
 
       const sesionConAdaptacion = {
         ...sesion,
+        ...(config?.programSession ? {programSession:config.programSession} : {}),
         adaptiveProfileVersion: adaptiveProfile?.version || null,
       };
 
@@ -19088,6 +19192,12 @@ function PerfilPacienteWrapper({ paciente: pacienteInit, onVolver, profesionalUi
         const draft = current?.supervisedSessionDraft;
         if ((draft && (draft.id !== sessionRun.current.id || draft.results.length !== sesion.results.length)) || (sesion.results.length && !draft)) {
           throw new Error("La sesión cambió en otra pantalla");
+        }
+        if (config?.programSession && (current.sesiones || []).some(session =>
+          session.programSession?.programId === config.programSession.programId &&
+          session.programSession?.number === config.programSession.number
+        )) {
+          throw new Error("La sesión del programa ya fue completada");
         }
         const sesiones = [...(current.sesiones || []),sesionConAdaptacion];
         transaction.update(patientDoc, {sesiones,adaptiveProfile,supervisedSessionDraft:null});
@@ -19121,7 +19231,7 @@ function PerfilPacienteWrapper({ paciente: pacienteInit, onVolver, profesionalUi
         config={config}
         prescriptionInit={prescription}
         onStart={iniciarSesion}
-        onBack={() => setFlow("config")}
+        onBack={() => setFlow(config.programSession ? "perfil" : "config")}
       />
     );
   }
@@ -19162,6 +19272,19 @@ function PerfilPacienteWrapper({ paciente: pacienteInit, onVolver, profesionalUi
         const draft = paciente.supervisedSessionDraft;
         if (draft) iniciarSesion(draft.config,draft);
         else setFlow("config");
+      }}
+      initialTab={config?.programSession ? "intervencion" : "info"}
+      onProgramaSesion={(program,session)=>{
+        const [primary,...secondary] = session.areas;
+        const complements = secondary.length
+          ? Array.from({length:2},(_,i)=>secondary[((session.number-1)*2+i)%secondary.length])
+          : [primary,primary];
+        prepararPrescripcion({
+          modo:"auto",areas:[primary,primary,complements[0],primary,complements[1],primary],
+          duracion:6,avanceManual:true,adaptativo:true,seleccionInteligente:true,
+          preparacionTarea:"auto",modoMayor:esModoMayor(paciente),
+          programSession:{programId:program.id,number:session.number},
+        });
       }}
       onPacienteUpdate={p => setPaciente(p)}
     />
