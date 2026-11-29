@@ -324,6 +324,14 @@ const baseStyles = `
 .nf-eval-task-card,.nf-exercise-card{border:1px solid #DCE5E3!important;box-shadow:0 8px 28px rgba(36,59,83,.045)!important}
 .nf-eval-admin-note{display:flex;align-items:flex-start;gap:8px;background:#F7F9F8;border:1px solid #DCE5E3;border-radius:10px;padding:11px 13px;font-size:max(.76rem, var(--nf-readable-size, 0px));color:#64747A;line-height:1.55;margin-bottom:22px}
 .nf-protected-stimulus-zone{position:relative;background:#fff!important;color:#263238;isolation:isolate;font-size:1rem;line-height:1.6}.nf-protected-stimulus-zone>p:first-child{font-size:1.02rem;line-height:1.55;margin-bottom:22px}.nf-evaluation-focus.is-senior .nf-protected-stimulus-zone{font-size:1.08rem}.nf-evaluation-focus.is-senior .nf-protected-stimulus-zone>p:first-child{font-size:1.16rem}.nf-evaluation-focus button{line-height:1.35}
+.nf-verbal-recognition{container-type:inline-size;max-width:1040px;margin-inline:auto;text-transform:uppercase}
+.nf-verbal-recognition__instruction{max-width:42ch;margin:12px 0 24px;color:#182942;font-size:clamp(1.1rem,2.1vw,1.45rem);font-weight:800;line-height:1.4}
+.nf-verbal-recognition__grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.nf-verbal-recognition__word{min-height:68px;padding:10px 4px;border:2px solid #BECDE0;border-radius:12px;background:#fff;color:#172E50;font-size:clamp(1.05rem,2vw,1.4rem);font-weight:800;line-height:1.2;overflow-wrap:anywhere}
+.nf-verbal-recognition__word[aria-pressed="true"]{border-color:#2559C9;background:#DEEBFF;color:#173D91;box-shadow:inset 0 0 0 1px #2559C9}
+.nf-verbal-recognition__actions{display:flex;justify-content:center;margin-top:24px}
+@container (max-width:740px){.nf-verbal-recognition__grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@container (max-width:440px){.nf-verbal-recognition__grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.nf-verbal-recognition__word{min-height:52px}}
 .nf-question-audio{display:flex;justify-content:flex-end;margin:12px 0 16px}
 .nf-question-text{font-size:var(--nf-activity-text, 1rem);font-weight:700;line-height:1.6}
 .nf-text-options{margin-top:18px;gap:14px}
@@ -7571,14 +7579,21 @@ function NFE09DelayedPhase({ paciente, memoryData, onDone }) {
       <textarea value={input} onChange={e=>setInput(e.target.value)} rows={4} style={{width:"100%",boxSizing:"border-box",padding:12,borderRadius:10,border:`1px solid ${COLORS.border}`,fontFamily:"inherit"}}/>
       <BtnPrimary onClick={submitDelayed} style={{width:"100%",marginTop:10}}>Continuar a reconocimiento</BtnPrimary>
     </div>}
-    {phase==="recognition" && <div>
+    {phase==="recognition" && <div className="nf-verbal-recognition">
       <Badge label="RECONOCIMIENTO" color={COLORS.info}/>
-      <p style={{fontWeight:700}}>Selecciona únicamente las palabras que pertenecían a la primera lista.</p>
-      <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(110px,1fr))",gap:8}}>
-        {recognitionItems.map(x=><button key={x.word} onClick={()=>setSelected(s=>s.includes(x.word)?s.filter(w=>w!==x.word):[...s,x.word])}
-          style={{padding:11,borderRadius:9,border:`2px solid ${selected.includes(x.word)?COLORS.primary:COLORS.border}`,background:selected.includes(x.word)?COLORS.primary+"10":"#fff",fontWeight:700}}>{x.word}</button>)}
+      <p className="nf-verbal-recognition__instruction">Selecciona únicamente las palabras que pertenecían a la primera lista.</p>
+      <div className="nf-verbal-recognition__grid">
+        {recognitionItems.map(({word})=><button
+          key={word}
+          type="button"
+          className="nf-verbal-recognition__word"
+          aria-pressed={selected.includes(word)}
+          onClick={()=>setSelected(words=>words.includes(word)?words.filter(item=>item!==word):[...words,word])}
+        >{word.toLocaleUpperCase("es")}</button>)}
       </div>
-      <BtnPrimary onClick={finish} style={{width:"100%",marginTop:14}}>Finalizar aprendizaje verbal</BtnPrimary>
+      <div className="nf-verbal-recognition__actions">
+        <BtnPrimary onClick={finish} style={{width:"min(100%, 420px)",minHeight:56,fontSize:"1.05rem"}}>Finalizar aprendizaje verbal</BtnPrimary>
+      </div>
     </div>}
   </AssessmentTaskShell>;
 }
