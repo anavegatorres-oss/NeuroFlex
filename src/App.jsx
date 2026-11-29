@@ -324,6 +324,10 @@ const baseStyles = `
 .nf-eval-task-card,.nf-exercise-card{border:1px solid #DCE5E3!important;box-shadow:0 8px 28px rgba(36,59,83,.045)!important}
 .nf-eval-admin-note{display:flex;align-items:flex-start;gap:8px;background:#F7F9F8;border:1px solid #DCE5E3;border-radius:10px;padding:11px 13px;font-size:max(.76rem, var(--nf-readable-size, 0px));color:#64747A;line-height:1.55;margin-bottom:22px}
 .nf-protected-stimulus-zone{position:relative;background:#fff!important;color:#263238;isolation:isolate;font-size:1rem;line-height:1.6}.nf-protected-stimulus-zone>p:first-child{font-size:1.02rem;line-height:1.55;margin-bottom:22px}.nf-evaluation-focus.is-senior .nf-protected-stimulus-zone{font-size:1.08rem}.nf-evaluation-focus.is-senior .nf-protected-stimulus-zone>p:first-child{font-size:1.16rem}.nf-evaluation-focus button{line-height:1.35}
+.nf-verbal-study{container-type:inline-size;max-width:880px;margin-inline:auto;text-align:center}
+.nf-verbal-study__grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:18px 0 20px;list-style:none}
+.nf-verbal-study__grid li{display:grid;place-items:center;min-height:56px;padding:6px 4px;border:1px solid #BECDE0;border-radius:12px;background:#fff;color:#172E50;font-size:clamp(1rem,2vw,1.3rem);font-weight:800;overflow-wrap:anywhere}
+@container (max-width:570px){.nf-verbal-study__grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.nf-verbal-study__grid li{min-height:44px}}
 .nf-verbal-recognition{container-type:inline-size;max-width:1040px;margin-inline:auto;text-transform:uppercase}
 .nf-verbal-recognition > header{text-align:center}
 .nf-verbal-recognition__instruction{max-width:42ch;margin:12px auto 24px;color:#182942;font-size:clamp(1.1rem,2.1vw,1.45rem);font-weight:800;line-height:1.4}
@@ -7493,13 +7497,13 @@ function NFE09LearningPhase({ paciente, onEncoded }) {
     if(calcIdx+1>=calculations.length){setPhase("immediate");setInput("")}
     else setCalcIdx(i=>i+1);
   };
-  const wordCard=(w,i)=><span key={`${w}-${i}`} style={{padding:mayor?"12px 15px":"10px 13px",borderRadius:10,border:`1px solid ${COLORS.border}`,background:"#fff",fontWeight:700,fontSize:mayor?"1.02rem":"var(--nf-activity-text, .9rem)"}}>{w}</span>;
-
   return <AssessmentTaskShell taskId="NF-E09" paciente={paciente}>
-    {phase==="study"&&<div style={{textAlign:"center"}}>
+    {phase==="study"&&<div className="nf-verbal-study">
       <Badge label={`Aprendizaje ${trial+1}/3`} color={COLORS.primary}/>
-      <p style={{fontWeight:700}}>Memoriza estas palabras.</p>
-      <div style={{display:"flex",flexWrap:"wrap",gap:11,justifyContent:"center",margin:"22px 0 26px"}}>{targetWords.map(wordCard)}</div>
+      <p className="nf-question-text" style={{marginTop:10}}>Memoriza estas palabras.</p>
+      <ul className="nf-verbal-study__grid" role="list">
+        {targetWords.map(word=><li key={word}>{word.toLocaleUpperCase("es")}</li>)}
+      </ul>
       <BtnPrimary onClick={()=>{setInput("");setPhase("learningRecall")}}>Ya las memoricé</BtnPrimary>
     </div>}
     {phase==="learningRecall"&&<div>
