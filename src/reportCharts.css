@@ -67,3 +67,11 @@
 .nf-session-measures { margin: 10px 0 0; font-size: .8rem; }
 .nf-session-measures div, .nf-session-follow li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 10px; border-top: 1px solid #edf0f5; padding: 6px 0; }
 .nf-session-measures dd { margin: 0; font-weight: 700; }
+
+.nf-v2-assessment-report .nf-report-radar { max-width: 250px; margin-bottom: 10px; }
+.nf-v2-assessment-report .nf-report-radar text { font-size: 10px; }
+.nf-v2-assessment-report .nf-report-radar + .nf-report-chart-legend li {
+  font-size: .9rem;
+  line-height: 1.4;
+  padding-block: 6px;
+}
