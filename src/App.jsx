@@ -75,57 +75,57 @@ const baseStyles = `
 
 .nf-dashboard-section-title{display:flex;align-items:center;gap:10px;margin-bottom:16px}
 .nf-dashboard-section-title p{margin:0;color:#263238;font-weight:700;font-size:.95rem;line-height:1.25}
-.nf-dashboard-section-title div>span{display:block;margin-top:2px;color:#64747A;font-size:.69rem;line-height:1.25}
+.nf-dashboard-section-title div>span{display:block;margin-top:2px;color:#64747A;font-size:max(.69rem, var(--nf-readable-size, 0px));line-height:1.25}
 .nf-dashboard-title-icon{width:34px;height:34px;border-radius:11px;background:#E5F4F2;color:#287F83;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
 .nf-domain-mini-icon{width:26px;height:26px;border-radius:8px;background:#F0F7F6;color:#287F83;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
 
 .nf-clinical-status{margin-bottom:18px;padding:14px 16px;border-radius:14px;background:#F0F7F6;border:1px solid #DCE5E3;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 .nf-clinical-status__content{display:flex;gap:11px;align-items:flex-start;flex:1;min-width:220px}
 .nf-clinical-status__icon{width:34px;height:34px;border-radius:10px;background:#E5F4F2;color:#287F83;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
-.nf-clinical-status__title{font-weight:700;font-size:.88rem;color:#263238}
-.nf-clinical-status__detail{color:#64747A;font-size:.75rem;line-height:1.45;margin-top:2px}
+.nf-clinical-status__title{font-weight:700;font-size:max(.88rem, var(--nf-readable-size, 0px));color:#263238}
+.nf-clinical-status__detail{color:#64747A;font-size:max(.75rem, var(--nf-readable-size, 0px));line-height:1.45;margin-top:2px}
 .nf-empty-state-icon{width:54px;height:54px;border-radius:16px;background:#F0F7F6;color:#287F83;display:flex;align-items:center;justify-content:center;margin:0 auto 14px}
 
 .nf-hc-intro{display:flex;gap:12px;align-items:flex-start;margin-bottom:18px;padding:2px 2px 0}
 .nf-hc-intro__icon{width:38px;height:38px;border-radius:12px;background:#E5F4F2;color:#287F83;display:flex;align-items:center;justify-content:center;flex-shrink:0}
 .nf-hc-intro h2{margin:0;color:#263238;font-size:1.08rem;font-weight:700}
-.nf-hc-intro p{margin:4px 0 0;color:#64747A;font-size:.76rem;line-height:1.5;max-width:760px}
+.nf-hc-intro p{margin:4px 0 0;color:#64747A;font-size:max(.76rem, var(--nf-readable-size, 0px));line-height:1.5;max-width:760px}
 .nf-hc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-bottom:18px}
 .nf-hc-card{padding:20px!important}
 .nf-hc-card__title{display:flex;align-items:flex-start;gap:10px;padding-bottom:14px;margin-bottom:16px;border-bottom:1px solid #E8EFED}
 .nf-hc-card__title>span{width:32px;height:32px;border-radius:10px;background:#F0F7F6;color:#287F83;display:flex;align-items:center;justify-content:center;flex-shrink:0}
-.nf-hc-card__title h3{margin:0;color:#263238;font-size:.94rem;font-weight:700}
-.nf-hc-card__title p{margin:3px 0 0;color:#64747A;font-size:.7rem;line-height:1.35}
+.nf-hc-card__title h3{margin:0;color:#263238;font-size:max(.94rem, var(--nf-readable-size, 0px));font-weight:700}
+.nf-hc-card__title p{margin:3px 0 0;color:#64747A;font-size:max(.7rem, var(--nf-readable-size, 0px));line-height:1.35}
 .nf-hc-field{margin-bottom:16px}
 .nf-hc-field:last-child{margin-bottom:0}
-.nf-hc-field label{display:block;margin-bottom:7px;color:#52646A;font-size:.76rem;font-weight:700}
+.nf-hc-field label{display:block;margin-bottom:7px;color:#52646A;font-size:max(.76rem, var(--nf-readable-size, 0px));font-weight:700}
 .nf-hc-field textarea::placeholder,.nf-hc-evolution textarea::placeholder{color:#9AABAF}
 .nf-hc-evolution{margin-bottom:18px;padding:20px!important}
 .nf-hc-evolution__actions{display:flex;justify-content:flex-end;margin-top:10px}
 .nf-hc-savebar{position:sticky;bottom:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 16px;margin-top:4px;background:rgba(247,249,248,.96);backdrop-filter:blur(8px);border:1px solid #DCE5E3;border-radius:15px}
-.nf-hc-saved{display:inline-flex;align-items:center;gap:7px;color:#2E7D64;font-size:.8rem;font-weight:700}
-.nf-hc-savehint{color:#64747A;font-size:.73rem}
+.nf-hc-saved{display:inline-flex;align-items:center;gap:7px;color:#2E7D64;font-size:max(.8rem, var(--nf-readable-size, 0px));font-weight:700}
+.nf-hc-savehint{color:#64747A;font-size:max(.73rem, var(--nf-readable-size, 0px))}
 @media(max-width:900px){.nf-hc-grid{grid-template-columns:1fr}}
 @media(max-width:620px){.nf-hc-savebar{align-items:stretch;flex-direction:column}.nf-hc-savebar button{width:100%}}
 
 .nf-section-head{display:flex;align-items:flex-start;gap:11px;margin-bottom:16px}
 .nf-section-head__icon{width:36px;height:36px;border-radius:11px;background:#E5F4F2;color:#287F83;display:flex;align-items:center;justify-content:center;flex-shrink:0}
 .nf-section-head h2{margin:0;color:#263238;font-size:1rem;font-weight:700}
-.nf-section-head p{margin:4px 0 0;color:#64747A;font-size:.74rem;line-height:1.45}
+.nf-section-head p{margin:4px 0 0;color:#64747A;font-size:max(.74rem, var(--nf-readable-size, 0px));line-height:1.45}
 .nf-session-list{display:flex;flex-direction:column;gap:12px}
 .nf-session-card{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 20px!important}
 .nf-session-card__main{display:flex;align-items:flex-start;gap:12px;min-width:0;flex:1}
 .nf-session-card__marker{width:36px;height:36px;border-radius:11px;background:#F0F7F6;color:#287F83;display:flex;align-items:center;justify-content:center;flex-shrink:0}
 .nf-session-card__title{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
-.nf-session-card__title h3{margin:0;color:#263238;font-size:.92rem;font-weight:700}
-.nf-session-card__title span{color:#64747A;font-size:.72rem}
+.nf-session-card__title h3{margin:0;color:#263238;font-size:max(.92rem, var(--nf-readable-size, 0px));font-weight:700}
+.nf-session-card__title span{color:#64747A;font-size:max(.72rem, var(--nf-readable-size, 0px))}
 .nf-session-card__metrics{display:flex;gap:20px;flex-wrap:wrap;margin-top:10px}
 .nf-session-card__metrics div{display:flex;flex-direction:column;gap:2px}
-.nf-session-card__metrics span{font-size:.66rem;color:#64747A;text-transform:uppercase;font-weight:700;letter-spacing:.35px}
-.nf-session-card__metrics strong{font-size:.8rem;color:#263238}
+.nf-session-card__metrics span{font-size:max(.66rem, var(--nf-readable-size, 0px));color:#64747A;text-transform:uppercase;font-weight:700;letter-spacing:.35px}
+.nf-session-card__metrics strong{font-size:max(.8rem, var(--nf-readable-size, 0px));color:#263238}
 .nf-empty-state{text-align:center;padding:36px 16px}
 .nf-empty-state h3{margin:0 0 7px;color:#263238;font-size:.95rem}
-.nf-empty-state p{margin:0 auto;color:#64747A;font-size:.78rem;line-height:1.5;max-width:470px}
+.nf-empty-state p{margin:0 auto;color:#64747A;font-size:max(.78rem, var(--nf-readable-size, 0px));line-height:1.5;max-width:470px}
 .nf-report-center{padding:20px!important}
 .nf-report-type-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:16px}
 .nf-report-type{display:flex;align-items:flex-start;gap:11px;text-align:left;padding:14px;border:1px solid #DCE5E3;border-radius:13px;background:#fff;color:#263238;cursor:pointer;font-family:inherit}
@@ -133,90 +133,90 @@ const baseStyles = `
 .nf-report-type.is-active{border-color:#287F83;background:#F0F7F6;box-shadow:0 0 0 2px rgba(40,127,131,.06)}
 .nf-report-type:disabled{opacity:.45;cursor:default}
 .nf-report-type>span{width:34px;height:34px;border-radius:10px;background:#E5F4F2;color:#287F83;display:flex;align-items:center;justify-content:center;flex-shrink:0}
-.nf-report-type strong{display:block;font-size:.84rem}
-.nf-report-type small{display:block;margin-top:3px;color:#64747A;font-size:.69rem;line-height:1.35;font-weight:400}
+.nf-report-type strong{display:block;font-size:max(.84rem, var(--nf-readable-size, 0px))}
+.nf-report-type small{display:block;margin-top:3px;color:#64747A;font-size:max(.69rem, var(--nf-readable-size, 0px));line-height:1.35;font-weight:400}
 .nf-report-session-select{margin-bottom:16px}
-.nf-report-session-select label{display:block;margin-bottom:6px;color:#52646A;font-size:.72rem;font-weight:700}
-.nf-report-session-select select{min-width:260px;min-height:46px;padding:9px 11px;border-radius:11px;border:1px solid #DCE5E3;background:#fff;color:#263238;font:inherit;font-size:.82rem}
+.nf-report-session-select label{display:block;margin-bottom:6px;color:#52646A;font-size:max(.72rem, var(--nf-readable-size, 0px));font-weight:700}
+.nf-report-session-select select{min-width:260px;min-height:46px;padding:9px 11px;border-radius:11px;border:1px solid #DCE5E3;background:#fff;color:#263238;font:inherit;font-size:max(.82rem, var(--nf-readable-size, 0px))}
 .nf-report-actions{display:flex;gap:10px;flex-wrap:wrap}
 @media(max-width:760px){.nf-report-type-grid{grid-template-columns:1fr}.nf-session-card{align-items:stretch;flex-direction:column}.nf-session-card button{width:100%}}
 
 .nf-progress-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}
 .nf-progress-stat{display:flex;align-items:flex-start;gap:11px;padding:16px!important;min-height:112px}
 .nf-progress-stat__icon{width:34px;height:34px;border-radius:10px;background:#F0F7F6;color:#287F83;display:flex;align-items:center;justify-content:center;flex-shrink:0}
-.nf-progress-stat small{display:block;color:#64747A;font-size:.67rem;font-weight:700;text-transform:uppercase;letter-spacing:.35px}
+.nf-progress-stat small{display:block;color:#64747A;font-size:max(.67rem, var(--nf-readable-size, 0px));font-weight:700;text-transform:uppercase;letter-spacing:.35px}
 .nf-progress-stat strong{display:block;margin-top:5px;color:#263238;font-size:1.28rem;line-height:1}
-.nf-progress-stat span{display:block;margin-top:6px;color:#64747A;font-size:.69rem}
+.nf-progress-stat span{display:block;margin-top:6px;color:#64747A;font-size:max(.69rem, var(--nf-readable-size, 0px))}
 .nf-progress-chart-card{margin-bottom:16px;padding:20px!important}
 .nf-progress-chart-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:12px}
 .nf-progress-chart-head h3{margin:0;color:#263238;font-size:.95rem;font-weight:700}
-.nf-progress-chart-head p{margin:4px 0 0;color:#64747A;font-size:.72rem;line-height:1.45}
-.nf-progress-chart-badge{padding:5px 9px;border-radius:999px;background:#F0F7F6;color:#287F83;font-size:.66rem;font-weight:700;white-space:nowrap}
+.nf-progress-chart-head p{margin:4px 0 0;color:#64747A;font-size:max(.72rem, var(--nf-readable-size, 0px));line-height:1.45}
+.nf-progress-chart-badge{padding:5px 9px;border-radius:999px;background:#F0F7F6;color:#287F83;font-size:max(.66rem, var(--nf-readable-size, 0px));font-weight:700;white-space:nowrap}
 .nf-progress-chart-wrap{overflow-x:auto;padding:6px 0 0}
 .nf-progress-points{display:flex;gap:10px;overflow-x:auto;padding-top:4px}
 .nf-progress-points div{min-width:66px;padding:7px 8px;border-radius:9px;background:#F7F9F8;text-align:center}
-.nf-progress-points strong{display:block;font-size:.76rem}
-.nf-progress-points span{display:block;margin-top:2px;color:#64747A;font-size:.62rem}
-.nf-progress-no-data{padding:24px;text-align:center;color:#64747A;font-size:.78rem}
+.nf-progress-points strong{display:block;font-size:max(.76rem, var(--nf-readable-size, 0px))}
+.nf-progress-points span{display:block;margin-top:2px;color:#64747A;font-size:max(.62rem, var(--nf-readable-size, 0px))}
+.nf-progress-no-data{padding:24px;text-align:center;color:#64747A;font-size:max(.78rem, var(--nf-readable-size, 0px))}
 .nf-progress-reading{padding:20px!important}
 .nf-progress-reading__head{display:flex;align-items:flex-start;gap:10px;margin-bottom:14px}
 .nf-progress-reading__head>span{width:32px;height:32px;border-radius:10px;background:#F0F7F6;color:#287F83;display:flex;align-items:center;justify-content:center}
-.nf-progress-reading__head h3{margin:0;color:#263238;font-size:.92rem}
-.nf-progress-reading__head p{margin:3px 0 0;color:#64747A;font-size:.69rem}
+.nf-progress-reading__head h3{margin:0;color:#263238;font-size:max(.92rem, var(--nf-readable-size, 0px))}
+.nf-progress-reading__head p{margin:3px 0 0;color:#64747A;font-size:max(.69rem, var(--nf-readable-size, 0px))}
 .nf-progress-reading__grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .nf-progress-reading__grid>div{padding:13px;border:1px solid #E3EAE8;border-radius:11px;background:#F9FBFA}
-.nf-progress-reading__grid small{display:block;color:#64747A;font-size:.67rem}
-.nf-progress-reading__grid strong{display:block;margin-top:4px;color:#263238;font-size:.9rem}
+.nf-progress-reading__grid small{display:block;color:#64747A;font-size:max(.67rem, var(--nf-readable-size, 0px))}
+.nf-progress-reading__grid strong{display:block;margin-top:4px;color:#263238;font-size:max(.9rem, var(--nf-readable-size, 0px))}
 .nf-progress-note{display:flex;align-items:flex-start;gap:8px;margin-top:13px;padding:10px 11px;border-radius:10px;background:#F7F9F8;color:#64747A}
-.nf-progress-note p{margin:0;font-size:.7rem;line-height:1.45}
+.nf-progress-note p{margin:0;font-size:max(.7rem, var(--nf-readable-size, 0px));line-height:1.45}
 @media(max-width:950px){.nf-progress-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:620px){.nf-progress-stats,.nf-progress-reading__grid{grid-template-columns:1fr}.nf-progress-chart-head{flex-direction:column}}
 
 .nf-cognitive-note{display:flex;align-items:flex-start;gap:10px;margin-bottom:18px!important;background:#F7F9F8!important;border:1px solid #DCE5E3!important}
 .nf-cognitive-note__icon{width:32px;height:32px;border-radius:10px;background:#EEF4F8;color:#3E6F9E;display:flex;align-items:center;justify-content:center;flex-shrink:0}
-.nf-cognitive-note p{margin:0;color:#52646A;font-size:.76rem;line-height:1.55}
+.nf-cognitive-note p{margin:0;color:#52646A;font-size:max(.76rem, var(--nf-readable-size, 0px));line-height:1.55}
 .nf-cognitive-card-head{display:flex;align-items:flex-start;gap:9px;margin-bottom:15px}
 .nf-cognitive-card-head>span{width:30px;height:30px;border-radius:9px;background:#F0F7F6;color:#287F83;display:flex;align-items:center;justify-content:center}
-.nf-cognitive-card-head h3{margin:0;color:#263238;font-size:.9rem}
-.nf-cognitive-card-head p{margin:3px 0 0;color:#64747A;font-size:.69rem}
-.nf-cognitive-group-title{display:flex;align-items:center;gap:7px;font-size:.86rem;font-weight:700;margin-bottom:4px}
+.nf-cognitive-card-head h3{margin:0;color:#263238;font-size:max(.9rem, var(--nf-readable-size, 0px))}
+.nf-cognitive-card-head p{margin:3px 0 0;color:#64747A;font-size:max(.69rem, var(--nf-readable-size, 0px))}
+.nf-cognitive-group-title{display:flex;align-items:center;gap:7px;font-size:max(.86rem, var(--nf-readable-size, 0px));font-weight:700;margin-bottom:4px}
 .nf-cognitive-evolution-note{margin-bottom:14px!important;padding:14px 16px!important;background:#F7F9F8!important}
-.nf-cognitive-evolution-note p{margin:0;color:#64747A;font-size:.72rem;line-height:1.5}
+.nf-cognitive-evolution-note p{margin:0;color:#64747A;font-size:max(.72rem, var(--nf-readable-size, 0px));line-height:1.5}
 .nf-cognitive-evolution-list{display:flex;flex-direction:column;gap:10px}
 .nf-cognitive-evolution-card{padding:16px!important}
 .nf-cognitive-evolution-card__head{display:flex;justify-content:space-between;gap:14px;align-items:flex-start;flex-wrap:wrap}
 .nf-cognitive-evolution-card__domain{display:flex;align-items:flex-start;gap:9px;min-width:210px;flex:1}
 .nf-cognitive-evolution-card__domain>span{width:31px;height:31px;border-radius:9px;background:#F0F7F6;color:#287F83;display:flex;align-items:center;justify-content:center;flex-shrink:0}
-.nf-cognitive-evolution-card__domain h3{margin:0;color:#263238;font-size:.84rem}
-.nf-cognitive-evolution-card__domain p{margin:3px 0 0;color:#64747A;font-size:.65rem}
+.nf-cognitive-evolution-card__domain h3{margin:0;color:#263238;font-size:max(.84rem, var(--nf-readable-size, 0px))}
+.nf-cognitive-evolution-card__domain p{margin:3px 0 0;color:#64747A;font-size:max(.65rem, var(--nf-readable-size, 0px))}
 .nf-cognitive-evolution-card__stats{display:grid;grid-template-columns:repeat(3,minmax(74px,1fr));gap:7px}
 .nf-cognitive-evolution-card__stats>div{background:#F7F9F8;border:1px solid #E6ECEA;border-radius:9px;padding:8px 10px;text-align:center}
-.nf-cognitive-evolution-card__stats small{display:block;color:#64747A;font-size:.58rem;text-transform:uppercase;font-weight:700;letter-spacing:.35px}
-.nf-cognitive-evolution-card__stats strong{display:block;margin-top:3px;color:#263238;font-size:.84rem}
+.nf-cognitive-evolution-card__stats small{display:block;color:#64747A;font-size:max(.58rem, var(--nf-readable-size, 0px));text-transform:uppercase;font-weight:700;letter-spacing:.35px}
+.nf-cognitive-evolution-card__stats strong{display:block;margin-top:3px;color:#263238;font-size:max(.84rem, var(--nf-readable-size, 0px))}
 .nf-cognitive-evolution-card__evidence{margin-top:10px;padding:9px 10px;border-radius:9px;background:#fff;border:1px solid #E3EAE8}
-.nf-cognitive-evolution-card__evidence p{margin:0;color:#52646A;font-size:.67rem;line-height:1.45}
-.nf-cognitive-evolution-card__evidence span{display:block;margin-top:5px;color:#64747A;font-size:.62rem}
+.nf-cognitive-evolution-card__evidence p{margin:0;color:#52646A;font-size:max(.67rem, var(--nf-readable-size, 0px));line-height:1.45}
+.nf-cognitive-evolution-card__evidence span{display:block;margin-top:5px;color:#64747A;font-size:max(.62rem, var(--nf-readable-size, 0px))}
 @media(max-width:680px){.nf-cognitive-evolution-card__stats{width:100%;grid-template-columns:repeat(3,1fr)}}
 
 .nf-intervention-note{display:flex;align-items:flex-start;gap:10px;margin-bottom:18px!important;background:#F7F9F8!important;border:1px solid #DCE5E3!important}
 .nf-intervention-note__icon{width:32px;height:32px;border-radius:10px;background:#EEF4F8;color:#3E6F9E;display:flex;align-items:center;justify-content:center;flex-shrink:0}
-.nf-intervention-note p{margin:0;color:#52646A;font-size:.76rem;line-height:1.55}
+.nf-intervention-note p{margin:0;color:#52646A;font-size:max(.76rem, var(--nf-readable-size, 0px));line-height:1.55}
 .nf-intervention-generator{margin-bottom:18px!important;padding:18px 20px!important;border:1px solid #D4E7E4!important;background:#F7FBFA!important}
 .nf-intervention-generator__content{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
 .nf-intervention-generator__title{display:flex;align-items:flex-start;gap:10px;flex:1;min-width:240px}
 .nf-intervention-generator__title>span{width:34px;height:34px;border-radius:10px;background:#E5F4F2;color:#287F83;display:flex;align-items:center;justify-content:center}
-.nf-intervention-generator__title h3{margin:0;color:#263238;font-size:.9rem}
-.nf-intervention-generator__title p{margin:4px 0 0;color:#64747A;font-size:.71rem;line-height:1.45}
+.nf-intervention-generator__title h3{margin:0;color:#263238;font-size:max(.9rem, var(--nf-readable-size, 0px))}
+.nf-intervention-generator__title p{margin:4px 0 0;color:#64747A;font-size:max(.71rem, var(--nf-readable-size, 0px));line-height:1.45}
 .nf-intervention-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:18px}
 .nf-intervention-stat{display:flex;align-items:center;gap:10px;padding:15px 16px!important}
 .nf-intervention-stat>span{width:34px;height:34px;border-radius:10px;background:#F0F7F6;color:#287F83;display:flex;align-items:center;justify-content:center}
 .nf-intervention-stat strong{display:block;color:#263238;font-size:1.15rem}
-.nf-intervention-stat small{display:block;margin-top:2px;color:#64747A;font-size:.68rem}
+.nf-intervention-stat small{display:block;margin-top:2px;color:#64747A;font-size:max(.68rem, var(--nf-readable-size, 0px))}
 .nf-intervention-areas,.nf-intervention-review,.nf-intervention-notes{margin-bottom:18px!important;padding:20px!important}
 .nf-intervention-card-head{display:flex;align-items:flex-start;gap:9px;margin-bottom:15px}
 .nf-intervention-card-head>span{width:31px;height:31px;border-radius:9px;background:#F0F7F6;color:#287F83;display:flex;align-items:center;justify-content:center;flex-shrink:0}
-.nf-intervention-card-head h3{margin:0;color:#263238;font-size:.9rem}
-.nf-intervention-card-head p{margin:3px 0 0;color:#64747A;font-size:.69rem;line-height:1.4}
+.nf-intervention-card-head h3{margin:0;color:#263238;font-size:max(.9rem, var(--nf-readable-size, 0px))}
+.nf-intervention-card-head p{margin:3px 0 0;color:#64747A;font-size:max(.69rem, var(--nf-readable-size, 0px));line-height:1.4}
 .nf-intervention-area{border:1px solid #E0E8E6;border-radius:13px;padding:15px;background:#fff}
 .nf-intervention-area select,.nf-intervention-area input,.nf-intervention-notes textarea{transition:border-color .15s ease,box-shadow .15s ease}
 .nf-intervention-review{background:#F9FBFA!important}
@@ -231,7 +231,7 @@ const baseStyles = `
 
 /* Clinical Calm + Cognitive Energy */
 .nf-profile-tabs{display:flex;gap:5px;margin-bottom:22px;background:#fff;padding:5px;border-radius:15px;border:1px solid #DCE5E3;width:fit-content;max-width:100%;overflow-x:auto;box-shadow:0 4px 16px rgba(36,59,83,.035)}
-.nf-profile-tab{position:relative;display:inline-flex;align-items:center;gap:8px;padding:8px 13px;border-radius:11px;border:0;background:transparent;color:#52646A;font:inherit;font-size:.79rem;cursor:pointer;white-space:nowrap;transition:transform .15s ease,background .15s ease,color .15s ease}
+.nf-profile-tab{position:relative;display:inline-flex;align-items:center;gap:8px;padding:8px 13px;border-radius:11px;border:0;background:transparent;color:#52646A;font:inherit;font-size:max(.79rem, var(--nf-readable-size, 0px));cursor:pointer;white-space:nowrap;transition:transform .15s ease,background .15s ease,color .15s ease}
 .nf-profile-tab__icon{width:29px;height:29px;border-radius:9px;display:flex;align-items:center;justify-content:center;background:#F2F7F6;color:#287F83;transition:inherit}
 .nf-profile-tab[data-accent="1"] .nf-profile-tab__icon{background:#F1EFF8;color:#7267A8}
 .nf-profile-tab[data-accent="2"] .nf-profile-tab__icon{background:#EDF5FA;color:#3E6F9E}
@@ -252,13 +252,13 @@ const baseStyles = `
 .nf-clinical-metric{position:relative;padding:14px;background:#fff;border:1px solid #DCE5E3;border-radius:13px;min-height:106px;overflow:hidden;transition:transform .15s ease,box-shadow .15s ease}
 .nf-clinical-metric:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--nf-metric-accent,#287F83);opacity:.72}
 .nf-clinical-metric:hover{transform:translateY(-1px);box-shadow:0 7px 18px rgba(36,59,83,.06)}
-.nf-clinical-metric__head{display:flex;gap:8px;align-items:center;margin-bottom:8px;color:#64747A;font-size:.68rem;font-weight:700;letter-spacing:.25px}
+.nf-clinical-metric__head{display:flex;gap:8px;align-items:center;margin-bottom:8px;color:#64747A;font-size:max(.68rem, var(--nf-readable-size, 0px));font-weight:700;letter-spacing:.25px}
 .nf-clinical-metric__icon{width:27px;height:27px;border-radius:8px;background:linear-gradient(145deg,#F0F7F6,#F2EFF8);display:flex;align-items:center;justify-content:center}
 .nf-clinical-metric__value{font-size:1.28rem;font-weight:800;color:#263238}
-.nf-clinical-metric__detail{margin-top:4px;font-size:.66rem;color:#64747A;line-height:1.4}
+.nf-clinical-metric__detail{margin-top:4px;font-size:max(.66rem, var(--nf-readable-size, 0px));color:#64747A;line-height:1.4}
 .nf-review-suggestion__icon{width:34px;height:34px;border-radius:10px;background:linear-gradient(145deg,#E5F4F2,#F1EFF8);color:#287F83;display:flex;align-items:center;justify-content:center;flex-shrink:0}
 
-.nf-sidebar-item{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;padding:8px 10px;border-radius:12px;border:0;background:transparent;color:#243B53;font:inherit;font-weight:500;font-size:.92rem;margin-bottom:5px;text-align:left;transition:background .15s ease,color .15s ease,transform .15s ease;cursor:pointer}
+.nf-sidebar-item{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;padding:8px 10px;border-radius:12px;border:0;background:transparent;color:#243B53;font:inherit;font-weight:500;font-size:max(.92rem, var(--nf-readable-size, 0px));margin-bottom:5px;text-align:left;transition:background .15s ease,color .15s ease,transform .15s ease;cursor:pointer}
 .nf-sidebar-item__icon{width:31px;height:31px;border-radius:9px;display:inline-flex;align-items:center;justify-content:center;background:#F2F7F6;color:#287F83;transition:inherit}
 .nf-sidebar-item:hover{background:#F5F9F8;transform:translateX(2px)}
 .nf-sidebar-item:nth-child(3n+2) .nf-sidebar-item__icon{background:#F1EFF8;color:#7267A8}
@@ -275,8 +275,8 @@ const baseStyles = `
 .nf-main-content:before{content:"";position:absolute;top:0;right:0;width:210px;height:150px;background:radial-gradient(circle at top right,rgba(58,166,160,.055),transparent 68%);pointer-events:none}
 .nf-dashboard-section-title{display:flex;align-items:flex-start;gap:10px;margin-bottom:14px}
 .nf-dashboard-title-icon{width:33px;height:33px;border-radius:10px;background:linear-gradient(145deg,#E5F4F2,#F1EFF8);display:flex;align-items:center;justify-content:center;flex-shrink:0}
-.nf-dashboard-section-title p{margin:0;color:#263238;font-weight:700;font-size:.9rem}
-.nf-dashboard-section-title>div>span{display:block;margin-top:2px;color:#64747A;font-size:.66rem}
+.nf-dashboard-section-title p{margin:0;color:#263238;font-weight:700;font-size:max(.9rem, var(--nf-readable-size, 0px))}
+.nf-dashboard-section-title>div>span{display:block;margin-top:2px;color:#64747A;font-size:max(.66rem, var(--nf-readable-size, 0px))}
 .nf-domain-mini-icon{width:27px;height:27px;border-radius:8px;background:#F0F7F6;color:#287F83;display:inline-flex;align-items:center;justify-content:center}
 
 /* Refinamiento profesional · Cognitive Energy */
@@ -300,13 +300,13 @@ const baseStyles = `
 .nf-admin-welcome{position:relative;display:flex;align-items:center;gap:18px;overflow:hidden;background:linear-gradient(135deg,#fff 0%,#F1F8F7 65%,#F3F1F9 100%)!important}
 .nf-admin-welcome:after{content:"";position:absolute;right:-35px;top:-50px;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,rgba(114,103,168,.10),transparent 70%)}
 .nf-admin-welcome__icon{width:54px;height:54px;border-radius:16px;background:linear-gradient(145deg,#287F83,#3AA6A0);color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 20px rgba(40,127,131,.18);flex-shrink:0}
-.nf-admin-welcome h3{margin:0 0 5px;color:#243B53;font-size:1rem}.nf-admin-welcome p{margin:0;color:#64747A;font-size:.82rem;line-height:1.55;max-width:580px}
-.nf-admin-system-card{padding:20px!important}.nf-admin-system-row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:9px 0;border-top:1px solid #E7EEEC;font-size:.76rem;color:#64747A}.nf-admin-system-row strong{color:#243B53;font-size:.86rem}
-.nf-admin-list-head{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:22px}.nf-admin-list-head__eyebrow{margin:0 0 3px;color:#7267A8;font-size:.65rem;font-weight:800;letter-spacing:.09em}.nf-admin-list-head__count{margin:0;color:#64747A;font-size:.86rem}
+.nf-admin-welcome h3{margin:0 0 5px;color:#243B53;font-size:1rem}.nf-admin-welcome p{margin:0;color:#64747A;font-size:max(.82rem, var(--nf-readable-size, 0px));line-height:1.55;max-width:580px}
+.nf-admin-system-card{padding:20px!important}.nf-admin-system-row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:9px 0;border-top:1px solid #E7EEEC;font-size:max(.76rem, var(--nf-readable-size, 0px));color:#64747A}.nf-admin-system-row strong{color:#243B53;font-size:max(.86rem, var(--nf-readable-size, 0px))}
+.nf-admin-list-head{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:22px}.nf-admin-list-head__eyebrow{margin:0 0 3px;color:#7267A8;font-size:max(.65rem, var(--nf-readable-size, 0px));font-weight:800;letter-spacing:.09em}.nf-admin-list-head__count{margin:0;color:#64747A;font-size:max(.86rem, var(--nf-readable-size, 0px))}
 .nf-admin-form-card{border:1px solid #CFE2DF!important;box-shadow:0 8px 24px rgba(36,59,83,.06)!important}
 .nf-admin-table-card{box-shadow:0 6px 20px rgba(36,59,83,.05)!important}.nf-admin-table tbody tr{transition:background .14s ease}.nf-admin-table tbody tr:hover{background:#F7FAF9!important}.nf-admin-table thead tr{background:linear-gradient(90deg,#F7F9F8,#F3F7F6)!important}
 .nf-admin-detail-head{display:flex;align-items:center;gap:12px;margin-bottom:24px}.nf-admin-back{width:38px;height:38px;border-radius:11px;border:1px solid #DCE5E3;background:#fff;color:#287F83;display:flex;align-items:center;justify-content:center;cursor:pointer}.nf-admin-back:hover{background:#EAF7F5}.nf-admin-row-next{width:28px;height:28px;border-radius:8px;background:#EAF7F5;color:#287F83;display:inline-flex;align-items:center;justify-content:center}
-.nf-admin-empty{min-height:330px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:linear-gradient(180deg,#fff,#FAFCFB)!important}.nf-admin-empty__visual{position:relative;width:112px;height:88px;margin-bottom:18px}.nf-admin-empty__visual>div{position:absolute;left:31px;top:17px;width:50px;height:50px;border-radius:16px;background:linear-gradient(145deg,#E5F4F2,#F1EFF8);color:#287F83;display:flex;align-items:center;justify-content:center;z-index:2}.nf-admin-empty__visual>span{position:absolute;width:9px;height:9px;border-radius:50%;background:#7267A8;opacity:.55}.nf-admin-empty__visual>span:nth-child(1){left:7px;top:16px}.nf-admin-empty__visual>span:nth-child(2){right:8px;top:5px;background:#3AA6A0}.nf-admin-empty__visual>span:nth-child(3){right:4px;bottom:9px;background:#3E6F9E}.nf-admin-empty h3{margin:0 0 7px;color:#243B53;font-size:1.02rem}.nf-admin-empty p{max-width:460px;margin:0 0 15px;color:#64747A;font-size:.8rem;line-height:1.55}
+.nf-admin-empty{min-height:330px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:linear-gradient(180deg,#fff,#FAFCFB)!important}.nf-admin-empty__visual{position:relative;width:112px;height:88px;margin-bottom:18px}.nf-admin-empty__visual>div{position:absolute;left:31px;top:17px;width:50px;height:50px;border-radius:16px;background:linear-gradient(145deg,#E5F4F2,#F1EFF8);color:#287F83;display:flex;align-items:center;justify-content:center;z-index:2}.nf-admin-empty__visual>span{position:absolute;width:9px;height:9px;border-radius:50%;background:#7267A8;opacity:.55}.nf-admin-empty__visual>span:nth-child(1){left:7px;top:16px}.nf-admin-empty__visual>span:nth-child(2){right:8px;top:5px;background:#3AA6A0}.nf-admin-empty__visual>span:nth-child(3){right:4px;bottom:9px;background:#3E6F9E}.nf-admin-empty h3{margin:0 0 7px;color:#243B53;font-size:1.02rem}.nf-admin-empty p{max-width:460px;margin:0 0 15px;color:#64747A;font-size:max(.8rem, var(--nf-readable-size, 0px));line-height:1.55}
 @media(max-width:900px){.nf-admin-overview-grid{grid-template-columns:1fr}.nf-admin-list-head{align-items:flex-start;flex-direction:column}}
 
 /* Evaluación + Ejercicios · Focus System */
@@ -315,11 +315,11 @@ const baseStyles = `
 .nf-eval-task-identity{display:flex;align-items:center;gap:11px}
 .nf-eval-task-mark,.nf-eval-intro-mark,.nf-eval-complete-mark,.nf-between-mark,.nf-demo-mark{display:flex;align-items:center;justify-content:center;background:linear-gradient(145deg,#E5F4F2,#F1EFF8);color:#287F83;border:1px solid #D9E7E4}
 .nf-eval-task-mark{width:38px;height:38px;border-radius:11px}
-.nf-eval-eyebrow{font-size:.67rem;font-weight:800;color:#287F83;letter-spacing:.075em;text-transform:uppercase}
+.nf-eval-eyebrow{font-size:max(.67rem, var(--nf-readable-size, 0px));font-weight:800;color:#287F83;letter-spacing:.075em;text-transform:uppercase}
 .nf-eval-task-head h2{font-size:1.35rem;margin:3px 0 0;color:#263238;font-weight:680}
-.nf-eval-domain-pill{font-size:.75rem;color:#64747A;padding:7px 10px;border:1px solid #DCE5E3;border-radius:999px;background:#fff;font-weight:600}
+.nf-eval-domain-pill{font-size:max(.75rem, var(--nf-readable-size, 0px));color:#64747A;padding:7px 10px;border:1px solid #DCE5E3;border-radius:999px;background:#fff;font-weight:600}
 .nf-eval-task-card,.nf-exercise-card{border:1px solid #DCE5E3!important;box-shadow:0 8px 28px rgba(36,59,83,.045)!important}
-.nf-eval-admin-note{display:flex;align-items:flex-start;gap:8px;background:#F7F9F8;border:1px solid #DCE5E3;border-radius:10px;padding:11px 13px;font-size:.76rem;color:#64747A;line-height:1.55;margin-bottom:22px}
+.nf-eval-admin-note{display:flex;align-items:flex-start;gap:8px;background:#F7F9F8;border:1px solid #DCE5E3;border-radius:10px;padding:11px 13px;font-size:max(.76rem, var(--nf-readable-size, 0px));color:#64747A;line-height:1.55;margin-bottom:22px}
 .nf-protected-stimulus-zone{position:relative;background:#fff!important;color:#263238;isolation:isolate;font-size:1rem;line-height:1.6}.nf-protected-stimulus-zone>p:first-child{font-size:1.02rem;line-height:1.55;margin-bottom:22px}.nf-evaluation-focus.is-senior .nf-protected-stimulus-zone{font-size:1.08rem}.nf-evaluation-focus.is-senior .nf-protected-stimulus-zone>p:first-child{font-size:1.16rem}.nf-evaluation-focus button{line-height:1.35}
 .nf-protected-stimulus-zone:before,.nf-protected-stimulus-zone:after{display:none!important;content:none!important}
 .nf-eval-intro-card{position:relative;overflow:hidden;border:1px solid #DCE5E3!important;box-shadow:0 12px 36px rgba(36,59,83,.07)!important}
@@ -333,19 +333,19 @@ const baseStyles = `
 .nf-eval-domain-head__icon,.nf-exercise-domain-icon{border-radius:12px;background:linear-gradient(145deg,#EAF6F4,#F2F0F8);display:flex;align-items:center;justify-content:center;flex-shrink:0}
 .nf-eval-domain-head__icon{width:43px;height:43px}
 .nf-eval-instruction,.nf-exercise-instruction{background:#F7FAF9;border:1px solid #DCE5E3;border-radius:12px;padding:13px 15px;margin-bottom:18px}
-.nf-exercise-instruction__label{display:flex;align-items:center;gap:6px;color:#287F83;font-size:.67rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;margin-bottom:6px}
+.nf-exercise-instruction__label{display:flex;align-items:center;gap:6px;color:#287F83;font-size:max(.67rem, var(--nf-readable-size, 0px));font-weight:800;letter-spacing:.05em;text-transform:uppercase;margin-bottom:6px}
 .nf-demo-card{border:1px solid #DCE5E3!important;box-shadow:0 10px 30px rgba(36,59,83,.06)!important}
 .nf-demo-head{text-align:center;margin-bottom:22px}
 .nf-demo-mark{width:50px;height:50px;border-radius:15px;margin:0 auto 10px}
 .nf-demo-step{display:flex;align-items:flex-start;gap:13px;padding:12px 15px;background:#F8FAF9;border:1px solid #E5ECEA;border-radius:12px}
-.nf-demo-step__num{width:28px;height:28px;border-radius:9px;background:#E5F4F2;color:#287F83;display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:800;flex-shrink:0}
+.nf-demo-step__num{width:28px;height:28px;border-radius:9px;background:#E5F4F2;color:#287F83;display:flex;align-items:center;justify-content:center;font-size:max(.75rem, var(--nf-readable-size, 0px));font-weight:800;flex-shrink:0}
 .nf-exercise-progress-head{margin-bottom:14px;padding:0 4px}
 .nf-exercise-progress-row{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
 .nf-exercise-card{background:#fff!important}
 .nf-exercise-domain-icon{background:linear-gradient(145deg,#E5F4F2,#F1EFF8)}
 .nf-exercise-focus button,.nf-evaluation-focus button,.nf-demo-screen button{touch-action:manipulation}
 .nf-evaluation-focus.is-senior .nf-eval-task-head h2{font-size:1.55rem}
-.nf-evaluation-focus.is-senior .nf-eval-domain-pill{font-size:.88rem}
+.nf-evaluation-focus.is-senior .nf-eval-domain-pill{font-size:max(.88rem, var(--nf-readable-size, 0px))}
 @media(max-width:640px){
   .nf-eval-task-head{align-items:flex-start}
   .nf-eval-domain-pill{margin-left:49px}
@@ -438,9 +438,9 @@ body{background:
 .nf-v2-dashboard-hero:after{content:"";position:absolute;right:-60px;top:-80px;width:260px;height:260px;border-radius:50%;border:1px solid rgba(37,99,235,.07)}
 .nf-v2-dashboard-hero__content{display:flex;align-items:center;gap:18px;position:relative;z-index:2}
 .nf-v2-dashboard-hero__mark{width:82px;height:82px;display:flex;align-items:center;justify-content:center;border-radius:24px;background:rgba(255,255,255,.78);border:1px solid rgba(255,255,255,.95);box-shadow:0 12px 32px rgba(37,99,235,.09)}
-.nf-v2-dashboard-kicker{font-size:.65rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#5E50C8;margin-bottom:4px}
+.nf-v2-dashboard-kicker{font-size:max(.65rem, var(--nf-readable-size, 0px));font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#5E50C8;margin-bottom:4px}
 .nf-v2-dashboard-hero h2{margin:0;color:#17233E;font-size:1.5rem;font-weight:700;letter-spacing:-.025em}
-.nf-v2-dashboard-hero p{margin:5px 0 0;color:#68758D;font-size:.82rem;line-height:1.5}
+.nf-v2-dashboard-hero p{margin:5px 0 0;color:#68758D;font-size:max(.82rem, var(--nf-readable-size, 0px));line-height:1.5}
 .nf-v2-dashboard-network{position:absolute;right:34px;width:180px;height:92px;opacity:.55}
 .nf-v2-dashboard-network:before,.nf-v2-dashboard-network:after{content:"";position:absolute;left:15px;right:15px;height:1px;top:43px;background:linear-gradient(90deg,transparent,#6A2BE2,#2563EB,#14B8A6,transparent);transform:rotate(-8deg)}
 .nf-v2-dashboard-network:after{transform:rotate(14deg);top:53px}
@@ -449,9 +449,9 @@ body{background:
 
 .nf-v2-patient-hero{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:24px;margin-bottom:22px!important;padding:27px 30px!important;background:linear-gradient(130deg,#fff 0%,#F7F3FF 42%,#EEF6FF 69%,#EEFBF9 100%)!important}
 .nf-v2-patient-hero:before{content:"";position:absolute;right:96px;bottom:-70px;width:190px;height:190px;border-radius:50%;background:radial-gradient(circle,rgba(20,184,166,.08),transparent 68%)}
-.nf-v2-patient-hero__copy{position:relative;z-index:2;max-width:720px}.nf-v2-patient-hello{margin:0 0 2px!important;color:#315CB6!important;font-size:.88rem!important;font-weight:700!important}
+.nf-v2-patient-hero__copy{position:relative;z-index:2;max-width:720px}.nf-v2-patient-hello{margin:0 0 2px!important;color:#315CB6!important;font-size:max(.88rem, var(--nf-readable-size, 0px))!important;font-weight:700!important}
 .nf-v2-patient-hero h2{margin:2px 0 7px;color:#17233E;font-size:1.65rem;font-weight:700;letter-spacing:-.025em}
-.nf-v2-patient-hero__copy>p:last-child{margin:0;color:#69768D;line-height:1.55;font-size:.88rem}
+.nf-v2-patient-hero__copy>p:last-child{margin:0;color:#69768D;line-height:1.55;font-size:max(.88rem, var(--nf-readable-size, 0px))}
 .nf-v2-patient-hero__symbol{position:relative;z-index:2;flex-shrink:0;opacity:.96}
 
 .nf-v2-eval-head{padding:0 2px 14px!important;margin-bottom:2px!important;border-bottom:0!important}
@@ -485,7 +485,7 @@ body{background:
   padding-inline:clamp(12px,2vw,24px);
 }
 .nf-session-workspace__body{
-  --nf-activity-meta:.9rem;
+  --nf-activity-meta:max(.9rem,var(--nf-readable-size, 0px));
   --nf-activity-text:1rem;
   --nf-activity-muted:#465B77;
   color:#233851;
@@ -596,8 +596,13 @@ body{background:
 }
 .nf-familiarization-audio{
   display:flex;
-  justify-content:flex-start;
-  margin-top:14px;
+  justify-content:center;
+  margin-top:clamp(24px,7dvh,64px);
+}
+.nf-familiarization-audio > button{
+  width:min(100%,440px);
+  min-height:56px;
+  font-size:clamp(1.125rem,2.1vw,1.3rem)!important;
 }
 .nf-familiarization-audio-choices{
   display:grid;
@@ -641,7 +646,7 @@ body{background:
   background:#EFF5FC;
   border:1px solid #CBDCEF;
   color:#344A67;
-  font-size:.9rem;
+  font-size:max(.9rem, var(--nf-readable-size, 0px));
 }
 .nf-session-workspace .nf-workspace-progress{
   display:flex;
@@ -787,7 +792,7 @@ body{background:
 /* ─── F69.3 · FASE VISUAL 1: PACIENTES + HC + PERFIL COGNITIVO ───────────── */
 .nf-v2-patient-list-head{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-bottom:22px}
 .nf-v2-patient-list-title{display:flex;align-items:center;gap:13px}.nf-v2-patient-list-title>span{width:44px;height:44px;border-radius:14px;display:flex;align-items:center;justify-content:center;background:linear-gradient(145deg,#F4EFFF,#EEF4FF,#EAFBF8);color:#3564C6;border:1px solid #E3E9F2}
-.nf-v2-patient-list-title h2{margin:0;color:#17233E;font-size:1.25rem;letter-spacing:-.02em}.nf-v2-patient-list-title p{margin:3px 0 0;color:#72809A;font-size:.75rem}
+.nf-v2-patient-list-title h2{margin:0;color:#17233E;font-size:1.25rem;letter-spacing:-.02em}.nf-v2-patient-list-title p{margin:3px 0 0;color:#72809A;font-size:max(.75rem, var(--nf-readable-size, 0px))}
 .nf-v2-patient-list-actions{display:flex;align-items:center;gap:10px;flex:1;justify-content:flex-end}.nf-v2-patient-list-actions input{min-height:46px!important;max-width:340px!important;background:#fff!important;border:1px solid #DDE4EF!important;border-radius:13px!important;box-shadow:0 3px 10px rgba(16,42,86,.03)}
 .nf-v2-patient-form{border:1px solid #D9E2F0!important;box-shadow:0 14px 38px rgba(16,42,86,.06)!important;position:relative;overflow:hidden}.nf-v2-patient-form:before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#6A2BE2,#2563EB,#14B8A6)}
 .nf-v2-patient-table-card{border-radius:18px!important;box-shadow:0 10px 30px rgba(16,42,86,.05)!important}.nf-v2-patient-table thead tr{background:linear-gradient(90deg,#F8F9FD,#F4F8FC)!important}.nf-v2-patient-table tbody tr{transition:background .14s ease,transform .14s ease}.nf-v2-patient-table tbody tr:hover{background:#F7F9FD!important}.nf-v2-patient-table th{color:#718098!important}.nf-v2-patient-table td:first-child{border-left:3px solid transparent}.nf-v2-patient-table tbody tr:hover td:first-child{border-left-color:#2563EB}
@@ -803,8 +808,8 @@ body{background:
 
 .nf-v2-cognitive-profile-head{padding:3px 2px 5px}.nf-v2-cognitive-note{border-color:#E1E7F0!important;background:linear-gradient(135deg,#FAFBFF,#F6FAF9)!important}.nf-v2-cognitive-score-card:after{content:"";position:absolute;left:20%;right:20%;bottom:0;height:3px;border-radius:3px;background:linear-gradient(90deg,#6A2BE2,#2563EB,#14B8A6);opacity:.55}
 
-.nf-v2-profile-hero{display:flex;align-items:flex-start;gap:16px;margin-bottom:18px!important;padding:22px 24px!important;background:linear-gradient(125deg,#fff 0%,#F6F3FF 48%,#EEF6FF 72%,#F0FBF9 100%)!important;border-color:#DFE5F0!important}.nf-v2-profile-hero__icon{width:48px;height:48px;border-radius:15px;background:linear-gradient(145deg,#F0E9FF,#EDF4FF,#E9FBF8);color:#3564C6;display:flex;align-items:center;justify-content:center;border:1px solid #E0E6F0;flex-shrink:0}.nf-v2-profile-hero h2{margin:2px 0 7px;color:#17233E;font-size:1.3rem;letter-spacing:-.02em}.nf-v2-profile-hero p{margin:0;font-size:.77rem;line-height:1.62;color:#63718A}
-.nf-v2-profile-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px;margin-bottom:20px}.nf-v2-profile-summary-card{padding:15px!important;display:flex;align-items:center;gap:11px;min-height:90px}.nf-v2-profile-summary-card>span{width:36px;height:36px;border-radius:11px;display:flex;align-items:center;justify-content:center;background:#F3F6FA;color:#526079;flex-shrink:0}.nf-v2-profile-summary-card strong{display:block;color:#17233E;font-size:1.45rem;line-height:1}.nf-v2-profile-summary-card small{display:block;margin-top:5px;color:#72809A;font-size:.66rem;line-height:1.3}.nf-v2-profile-summary-card.is-strength>span{background:#EAF7F2;color:#16866F}.nf-v2-profile-summary-card.is-intermediate>span{background:#FFF6E9;color:#B9770E}.nf-v2-profile-summary-card.is-difficulty>span{background:#FFF0F1;color:#C64B55}.nf-v2-profile-summary-card.is-review>span{background:#F3EEFF;color:#6A2BE2}
+.nf-v2-profile-hero{display:flex;align-items:flex-start;gap:16px;margin-bottom:18px!important;padding:22px 24px!important;background:linear-gradient(125deg,#fff 0%,#F6F3FF 48%,#EEF6FF 72%,#F0FBF9 100%)!important;border-color:#DFE5F0!important}.nf-v2-profile-hero__icon{width:48px;height:48px;border-radius:15px;background:linear-gradient(145deg,#F0E9FF,#EDF4FF,#E9FBF8);color:#3564C6;display:flex;align-items:center;justify-content:center;border:1px solid #E0E6F0;flex-shrink:0}.nf-v2-profile-hero h2{margin:2px 0 7px;color:#17233E;font-size:1.3rem;letter-spacing:-.02em}.nf-v2-profile-hero p{margin:0;font-size:max(.77rem, var(--nf-readable-size, 0px));line-height:1.62;color:#63718A}
+.nf-v2-profile-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px;margin-bottom:20px}.nf-v2-profile-summary-card{padding:15px!important;display:flex;align-items:center;gap:11px;min-height:90px}.nf-v2-profile-summary-card>span{width:36px;height:36px;border-radius:11px;display:flex;align-items:center;justify-content:center;background:#F3F6FA;color:#526079;flex-shrink:0}.nf-v2-profile-summary-card strong{display:block;color:#17233E;font-size:1.45rem;line-height:1}.nf-v2-profile-summary-card small{display:block;margin-top:5px;color:#72809A;font-size:max(.66rem, var(--nf-readable-size, 0px));line-height:1.3}.nf-v2-profile-summary-card.is-strength>span{background:#EAF7F2;color:#16866F}.nf-v2-profile-summary-card.is-intermediate>span{background:#FFF6E9;color:#B9770E}.nf-v2-profile-summary-card.is-difficulty>span{background:#FFF0F1;color:#C64B55}.nf-v2-profile-summary-card.is-review>span{background:#F3EEFF;color:#6A2BE2}
 .nf-v2-profile-domains-card{border-radius:18px!important}.nf-v2-profile-domain{border:1px solid #E1E7F0!important;border-radius:14px!important;padding:12px 14px!important;background:#fff!important;transition:border-color .15s ease,box-shadow .15s ease}.nf-v2-profile-domain[open]{border-color:color-mix(in srgb,var(--nf-domain-color) 35%,#E1E7F0)!important;box-shadow:0 7px 20px rgba(16,42,86,.045)}.nf-v2-profile-domain summary{cursor:pointer;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:10px;align-items:center}.nf-v2-profile-domain__name{display:flex;align-items:center;gap:10px;color:#26334C}.nf-v2-profile-domain__icon{width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;border:1px solid rgba(16,42,86,.045)}
 @media(max-width:900px){.nf-v2-profile-summary{grid-template-columns:repeat(2,minmax(0,1fr))}.nf-v2-patient-list-head{align-items:flex-start;flex-direction:column}.nf-v2-patient-list-actions{width:100%;justify-content:stretch}.nf-v2-patient-list-actions input{max-width:none!important;flex:1}}
 @media(max-width:620px){.nf-v2-profile-summary{grid-template-columns:1fr}.nf-v2-patient-list-actions{flex-direction:column;align-items:stretch}.nf-v2-patient-list-actions button{width:100%}.nf-v2-profile-hero{flex-direction:column}.nf-v2-patient-profile-head__row{align-items:flex-start!important;flex-direction:column!important;gap:16px}}
@@ -813,7 +818,7 @@ body{background:
 .nf-v2-intervention-hero{display:flex;align-items:flex-start;gap:16px;margin-bottom:18px!important;padding:22px 24px!important;background:linear-gradient(125deg,#fff 0%,#F7F3FF 44%,#EEF6FF 70%,#F0FBF9 100%)!important;border-color:#DFE5F0!important;position:relative;overflow:hidden}
 .nf-v2-intervention-hero:after{content:"";position:absolute;right:-55px;top:-75px;width:190px;height:190px;border-radius:50%;border:1px solid rgba(37,99,235,.06)}
 .nf-v2-intervention-hero__icon{width:48px;height:48px;border-radius:15px;display:flex;align-items:center;justify-content:center;background:linear-gradient(145deg,#F0E9FF,#EDF4FF,#E9FBF8);color:#3564C6;border:1px solid #E0E6F0;flex-shrink:0}
-.nf-v2-intervention-hero h2{margin:1px 0 6px;color:#17233E;font-size:1.35rem;letter-spacing:-.02em}.nf-v2-intervention-hero p{margin:0;color:#66748D;font-size:.78rem;line-height:1.55}
+.nf-v2-intervention-hero h2{margin:1px 0 6px;color:#17233E;font-size:1.35rem;letter-spacing:-.02em}.nf-v2-intervention-hero p{margin:0;color:#66748D;font-size:max(.78rem, var(--nf-readable-size, 0px));line-height:1.55}
 .nf-v2-intervention-section-head{display:none!important}
 .nf-v2-intervention-note{background:linear-gradient(135deg,#FAFBFF,#F6FAF9)!important;border-color:#E1E7F0!important}
 .nf-v2-intervention-generator{position:relative;overflow:hidden;border-color:#DDE5F1!important;background:linear-gradient(135deg,#fff,#FAFBFF)!important}.nf-v2-intervention-generator:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(180deg,#6A2BE2,#2563EB,#14B8A6)}
@@ -823,7 +828,7 @@ body{background:
 .nf-v2-intervention-area select,.nf-v2-intervention-area input,.nf-v2-intervention-notes textarea{border-color:#DCE4EF!important;border-radius:11px!important;background:#FCFDFE!important}.nf-v2-intervention-area select:focus,.nf-v2-intervention-area input:focus,.nf-v2-intervention-notes textarea:focus{background:#fff!important;border-color:#8CA8DD!important}
 .nf-v2-intervention-review{border-color:#E0E6F0!important;background:linear-gradient(145deg,#fff,#FBFCFF)!important}.nf-v2-intervention-notes{border-color:#E0E6F0!important;background:linear-gradient(145deg,#fff,#FBFEFD)!important}
 
-.nf-v2-followup-hero{display:flex;align-items:flex-start;gap:14px;margin-bottom:14px!important;padding:20px 22px!important;background:linear-gradient(125deg,#fff 0%,#F6F3FF 42%,#EFF6FF 72%,#F0FBF9 100%)!important;border-color:#DFE5F0!important}.nf-v2-followup-hero__icon{width:46px;height:46px;border-radius:14px;background:linear-gradient(145deg,#F0E9FF,#EDF4FF,#E9FBF8);color:#3564C6;display:flex;align-items:center;justify-content:center;border:1px solid #E1E7F0;flex-shrink:0}.nf-v2-followup-hero h3{margin:2px 0 5px;color:#17233E;font-size:1.08rem}.nf-v2-followup-hero p{font-size:.72rem;color:#6C7890;line-height:1.55;margin:0}
+.nf-v2-followup-hero{display:flex;align-items:flex-start;gap:14px;margin-bottom:14px!important;padding:20px 22px!important;background:linear-gradient(125deg,#fff 0%,#F6F3FF 42%,#EFF6FF 72%,#F0FBF9 100%)!important;border-color:#DFE5F0!important}.nf-v2-followup-hero__icon{width:46px;height:46px;border-radius:14px;background:linear-gradient(145deg,#F0E9FF,#EDF4FF,#E9FBF8);color:#3564C6;display:flex;align-items:center;justify-content:center;border:1px solid #E1E7F0;flex-shrink:0}.nf-v2-followup-hero h3{margin:2px 0 5px;color:#17233E;font-size:1.08rem}.nf-v2-followup-hero p{font-size:max(.72rem, var(--nf-readable-size, 0px));color:#6C7890;line-height:1.55;margin:0}
 .nf-v2-followup-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-bottom:14px}.nf-v2-followup-summary-card{padding:13px 14px!important;text-align:left!important;position:relative;overflow:hidden}.nf-v2-followup-summary-card:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--nf-action-color)}.nf-v2-followup-summary-card>div:first-child{font-size:1.35rem!important;margin-left:4px}.nf-v2-followup-summary-card>div:last-child{margin-left:4px}
 .nf-v2-followup-trajectory,.nf-v2-followup-decisions{border-color:#E0E6F0!important;border-radius:17px!important}.nf-v2-followup-domain{border:1px solid #E1E7F0!important;border-radius:12px!important;padding:10px 12px!important;background:#fff}.nf-v2-followup-domain[open]{box-shadow:0 6px 18px rgba(16,42,86,.04);border-color:#C9D4E6!important}.nf-v2-followup-limits{border:1px solid #E1DDF1!important;background:linear-gradient(135deg,#FCFAFF,#fff)!important}
 
@@ -834,7 +839,7 @@ body{background:
 
 .nf-v2-reassessment-card{margin-bottom:18px!important;border:1px solid #E1E7F0!important;background:linear-gradient(135deg,#fff,#FAFBFF)!important;position:relative;overflow:hidden}.nf-v2-reassessment-card.is-recommended{border-color:#D8DDF0!important;background:linear-gradient(135deg,#fff 0%,#F8F4FF 48%,#F0F7FF 100%)!important}.nf-v2-reassessment-card.is-recommended:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(180deg,#6A2BE2,#2563EB,#14B8A6)}
 .nf-v2-reassessment-card__head{display:flex;align-items:flex-start;gap:12px;margin-bottom:7px}.nf-v2-reassessment-card__head>span{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:linear-gradient(145deg,#F3EEFF,#EEF4FF,#EAFBF8);color:#5B4CC2;border:1px solid #E4E8F1;flex-shrink:0}.nf-v2-reassessment-card__head h3{margin:1px 0 0;font-size:.96rem;color:#17233E}
-.nf-v2-reassessment-change-hero{display:flex;align-items:flex-start;gap:14px;margin-bottom:16px!important;background:linear-gradient(125deg,#fff,#F7F3FF 46%,#EEF6FF 75%,#F0FBF9)!important;border-color:#DFE5F0!important}.nf-v2-reassessment-change-hero__icon{width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;background:linear-gradient(145deg,#F0E9FF,#EDF4FF,#E9FBF8);color:#3564C6;border:1px solid #E1E7F0;flex-shrink:0}.nf-v2-reassessment-change-hero h2{margin:1px 0 6px;color:#17233E;font-size:1.25rem}.nf-v2-reassessment-change-hero p{font-size:.76rem;line-height:1.6;color:#6B7890;margin:0}
+.nf-v2-reassessment-change-hero{display:flex;align-items:flex-start;gap:14px;margin-bottom:16px!important;background:linear-gradient(125deg,#fff,#F7F3FF 46%,#EEF6FF 75%,#F0FBF9)!important;border-color:#DFE5F0!important}.nf-v2-reassessment-change-hero__icon{width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;background:linear-gradient(145deg,#F0E9FF,#EDF4FF,#E9FBF8);color:#3564C6;border:1px solid #E1E7F0;flex-shrink:0}.nf-v2-reassessment-change-hero h2{margin:1px 0 6px;color:#17233E;font-size:1.25rem}.nf-v2-reassessment-change-hero p{font-size:max(.76rem, var(--nf-readable-size, 0px));line-height:1.6;color:#6B7890;margin:0}
 .nf-v2-evaluation-history{border-color:#E0E6F0!important;border-radius:18px!important;background:linear-gradient(180deg,#fff,#FCFDFE)!important}
 
 @media(max-width:900px){.nf-v2-followup-summary{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -846,7 +851,7 @@ body{background:
 .nf-v2-report-center .nf-section-head{position:relative;z-index:2}.nf-v2-report-center .nf-section-head__icon{background:linear-gradient(145deg,#F0E9FF,#EDF4FF,#E9FBF8)!important;color:#3564C6!important}
 .nf-v2-report-type-grid{position:relative;z-index:2;grid-template-columns:repeat(3,minmax(0,1fr))!important}.nf-v2-report-type-grid .nf-report-type{min-height:98px;padding:15px!important;border-radius:14px!important;background:rgba(255,255,255,.86)!important;border-color:#E0E6F0!important}.nf-v2-report-type-grid .nf-report-type>span{background:linear-gradient(145deg,#F3EEFF,#EEF4FF,#EAFBF8)!important;color:#3564C6!important}.nf-v2-report-type-grid .nf-report-type.is-active{border-color:#8EA8DD!important;background:#F4F7FF!important;box-shadow:0 7px 18px rgba(37,99,235,.07)!important}.nf-v2-report-type-grid .nf-report-type strong{color:#1D2B48}.nf-v2-report-type-grid .nf-report-type small{color:#738098}
 .nf-v2-print-report{background:#fff;color:#202632;padding:30px;border-radius:18px;border:1px solid #E1E6EF;box-shadow:0 12px 38px rgba(16,42,86,.05);font-family:Manrope,system-ui,sans-serif}
-.nf-v2-report-brand-head{margin-bottom:24px}.nf-v2-report-brand-head__top{display:flex;align-items:center;justify-content:space-between;gap:18px}.nf-v2-report-brand-head__meta{display:grid;gap:5px;min-width:210px}.nf-v2-report-brand-head__meta>div{display:flex;justify-content:space-between;gap:14px;font-size:.68rem}.nf-v2-report-brand-head__meta span{color:#8894A8}.nf-v2-report-brand-head__meta strong{color:#26334C;font-weight:700;text-align:right}.nf-v2-report-brand-head__rule{height:3px;border-radius:5px;background:linear-gradient(90deg,#6A2BE2,#2563EB,#14B8A6);margin:15px 0 17px}.nf-v2-report-brand-head__title h1{margin:2px 0 5px;color:#17233E;font-size:1.48rem;letter-spacing:-.025em}.nf-v2-report-brand-head__title p{margin:0;color:#6D7890;font-size:.75rem;line-height:1.5}
+.nf-v2-report-brand-head{margin-bottom:24px}.nf-v2-report-brand-head__top{display:flex;align-items:center;justify-content:space-between;gap:18px}.nf-v2-report-brand-head__meta{display:grid;gap:5px;min-width:210px}.nf-v2-report-brand-head__meta>div{display:flex;justify-content:space-between;gap:14px;font-size:max(.68rem, var(--nf-readable-size, 0px))}.nf-v2-report-brand-head__meta span{color:#8894A8}.nf-v2-report-brand-head__meta strong{color:#26334C;font-weight:700;text-align:right}.nf-v2-report-brand-head__rule{height:3px;border-radius:5px;background:linear-gradient(90deg,#6A2BE2,#2563EB,#14B8A6);margin:15px 0 17px}.nf-v2-report-brand-head__title h1{margin:2px 0 5px;color:#17233E;font-size:1.48rem;letter-spacing:-.025em}.nf-v2-report-brand-head__title p{margin:0;color:#6D7890;font-size:max(.75rem, var(--nf-readable-size, 0px));line-height:1.5}
 .nf-v2-print-report section{break-inside:avoid-page}.nf-v2-print-report h3{color:#22304D!important;letter-spacing:-.01em}.nf-v2-print-report table{border:1px solid #E5E9F0;border-radius:10px;overflow:hidden}.nf-v2-print-report thead tr{background:linear-gradient(90deg,#F7F8FC,#F3F7FA)!important}.nf-v2-print-report th{color:#526079}.nf-v2-print-report td{color:#3C4961}
 .nf-v2-family-report{background:linear-gradient(180deg,#fff,#FDFEFE)}.nf-v2-professional-report,.nf-v2-session-report{background:linear-gradient(180deg,#fff,#FEFEFF)}
 @media(max-width:900px){.nf-v2-report-type-grid{grid-template-columns:1fr!important}.nf-v2-report-brand-head__top{align-items:flex-start;flex-direction:column}.nf-v2-report-brand-head__meta{min-width:0;width:100%}}
@@ -870,7 +875,7 @@ h1,h2,h3,h4,h5,h6{font-family:inherit!important;letter-spacing:-.018em}
 .nf-v2-section-intro{display:flex;align-items:flex-start;gap:11px;margin-bottom:16px}
 .nf-v2-section-intro__icon{width:38px;height:38px;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;color:#586FC0;flex:0 0 auto}
 .nf-v2-section-intro h2{margin:1px 0 3px;font-size:1.03rem;font-weight:700;color:#253149}
-.nf-v2-section-intro p{margin:0;color:#6F7C90;font-size:.74rem;line-height:1.5}
+.nf-v2-section-intro p{margin:0;color:#6F7C90;font-size:max(.74rem, var(--nf-readable-size, 0px));line-height:1.5}
 
 /* Iconografía clínica con contraste más calm */
 .nf-clinical-status__icon{color:#5576B3!important}
@@ -967,12 +972,12 @@ linear-gradient(125deg,#F7F8FD 0%,#F2F6FC 48%,#EFF9F7 100%);font-family:'Manrope
 .nf-login-brand--approved{width:min(100%,500px);height:142px;margin:0 auto 20px!important;padding:0!important;overflow:hidden}
 .nf-login-brand--approved img{width:100%;height:100%;object-fit:contain;display:block;filter:drop-shadow(0 8px 20px rgba(37,60,100,.08))}
 .nf-login-card{width:min(100%,430px);background:rgba(255,255,255,.96);border:1px solid #E2E7EF;border-radius:22px;padding:30px 32px 28px;box-shadow:0 18px 42px rgba(42,63,99,.08)}
-.nf-login-card__head{text-align:center;margin-bottom:23px}.nf-login-card__head h2{margin:0;color:#17233E;font-size:1.42rem;font-weight:740;letter-spacing:-.025em}.nf-login-card__head p{margin:6px 0 0;color:#718099;font-size:.82rem}
-.nf-login-field{display:block;margin-bottom:16px}.nf-login-field>span{display:block;margin:0 0 7px;color:#354561;font-size:.76rem;font-weight:680}
-.nf-login-field__control{height:50px;display:flex;align-items:center;gap:10px;padding:0 14px;background:#fff;border:1px solid #D9E1EC;border-radius:11px;color:#8B97AA;transition:border-color .15s ease,box-shadow .15s ease}.nf-login-field__control:focus-within{border-color:#899AB8;box-shadow:0 0 0 3px rgba(82,111,168,.08)}.nf-login-field__control input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:#24334D;font:inherit;font-size:.82rem}.nf-login-field__control input::placeholder{color:#A3ACB9}
-.nf-login-error{display:flex;align-items:center;gap:8px;margin:0 0 15px;padding:10px 12px;border-radius:10px;background:#FFF5F5;border:1px solid #F2D9DB;color:#B44952;font-size:.75rem}
-.nf-login-submit{width:100%;min-height:50px;border:0;border-radius:12px;background:linear-gradient(105deg,#7466BF 0%,#5F7FB4 52%,#5B9B94 100%);color:#fff;font:inherit;font-weight:730;font-size:.88rem;cursor:pointer;box-shadow:0 7px 16px rgba(69,91,129,.14);transition:transform .15s ease,box-shadow .15s ease}.nf-login-submit:hover:not(:disabled){transform:translateY(-1px);box-shadow:0 9px 20px rgba(69,91,129,.17)}.nf-login-submit:disabled{opacity:.62;cursor:not-allowed}.nf-login-submit span{margin-left:7px}
-.nf-login-access{display:flex;align-items:center;justify-content:center;gap:11px;margin-top:24px;color:#8390A4;font-size:.61rem;font-weight:650;letter-spacing:.075em;text-transform:uppercase}.nf-login-access span{height:1px;width:66px;background:#DDE3EC}
+.nf-login-card__head{text-align:center;margin-bottom:23px}.nf-login-card__head h2{margin:0;color:#17233E;font-size:1.42rem;font-weight:740;letter-spacing:-.025em}.nf-login-card__head p{margin:6px 0 0;color:#718099;font-size:max(.82rem, var(--nf-readable-size, 0px))}
+.nf-login-field{display:block;margin-bottom:16px}.nf-login-field>span{display:block;margin:0 0 7px;color:#354561;font-size:max(.76rem, var(--nf-readable-size, 0px));font-weight:680}
+.nf-login-field__control{height:50px;display:flex;align-items:center;gap:10px;padding:0 14px;background:#fff;border:1px solid #D9E1EC;border-radius:11px;color:#8B97AA;transition:border-color .15s ease,box-shadow .15s ease}.nf-login-field__control:focus-within{border-color:#899AB8;box-shadow:0 0 0 3px rgba(82,111,168,.08)}.nf-login-field__control input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:#24334D;font:inherit;font-size:max(.82rem, var(--nf-readable-size, 0px))}.nf-login-field__control input::placeholder{color:#A3ACB9}
+.nf-login-error{display:flex;align-items:center;gap:8px;margin:0 0 15px;padding:10px 12px;border-radius:10px;background:#FFF5F5;border:1px solid #F2D9DB;color:#B44952;font-size:max(.75rem, var(--nf-readable-size, 0px))}
+.nf-login-submit{width:100%;min-height:50px;border:0;border-radius:12px;background:linear-gradient(105deg,#7466BF 0%,#5F7FB4 52%,#5B9B94 100%);color:#fff;font:inherit;font-weight:730;font-size:max(.88rem, var(--nf-readable-size, 0px));cursor:pointer;box-shadow:0 7px 16px rgba(69,91,129,.14);transition:transform .15s ease,box-shadow .15s ease}.nf-login-submit:hover:not(:disabled){transform:translateY(-1px);box-shadow:0 9px 20px rgba(69,91,129,.17)}.nf-login-submit:disabled{opacity:.62;cursor:not-allowed}.nf-login-submit span{margin-left:7px}
+.nf-login-access{display:flex;align-items:center;justify-content:center;gap:11px;margin-top:24px;color:#8390A4;font-size:max(.61rem, var(--nf-readable-size, 0px));font-weight:650;letter-spacing:.075em;text-transform:uppercase}.nf-login-access span{height:1px;width:66px;background:#DDE3EC}
 @media(max-width:520px){.nf-login-shell{padding:24px 16px}.nf-login-brand--approved{height:112px;margin-bottom:15px!important}.nf-login-card{padding:25px 21px}.nf-login-access span{width:36px}}
 
 /* Dashboard: eliminar el último acento multicolor de las tarjetas resumen. */
@@ -1037,7 +1042,7 @@ h1,h2,h3,h4,h5,h6{font-family:var(--nf-font)!important;font-weight:700}
 .nf-stat-card__accent{height:2px!important;opacity:.28!important}
 
 /* ─── F69.15 · EXPORTACIÓN PDF VISUAL ─────────────────────────────────────── */
-.nf-report-pdf-error{display:flex;align-items:flex-start;gap:8px;margin-top:12px;padding:10px 12px;border:1px solid #EED9DC;border-radius:10px;background:#FFF8F8;color:#A24A53;font-size:.72rem;line-height:1.45}
+.nf-report-pdf-error{display:flex;align-items:flex-start;gap:8px;margin-top:12px;padding:10px 12px;border:1px solid #EED9DC;border-radius:10px;background:#FFF8F8;color:#A24A53;font-size:max(.72rem, var(--nf-readable-size, 0px));line-height:1.45}
 .nf-v2-print-report{overflow:visible!important}
 .nf-v2-print-report img{max-width:100%}
 
@@ -1050,37 +1055,37 @@ h1,h2,h3,h4,h5,h6{font-family:var(--nf-font)!important;font-weight:700}
 @media print{.nf-v2-report-logo{width:245px!important;max-width:42%!important}}
 
 /* ─── F70.1 · INFORME DE EVALUACIÓN COGNITIVA ─────────────────────────────── */
-.nf-report-field-label{display:block;font-size:.62rem;font-weight:700;letter-spacing:.035em;text-transform:uppercase;color:#98A2B3;margin-bottom:3px}
-.nf-report-identity strong{font-size:.76rem;color:#24364B}
+.nf-report-field-label{display:block;font-size:max(.62rem, var(--nf-readable-size, 0px));font-weight:700;letter-spacing:.035em;text-transform:uppercase;color:#98A2B3;margin-bottom:3px}
+.nf-report-identity strong{font-size:max(.76rem, var(--nf-readable-size, 0px));color:#24364B}
 .nf-assessment-summary-box,.nf-assessment-conclusion{padding:13px 14px;border:1px solid #E5E9EF;border-radius:11px;background:#FAFBFC}
-.nf-assessment-summary-box p,.nf-assessment-conclusion p{margin:0 0 6px;font-size:.72rem;color:#475467;line-height:1.55}
+.nf-assessment-summary-box p,.nf-assessment-conclusion p{margin:0 0 6px;font-size:max(.72rem, var(--nf-readable-size, 0px));color:#475467;line-height:1.55}
 .nf-assessment-summary-box p:last-child,.nf-assessment-conclusion p:last-child{margin-bottom:0}
 .nf-assessment-domain-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .nf-assessment-domain-card{padding:10px;border:1px solid #E8EBF0;border-radius:10px;background:#fff;break-inside:avoid}
 .nf-assessment-domain-card__head{display:flex;align-items:center;gap:8px;min-height:34px}
 .nf-assessment-domain-card__head>span{width:30px;height:30px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto}
-.nf-assessment-domain-card__head strong{font-size:.72rem;line-height:1.25;color:#24364B}
+.nf-assessment-domain-card__head strong{font-size:max(.72rem, var(--nf-readable-size, 0px));line-height:1.25;color:#24364B}
 .nf-assessment-domain-card__score{display:flex;align-items:baseline;gap:6px;margin-top:7px}
-.nf-assessment-domain-card__score b{font-size:.9rem;color:#24364B}
-.nf-assessment-domain-card__score span{font-size:.62rem;color:#667085;line-height:1.25}
-.nf-assessment-domain-card__meta{font-size:.58rem;color:#98A2B3;line-height:1.3;margin-top:3px}
+.nf-assessment-domain-card__score b{font-size:max(.9rem, var(--nf-readable-size, 0px));color:#24364B}
+.nf-assessment-domain-card__score span{font-size:max(.62rem, var(--nf-readable-size, 0px));color:#667085;line-height:1.25}
+.nf-assessment-domain-card__meta{font-size:max(.58rem, var(--nf-readable-size, 0px));color:#98A2B3;line-height:1.3;margin-top:3px}
 .nf-assessment-interpretation{padding:10px 0;border-bottom:1px solid #ECEEF3;break-inside:avoid}
 .nf-assessment-interpretation__title{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
 .nf-assessment-interpretation__title>span{display:inline-flex;color:#55758D}
-.nf-assessment-interpretation__title strong{font-size:.77rem;color:#24364B}
-.nf-assessment-interpretation__title em{font-style:normal;font-size:.64rem;font-weight:700;color:#667085;margin-left:auto}
-.nf-assessment-interpretation p{font-size:.68rem;color:#475467;line-height:1.5;margin:4px 0 0}
+.nf-assessment-interpretation__title strong{font-size:max(.77rem, var(--nf-readable-size, 0px));color:#24364B}
+.nf-assessment-interpretation__title em{font-style:normal;font-size:max(.64rem, var(--nf-readable-size, 0px));font-weight:700;color:#667085;margin-left:auto}
+.nf-assessment-interpretation p{font-size:max(.68rem, var(--nf-readable-size, 0px));color:#475467;line-height:1.5;margin:4px 0 0}
 .nf-assessment-processes{color:#667085!important}
 .nf-assessment-integration-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .nf-assessment-integration-grid>div{padding:11px;border:1px solid #E8EBF0;border-radius:10px;break-inside:avoid}
-.nf-assessment-integration-grid strong{font-size:.7rem;color:#24364B}
+.nf-assessment-integration-grid strong{font-size:max(.7rem, var(--nf-readable-size, 0px));color:#24364B}
 .nf-assessment-integration-grid ul{padding-left:16px;margin:7px 0 0}
-.nf-assessment-integration-grid li,.nf-assessment-integration-grid p{font-size:.65rem;color:#667085;line-height:1.45;margin:3px 0}
+.nf-assessment-integration-grid li,.nf-assessment-integration-grid p{font-size:max(.65rem, var(--nf-readable-size, 0px));color:#667085;line-height:1.45;margin:3px 0}
 .nf-assessment-recommendations{display:grid;gap:7px}
 .nf-assessment-recommendations>div{display:flex;gap:8px;padding:9px 10px;border:1px solid #E8EBF0;border-radius:9px;break-inside:avoid}
 .nf-assessment-recommendations>div>span{color:#55758D;display:inline-flex;flex:0 0 auto}
-.nf-assessment-recommendations strong{font-size:.72rem;color:#24364B}
-.nf-assessment-recommendations p{font-size:.66rem;color:#667085;line-height:1.45;margin:2px 0 0}
+.nf-assessment-recommendations strong{font-size:max(.72rem, var(--nf-readable-size, 0px));color:#24364B}
+.nf-assessment-recommendations p{font-size:max(.66rem, var(--nf-readable-size, 0px));color:#667085;line-height:1.45;margin:2px 0 0}
 @media(max-width:800px){.nf-assessment-domain-grid,.nf-assessment-integration-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:540px){.nf-assessment-domain-grid,.nf-assessment-integration-grid{grid-template-columns:1fr}}
 
@@ -1088,29 +1093,29 @@ h1,h2,h3,h4,h5,h6{font-family:var(--nf-font)!important;font-weight:700}
 .nf-intervention-report-objectives{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .nf-intervention-report-objectives>div{display:flex;gap:9px;padding:10px;border:1px solid #E8EBF0;border-radius:10px;break-inside:avoid}
 .nf-intervention-report-objectives>div>span{color:#55758D;display:inline-flex;flex:0 0 auto}
-.nf-intervention-report-objectives strong{font-size:.72rem;color:#24364B}
-.nf-intervention-report-objectives em{font-size:.61rem;color:#667085;font-style:normal;margin-left:7px}
-.nf-intervention-report-objectives p{font-size:.66rem;color:#667085;line-height:1.45;margin:3px 0 0}
+.nf-intervention-report-objectives strong{font-size:max(.72rem, var(--nf-readable-size, 0px));color:#24364B}
+.nf-intervention-report-objectives em{font-size:max(.61rem, var(--nf-readable-size, 0px));color:#667085;font-style:normal;margin-left:7px}
+.nf-intervention-report-objectives p{font-size:max(.66rem, var(--nf-readable-size, 0px));color:#667085;line-height:1.45;margin:3px 0 0}
 .nf-intervention-follow-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .nf-intervention-follow-card{padding:11px;border:1px solid #E8EBF0;border-radius:10px;break-inside:avoid;background:#fff}
 .nf-intervention-follow-card__head{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
 .nf-intervention-follow-card__head>span{display:inline-flex;color:#55758D}
-.nf-intervention-follow-card__head strong{font-size:.73rem;color:#24364B}
-.nf-intervention-follow-card__head em{font-size:.6rem;font-style:normal;font-weight:700;color:#667085;margin-left:auto}
+.nf-intervention-follow-card__head strong{font-size:max(.73rem, var(--nf-readable-size, 0px));color:#24364B}
+.nf-intervention-follow-card__head em{font-size:max(.6rem, var(--nf-readable-size, 0px));font-style:normal;font-weight:700;color:#667085;margin-left:auto}
 .nf-intervention-follow-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:8px 0}
 .nf-intervention-follow-metrics>div{padding:6px;background:#F7F9FB;border-radius:7px}
-.nf-intervention-follow-metrics b{display:block;font-size:.7rem;color:#24364B}
-.nf-intervention-follow-metrics span{display:block;font-size:.52rem;color:#98A2B3;line-height:1.2;margin-top:1px}
-.nf-intervention-follow-card>p{font-size:.63rem;color:#667085;line-height:1.4;margin:3px 0 0}
+.nf-intervention-follow-metrics b{display:block;font-size:max(.7rem, var(--nf-readable-size, 0px));color:#24364B}
+.nf-intervention-follow-metrics span{display:block;font-size:max(.52rem, var(--nf-readable-size, 0px));color:#98A2B3;line-height:1.2;margin-top:1px}
+.nf-intervention-follow-card>p{font-size:max(.63rem, var(--nf-readable-size, 0px));color:#667085;line-height:1.4;margin:3px 0 0}
 .nf-intervention-process-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
 .nf-intervention-process-grid>div{padding:9px 10px;border:1px solid #E8EBF0;border-radius:9px;break-inside:avoid}
-.nf-intervention-process-grid strong{font-size:.69rem;color:#24364B}
-.nf-intervention-process-grid p{font-size:.61rem;color:#667085;line-height:1.4;margin:3px 0 0}
+.nf-intervention-process-grid strong{font-size:max(.69rem, var(--nf-readable-size, 0px));color:#24364B}
+.nf-intervention-process-grid p{font-size:max(.61rem, var(--nf-readable-size, 0px));color:#667085;line-height:1.4;margin:3px 0 0}
 .nf-intervention-session-table{border:1px solid #E8EBF0;border-radius:10px;overflow:hidden}
-.nf-intervention-session-row{display:grid;grid-template-columns:.55fr .9fr .9fr .8fr .65fr .75fr;gap:6px;padding:7px 9px;border-bottom:1px solid #ECEEF3;font-size:.64rem;color:#475467;break-inside:avoid}
+.nf-intervention-session-row{display:grid;grid-template-columns:.55fr .9fr .9fr .8fr .65fr .75fr;gap:6px;padding:7px 9px;border-bottom:1px solid #ECEEF3;font-size:max(.64rem, var(--nf-readable-size, 0px));color:#475467;break-inside:avoid}
 .nf-intervention-session-row:last-child{border-bottom:0}
-.nf-intervention-session-row.is-head{background:#F7F9FB;font-size:.59rem;font-weight:700;color:#667085}
-.nf-intervention-session-row small{grid-column:1/-1;font-size:.59rem;color:#667085;line-height:1.4}
+.nf-intervention-session-row.is-head{background:#F7F9FB;font-size:max(.59rem, var(--nf-readable-size, 0px));font-weight:700;color:#667085}
+.nf-intervention-session-row small{grid-column:1/-1;font-size:max(.59rem, var(--nf-readable-size, 0px));color:#667085;line-height:1.4}
 @media(max-width:700px){.nf-intervention-report-objectives,.nf-intervention-follow-grid,.nf-intervention-process-grid{grid-template-columns:1fr}.nf-intervention-follow-metrics{grid-template-columns:1fr 1fr}}
 
 
@@ -1119,20 +1124,20 @@ h1,h2,h3,h4,h5,h6{font-family:var(--nf-font)!important;font-weight:700}
 .nf-v2-sidebar{box-shadow:8px 0 34px rgba(28,49,82,.035)!important;border-right:1px solid var(--nf-ui-line)!important}
 .nf-sidebar-brand{min-height:94px!important;padding:19px 18px!important}
 .nf-sidebar-nav{padding:21px 13px!important;overflow-y:auto;scrollbar-width:thin}
-.nf-sidebar-nav-label{margin:0 11px 12px;color:#8b98aa;font-size:.66rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase}
-.nf-sidebar-item{min-height:48px!important;margin-bottom:7px!important;padding:9px 12px!important;border-radius:12px!important;font-size:.84rem!important;letter-spacing:-.01em}
+.nf-sidebar-nav-label{margin:0 11px 12px;color:#8b98aa;font-size:max(.66rem, var(--nf-readable-size, 0px));font-weight:800;letter-spacing:.13em;text-transform:uppercase}
+.nf-sidebar-item{min-height:48px!important;margin-bottom:7px!important;padding:9px 12px!important;border-radius:12px!important;font-size:max(.84rem, var(--nf-readable-size, 0px))!important;letter-spacing:-.01em}
 .nf-sidebar-item__icon{width:33px!important;height:33px!important;flex-shrink:0;border-radius:10px!important}
 .nf-sidebar-user{padding:17px 14px 20px!important;background:linear-gradient(180deg,#fff,#fafbfe);border-top:1px solid var(--nf-ui-line)!important}
 .nf-sidebar-user-card{padding:11px 10px;margin-bottom:11px;border:1px solid #e7ebf1;border-radius:13px;background:#fff}
-.nf-sidebar-logout{min-height:42px;width:100%;display:flex;align-items:center;justify-content:center;gap:8px;border:1px solid #e2e8ef;border-radius:11px;background:white;color:#64748b;font-size:.77rem;font-weight:650;transition:background .15s ease,border-color .15s ease}
+.nf-sidebar-logout{min-height:42px;width:100%;display:flex;align-items:center;justify-content:center;gap:8px;border:1px solid #e2e8ef;border-radius:11px;background:white;color:#64748b;font-size:max(.77rem, var(--nf-readable-size, 0px));font-weight:650;transition:background .15s ease,border-color .15s ease}
 .nf-sidebar-logout:hover{background:#f4f7fb;border-color:#cdd8e7}
 .nf-v2-shell{background:var(--nf-ui-bg)!important}
 .nf-v2-topbar{padding:20px 36px!important;min-height:100px;display:flex;align-items:center;border-bottom:1px solid var(--nf-ui-line)!important;box-shadow:0 2px 14px rgba(29,52,86,.018)}
 .nf-v2-topbar:after{display:none!important}
 .nf-topbar-inner{width:100%;display:flex;align-items:center;justify-content:space-between;gap:20px}
-.nf-topbar-eyebrow{color:#7a8ca5;font-size:.67rem;font-weight:750;letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px}
+.nf-topbar-eyebrow{color:#7a8ca5;font-size:max(.67rem, var(--nf-readable-size, 0px));font-weight:750;letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px}
 .nf-topbar-title{font-size:1.5rem!important;font-weight:750!important;line-height:1.2}
-.nf-topbar-context{display:flex;gap:9px;align-items:center;white-space:nowrap;padding:9px 13px;border:1px solid #e3e9f0;border-radius:12px;background:#fafbfd;color:#64758f;font-size:.73rem;font-weight:650}
+.nf-topbar-context{display:flex;gap:9px;align-items:center;white-space:nowrap;padding:9px 13px;border:1px solid #e3e9f0;border-radius:12px;background:#fafbfd;color:#64758f;font-size:max(.73rem, var(--nf-readable-size, 0px));font-weight:650}
 .nf-topbar-context-dot{width:8px;height:8px;border-radius:50%;background:#59a699;box-shadow:0 0 0 3px #e8f5f1}
 .nf-main-content{width:100%;max-width:1550px;margin:0 auto;padding:30px 35px 54px!important}
 .nf-main-content>.nf-v2-dashboard-hero{margin-bottom:25px!important}
@@ -1159,14 +1164,27 @@ h1,h2,h3,h4,h5,h6{font-family:var(--nf-font)!important;font-weight:700}
 }
 @media(max-width:540px){
   .nf-topbar-context{display:none}
-  .nf-topbar-eyebrow{font-size:.61rem}
+  .nf-topbar-eyebrow{font-size:max(.61rem, var(--nf-readable-size, 0px))}
   .nf-v2-topbar{min-height:76px!important}
   .nf-main-content{padding:16px 13px 32px!important}
   .nf-stat-card{min-height:118px!important;padding:15px!important}
-  .nf-stat-card p[style*="2rem"]{font-size:1.6rem!important}
+  .nf-stat-card__value{font-size:1.6rem!important}
   .nf-v2-dashboard-hero{padding:19px!important;min-height:120px!important}
   .nf-v2-dashboard-hero h2{font-size:1.3rem!important}
-  .nf-v2-dashboard-hero p{font-size:.75rem!important}
+  .nf-v2-dashboard-hero p{font-size:max(.75rem, var(--nf-readable-size, 0px))!important}
+}
+
+
+@media screen {
+  :root{--nf-readable-size:.92rem}
+  #root :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),textarea){
+    font-size:max(1rem,var(--nf-readable-size));
+  }
+  #root button:not([style*="font-size"]){font-size:max(.95rem,var(--nf-readable-size))}
+  .nf-orientation-menu__options button{min-height:48px}
+}
+@media screen and (pointer:coarse){
+  :root{--nf-readable-size:.96rem}
 }
 
 `;
@@ -1225,7 +1243,7 @@ const Badge = ({ label, color = COLORS.info }) => (
 // Input base
 const Input = ({ label, value, onChange, type = "text", placeholder, disabled, style = {} }) => (
   <div style={{ marginBottom: 16, ...style }}>
-    {label && <label style={{ display: "block", fontWeight: 600, fontSize: ".82rem", color: COLORS.textSecond, marginBottom: 6 }}>{label}</label>}
+    {label && <label style={{ display: "block", fontWeight: 600, fontSize: "max(.82rem, var(--nf-readable-size, 0px))", color: COLORS.textSecond, marginBottom: 6 }}>{label}</label>}
     <input type={type} value={value} onChange={onChange} placeholder={placeholder} disabled={disabled}
       style={{ width: "100%", minHeight: 48, padding: "11px 14px", borderRadius: 10, border: `1.5px solid ${COLORS.border}`, fontSize: "1rem", color: COLORS.textPrimary, background: disabled ? COLORS.bg : COLORS.white, outline: "none", transition: "border .2s" }}
       onFocus={e => e.target.style.borderColor = COLORS.primary}
@@ -1265,7 +1283,7 @@ function NFDropdown({ label, value, onChange, children, disabled, style }) {
 // Select base
 const Select = ({ label, value, onChange, options, style = {} }) => (
   <div style={{ marginBottom: 16, ...style }}>
-    {label && <label style={{ display: "block", fontWeight: 600, fontSize: ".82rem", color: COLORS.textSecond, marginBottom: 6 }}>{label}</label>}
+    {label && <label style={{ display: "block", fontWeight: 600, fontSize: "max(.82rem, var(--nf-readable-size, 0px))", color: COLORS.textSecond, marginBottom: 6 }}>{label}</label>}
     <NFDropdown label={label} value={value} onChange={onChange}>
       {options.map(o => <option key={o.value} value={o.value}>{o.label}</option>)}
     </NFDropdown>
@@ -1285,9 +1303,9 @@ const StatCard = ({ icon, label, value, sub, color = COLORS.primary }) => (
     <div className="nf-stat-card__accent" style={{ background: `linear-gradient(90deg, ${color}, ${COLORS.cognitive})` }} />
     <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: 16 }}>
       <div style={{ minWidth: 0 }}>
-        <p style={{ fontSize: ".74rem", fontWeight: 700, color: COLORS.textMuted, marginBottom: 8, textTransform: "uppercase", letterSpacing: .55 }}>{label}</p>
-        <p style={{ fontSize: "2rem", fontWeight: 700, color: COLORS.textPrimary, lineHeight: 1 }}>{value}</p>
-        {sub && <p style={{ fontSize: ".75rem", color: COLORS.textMuted, marginTop: 8, lineHeight: 1.35 }}>{sub}</p>}
+        <p style={{ fontSize: "max(.74rem, var(--nf-readable-size, 0px))", fontWeight: 700, color: COLORS.textMuted, marginBottom: 8, textTransform: "uppercase", letterSpacing: .55 }}>{label}</p>
+        <p className="nf-stat-card__value" style={{ fontSize: "2rem", fontWeight: 700, color: COLORS.textPrimary, lineHeight: 1 }}>{value}</p>
+        {sub && <p style={{ fontSize: "max(.75rem, var(--nf-readable-size, 0px))", color: COLORS.textMuted, marginTop: 8, lineHeight: 1.35 }}>{sub}</p>}
       </div>
       <div className="nf-stat-card__icon" style={{ color, background: `linear-gradient(145deg, ${color}14, ${COLORS.cognitive}12)` }}>
         <NFIcon name={icon || "chart"} size={22} color={color} />
@@ -1593,8 +1611,8 @@ function Sidebar({ role, activeScreen, onNav, user, onLogout, mobileOpen = false
         <div className="nf-sidebar-user-card" style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 10 }}> 
           <Avatar name={user?.nombre || user?.email || "U"} size={32} color={COLORS.accent} />
           <div style={{ overflow: "hidden" }}>
-            <p style={{ color: COLORS.primaryDark, fontSize: ".82rem", fontWeight: 600, margin: 0, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{user?.nombre || "Usuario"}</p>
-            <p style={{ color: COLORS.textMuted, fontSize: ".68rem", margin: 0, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{user?.email}</p>
+            <p style={{ color: COLORS.primaryDark, fontSize: "max(.82rem, var(--nf-readable-size, 0px))", fontWeight: 600, margin: 0, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{user?.nombre || "Usuario"}</p>
+            <p style={{ color: COLORS.textMuted, fontSize: "max(.68rem, var(--nf-readable-size, 0px))", margin: 0, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{user?.email}</p>
           </div>
         </div>
         <button className="nf-sidebar-logout" onClick={onLogout}>
@@ -1616,7 +1634,7 @@ function MainLayout({ children, title, subtitle, onMenuClick, role }) {
           <div style={{ minWidth: 0 }}>
             <div className="nf-topbar-eyebrow">NeuroFlex · Espacio {role === "admin" ? "administrativo" : role === "paciente" ? "personal" : "clínico"}</div>
             <h1 className="nf-topbar-title" style={{ fontSize: "1.75rem", color: COLORS.textPrimary, margin: 0 }}>{title}</h1>
-            {subtitle && <p style={{ fontSize: ".86rem", color: COLORS.textMuted, margin: "3px 0 0" }}>{subtitle}</p>}
+            {subtitle && <p style={{ fontSize: "max(.86rem, var(--nf-readable-size, 0px))", color: COLORS.textMuted, margin: "3px 0 0" }}>{subtitle}</p>}
           </div>
           <div className="nf-topbar-context" aria-label="Área de trabajo NeuroFlex"><span className="nf-topbar-context-dot" /> Plataforma de estimulación cognitiva</div>
         </div>
@@ -1636,8 +1654,8 @@ function TimerBar({ current, total, mayor }) {
   return (
     <div style={{ marginBottom: mayor ? 16 : 12 }}>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 4 }}>
-        <span style={{ fontSize: mayor ? ".9rem" : ".75rem", color: COLORS.textMuted, fontWeight: 600, display:"inline-flex", alignItems:"center", gap:6 }}><NFIcon name="clock" size={mayor?18:15} /> Tiempo</span>
-        <span style={{ fontSize: mayor ? "1.1rem" : ".88rem", fontWeight: 900, color }}>
+        <span style={{ fontSize: mayor ? "max(.9rem, var(--nf-readable-size, 0px))" : "max(.75rem, var(--nf-readable-size, 0px))", color: COLORS.textMuted, fontWeight: 600, display:"inline-flex", alignItems:"center", gap:6 }}><NFIcon name="clock" size={mayor?18:15} /> Tiempo</span>
+        <span style={{ fontSize: mayor ? "1.1rem" : "max(.88rem, var(--nf-readable-size, 0px))", fontWeight: 900, color }}>
           {current}s
         </span>
       </div>
@@ -2646,9 +2664,9 @@ function ClinicalCaseDashboard({ paciente, onGo, onStartSession }) {
         marginBottom: 18
       }}>
         <Card className="nf-cognitive-domain-card">
-          <h3 style={{ margin: "0 0 10px", fontSize: ".9rem" }}><span style={{display:"inline-flex",alignItems:"center",gap:8}}><NFLineIcon name="attention" size={18}/>Foco actual</span></h3>
+          <h3 style={{ margin: "0 0 10px", fontSize: "max(.9rem, var(--nf-readable-size, 0px))" }}><span style={{display:"inline-flex",alignItems:"center",gap:8}}><NFLineIcon name="attention" size={18}/>Foco actual</span></h3>
           {s.activeAreas.length === 0 ? (
-            <p style={{ color: COLORS.textMuted, fontSize: ".76rem" }}>No hay objetivos activos en el plan.</p>
+            <p style={{ color: COLORS.textMuted, fontSize: "max(.76rem, var(--nf-readable-size, 0px))" }}>No hay objetivos activos en el plan.</p>
           ) : (
             <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
               {s.activeAreas.slice(0, 5).map(a => {
@@ -2656,8 +2674,8 @@ function ClinicalCaseDashboard({ paciente, onGo, onStartSession }) {
                 return (
                   <div key={a.id} style={{ display: "flex", justifyContent: "space-between", gap: 10, paddingBottom: 7, borderBottom: `1px solid ${COLORS.border}` }}>
                     <div>
-                      <div style={{ fontWeight: 700, fontSize: ".76rem" }}><span style={{display:"inline-flex",alignItems:"center",gap:7}}><NFLineIcon name={dom?.icon || "default"} size={17}/>{dom?.label}</span></div>
-                      {a.objetivo && <div style={{ color: COLORS.textMuted, fontSize: ".66rem", marginTop: 2 }}>{a.objetivo}</div>}
+                      <div style={{ fontWeight: 700, fontSize: "max(.76rem, var(--nf-readable-size, 0px))" }}><span style={{display:"inline-flex",alignItems:"center",gap:7}}><NFLineIcon name={dom?.icon || "default"} size={17}/>{dom?.label}</span></div>
+                      {a.objetivo && <div style={{ color: COLORS.textMuted, fontSize: "max(.66rem, var(--nf-readable-size, 0px))", marginTop: 2 }}>{a.objetivo}</div>}
                     </div>
                     <Badge
                       label={a.prioridad || "media"}
@@ -2667,54 +2685,54 @@ function ClinicalCaseDashboard({ paciente, onGo, onStartSession }) {
                 );
               })}
               {s.activeAreas.length > 5 && (
-                <div style={{ color: COLORS.textMuted, fontSize: ".68rem" }}>+ {s.activeAreas.length - 5} área(s) adicional(es)</div>
+                <div style={{ color: COLORS.textMuted, fontSize: "max(.68rem, var(--nf-readable-size, 0px))" }}>+ {s.activeAreas.length - 5} área(s) adicional(es)</div>
               )}
             </div>
           )}
           <div style={{ marginTop: 12 }}>
-            <BtnSecondary onClick={() => onGo?.("intervencion")} style={{ fontSize: ".72rem" }}>Ver plan completo</BtnSecondary>
+            <BtnSecondary onClick={() => onGo?.("intervencion")} style={{ fontSize: "max(.72rem, var(--nf-readable-size, 0px))" }}>Ver plan completo</BtnSecondary>
           </div>
         </Card>
 
         <Card>
-          <h3 style={{ margin: "0 0 10px", fontSize: ".9rem" }}><span style={{display:"inline-flex",alignItems:"center",gap:8}}><NFLineIcon name="chart" size={18}/>Evolución reciente</span></h3>
+          <h3 style={{ margin: "0 0 10px", fontSize: "max(.9rem, var(--nf-readable-size, 0px))" }}><span style={{display:"inline-flex",alignItems:"center",gap:8}}><NFLineIcon name="chart" size={18}/>Evolución reciente</span></h3>
           {s.sesiones.length === 0 ? (
-            <p style={{ color: COLORS.textMuted, fontSize: ".76rem" }}>Todavía no hay sesiones para mostrar tendencia.</p>
+            <p style={{ color: COLORS.textMuted, fontSize: "max(.76rem, var(--nf-readable-size, 0px))" }}>Todavía no hay sesiones para mostrar tendencia.</p>
           ) : (
             <>
               <div style={{ display: "grid", gridTemplateColumns: "repeat(2, 1fr)", gap: 8 }}>
                 <div style={{ padding: 10, background: COLORS.bg, borderRadius: 10 }}>
-                  <div style={{ fontSize: ".64rem", color: COLORS.textMuted }}>CAMBIO</div>
+                  <div style={{ fontSize: "max(.64rem, var(--nf-readable-size, 0px))", color: COLORS.textMuted }}>CAMBIO</div>
                   <div style={{ fontWeight: 800, marginTop: 3 }}>
                     {typeof s.delta === "number" ? `${s.delta > 0 ? "+" : ""}${s.delta} pts` : "—"}
                   </div>
                 </div>
                 <div style={{ padding: 10, background: COLORS.bg, borderRadius: 10 }}>
-                  <div style={{ fontSize: ".64rem", color: COLORS.textMuted }}>APOYO MEDIO</div>
+                  <div style={{ fontSize: "max(.64rem, var(--nf-readable-size, 0px))", color: COLORS.textMuted }}>APOYO MEDIO</div>
                   <div style={{ fontWeight: 800, marginTop: 3 }}>
                     {typeof s.latestSupport === "number" ? Math.round(s.latestSupport * 10) / 10 : "—"}
                   </div>
                 </div>
                 <div style={{ padding: 10, background: COLORS.bg, borderRadius: 10 }}>
-                  <div style={{ fontSize: ".64rem", color: COLORS.textMuted }}>TIEMPO / EJERCICIO</div>
+                  <div style={{ fontSize: "max(.64rem, var(--nf-readable-size, 0px))", color: COLORS.textMuted }}>TIEMPO / EJERCICIO</div>
                   <div style={{ fontWeight: 800, marginTop: 3 }}>
                     {typeof s.latestTime === "number" ? `${Math.round(s.latestTime)} s` : "—"}
                   </div>
                 </div>
                 <div style={{ padding: 10, background: COLORS.bg, borderRadius: 10 }}>
-                  <div style={{ fontSize: ".64rem", color: COLORS.textMuted }}>NIVEL MEDIO</div>
+                  <div style={{ fontSize: "max(.64rem, var(--nf-readable-size, 0px))", color: COLORS.textMuted }}>NIVEL MEDIO</div>
                   <div style={{ fontWeight: 800, marginTop: 3 }}>
                     {typeof s.latestLevel === "number" ? `${Math.round(s.latestLevel * 10) / 10}/5` : "—"}
                   </div>
                 </div>
               </div>
-              <p style={{ color: COLORS.textMuted, fontSize: ".66rem", lineHeight: 1.45, margin: "10px 0 0" }}>
+              <p style={{ color: COLORS.textMuted, fontSize: "max(.66rem, var(--nf-readable-size, 0px))", lineHeight: 1.45, margin: "10px 0 0" }}>
                 Tendencia descriptiva de NeuroFlex. No corresponde a una puntuación normativa.
               </p>
             </>
           )}
           <div style={{ marginTop: 12 }}>
-            <BtnSecondary onClick={() => onGo?.("progreso")} style={{ fontSize: ".72rem" }}>Ver evolución completa</BtnSecondary>
+            <BtnSecondary onClick={() => onGo?.("progreso")} style={{ fontSize: "max(.72rem, var(--nf-readable-size, 0px))" }}>Ver evolución completa</BtnSecondary>
           </div>
         </Card>
       </div>
@@ -2726,18 +2744,18 @@ function ClinicalCaseDashboard({ paciente, onGo, onStartSession }) {
         marginBottom: 18
       }}>
         <Card>
-          <h3 style={{ margin: "0 0 10px", fontSize: ".9rem" }}><span style={{display:"inline-flex",alignItems:"center",gap:8}}><NFLineIcon name="reasoning" size={18}/>Aspectos para revisar</span></h3>
+          <h3 style={{ margin: "0 0 10px", fontSize: "max(.9rem, var(--nf-readable-size, 0px))" }}><span style={{display:"inline-flex",alignItems:"center",gap:8}}><NFLineIcon name="reasoning" size={18}/>Aspectos para revisar</span></h3>
           {s.pendingClinical.length === 0 && s.relevantReview.length === 0 ? (
-            <p style={{ color: COLORS.textMuted, fontSize: ".76rem" }}>No hay avisos clínicos pendientes generados por NeuroFlex.</p>
+            <p style={{ color: COLORS.textMuted, fontSize: "max(.76rem, var(--nf-readable-size, 0px))" }}>No hay avisos clínicos pendientes generados por NeuroFlex.</p>
           ) : (
             <div style={{ display: "flex", flexDirection: "column", gap: 7 }}>
               {s.pendingClinical.map((x, i) => (
-                <div key={`p-${i}`} style={{ fontSize: ".72rem", padding: "8px 10px", borderRadius: 9, background: COLORS.warning + "10", border: `1px solid ${COLORS.warning}25` }}>
+                <div key={`p-${i}`} style={{ fontSize: "max(.72rem, var(--nf-readable-size, 0px))", padding: "8px 10px", borderRadius: 9, background: COLORS.warning + "10", border: `1px solid ${COLORS.warning}25` }}>
                   <span style={{display:"inline-flex",alignItems:"center",gap:7}}><NFLineIcon name="warning" size={15}/>{x}</span>
                 </div>
               ))}
               {s.relevantReview.slice(0, 3).map(r => (
-                <div key={r.id} style={{ fontSize: ".72rem", padding: "8px 10px", borderRadius: 9, background: COLORS.primary + "07", border: `1px solid ${COLORS.primary}15` }}>
+                <div key={r.id} style={{ fontSize: "max(.72rem, var(--nf-readable-size, 0px))", padding: "8px 10px", borderRadius: 9, background: COLORS.primary + "07", border: `1px solid ${COLORS.primary}15` }}>
                   <span style={{display:"inline-flex",alignItems:"center",gap:7}}><NFLineIcon name={r.icon || "default"} size={15}/><span><strong>{DOMINIOS_ADULTO[r.id]?.label}:</strong> {r.title}</span></span>
                 </div>
               ))}
@@ -2745,14 +2763,14 @@ function ClinicalCaseDashboard({ paciente, onGo, onStartSession }) {
           )}
           {(s.pendingClinical.length > 0 || s.relevantReview.length > 0) && (
             <div style={{ marginTop: 12 }}>
-              <BtnSecondary onClick={() => onGo?.("intervencion")} style={{ fontSize: ".72rem" }}>Revisar intervención</BtnSecondary>
+              <BtnSecondary onClick={() => onGo?.("intervencion")} style={{ fontSize: "max(.72rem, var(--nf-readable-size, 0px))" }}>Revisar intervención</BtnSecondary>
             </div>
           )}
         </Card>
 
         {nextStep && <Card style={{ background: COLORS.primary + "05", border: `1.5px solid ${COLORS.primary}18` }}>
-          <h3 style={{ margin: "0 0 8px", fontSize: ".9rem" }}><span style={{display:"inline-flex",alignItems:"center",gap:8}}><NFLineIcon name="next" size={18}/>Próximo paso</span></h3>
-          <p style={{ color: COLORS.textMuted, fontSize: ".75rem", lineHeight: 1.5, margin: "0 0 14px" }}>
+          <h3 style={{ margin: "0 0 8px", fontSize: "max(.9rem, var(--nf-readable-size, 0px))" }}><span style={{display:"inline-flex",alignItems:"center",gap:8}}><NFLineIcon name="next" size={18}/>Próximo paso</span></h3>
+          <p style={{ color: COLORS.textMuted, fontSize: "max(.75rem, var(--nf-readable-size, 0px))", lineHeight: 1.5, margin: "0 0 14px" }}>
             NeuroFlex propone el siguiente paso según el estado del caso. El profesional conserva la decisión final.
           </p>
           <BtnPrimary onClick={nextStep.action} style={{ width: "100%" }}>
@@ -8548,7 +8566,7 @@ function NFE26FollowInstructionsCore({ paciente, onDone }) {
   };
   return <AssessmentTaskShell taskId="NF-E26" paciente={paciente}>
     <div style={{maxWidth:1000,margin:"0 auto",textAlign:"center"}}>
-      <div style={{fontSize:".9rem",fontWeight:700,color:COLORS.textMuted,marginBottom:8}}>Instrucción {trialIndex+1} de {trials.length}</div>
+      <div style={{fontSize:"max(.9rem, var(--nf-readable-size, 0px))",fontWeight:700,color:COLORS.textMuted,marginBottom:8}}>Instrucción {trialIndex+1} de {trials.length}</div>
       <div style={{padding:16,borderRadius:14,background:COLORS.bg,border:`1px solid ${COLORS.border}`,fontSize:mayor?"1.3rem":"1.15rem",fontWeight:750,lineHeight:1.5,marginBottom:16}}>{trial.instruction}</div>
       <div aria-live="polite" style={{display:"flex",justifyContent:"center",alignItems:"center",gap:10,flexWrap:"wrap",minHeight:58,marginBottom:12}}>
         {trial.sequence.map((_,i)=><span key={i} style={{minWidth:56,padding:"9px 12px",borderRadius:10,border:`1px solid ${COLORS.border}`,background:selected[i]?"#EEF4FF":"#fff",fontWeight:800,fontSize:"1rem"}}>{selected[i]?<NFStimulusObject kind={selected[i]} size={30}/>:`${i+1}.`}</span>)}
@@ -8580,7 +8598,7 @@ function NFE27FunctionalProspectiveCore({ paciente, onDone }) {
   };
   return <AssessmentTaskShell taskId="NF-E27" paciente={paciente}>
     <div style={{maxWidth:900,margin:"0 auto",textAlign:"center"}}>
-      <div style={{fontSize:".9rem",fontWeight:700,color:COLORS.textMuted,marginBottom:8}}>Actividad de atención · {index+1} de {trials.length}</div>
+      <div style={{fontSize:"max(.9rem, var(--nf-readable-size, 0px))",fontWeight:700,color:COLORS.textMuted,marginBottom:8}}>Actividad de atención · {index+1} de {trials.length}</div>
       <div style={{padding:18,borderRadius:14,background:COLORS.bg,border:`1px solid ${COLORS.border}`,marginBottom:16}}>
         <div style={{height:"min(24vh,150px)",display:"flex",alignItems:"center",justifyContent:"center",gap:24}}>
           <div aria-hidden="true" style={{fontSize:"clamp(2.8rem,7vh,4.5rem)",fontWeight:900}}>{current.number}</div>
@@ -10441,9 +10459,9 @@ function AssessmentV2InterpretationPanel({ evalData }) {
 
   return <div style={{marginBottom:20}}>
     <Card style={{marginBottom:14,border:`1px solid ${COLORS.primary}20`}}>
-      <div style={{fontSize:".7rem",fontWeight:800,color:COLORS.primary,letterSpacing:".05em"}}>INTERPRETACIÓN DESCRIPTIVA · {interpretation.version}</div>
+      <div style={{fontSize:"max(.7rem, var(--nf-readable-size, 0px))",fontWeight:800,color:COLORS.primary,letterSpacing:".05em"}}>INTERPRETACIÓN DESCRIPTIVA · {interpretation.version}</div>
       <h3 style={{margin:"6px 0 7px"}}>Lectura integrada de patrones</h3>
-      <p style={{fontSize:".76rem",color:COLORS.textMuted,lineHeight:1.6,margin:0}}>
+      <p style={{fontSize:"max(.76rem, var(--nf-readable-size, 0px))",color:COLORS.textMuted,lineHeight:1.6,margin:0}}>
         NeuroFlex integra evidencia entre tareas sin emitir diagnóstico. Cuando dos tareas difieren, la discrepancia se conserva como información clínica en lugar de ocultarla mediante un promedio.
       </p>
     </Card>
@@ -10452,13 +10470,13 @@ function AssessmentV2InterpretationPanel({ evalData }) {
       <p style={{fontWeight:800,margin:"0 0 10px"}}>Patrones transversales relevantes</p>
       <div style={{display:"grid",gap:9}}>
         {interpretation.crossPatterns.map(p=><div key={p.id} style={{padding:11,borderRadius:10,background:COLORS.bg}}>
-          <div style={{fontWeight:700,fontSize:".8rem"}}>{p.title}</div>
-          <div style={{fontSize:".73rem",color:COLORS.textSecond,lineHeight:1.55,marginTop:3}}>{p.text}</div>
-          <div style={{fontSize:".66rem",color:COLORS.textMuted,marginTop:4}}>Evidencia integrada de {p.tasks.length} tarea(s)</div>
+          <div style={{fontWeight:700,fontSize:"max(.8rem, var(--nf-readable-size, 0px))"}}>{p.title}</div>
+          <div style={{fontSize:"max(.73rem, var(--nf-readable-size, 0px))",color:COLORS.textSecond,lineHeight:1.55,marginTop:3}}>{p.text}</div>
+          <div style={{fontSize:"max(.66rem, var(--nf-readable-size, 0px))",color:COLORS.textMuted,marginTop:4}}>Evidencia integrada de {p.tasks.length} tarea(s)</div>
           {Array.isArray(p.observations) && p.observations.length>0 && <details style={{marginTop:6}}>
-            <summary style={{fontSize:".68rem",cursor:"pointer",color:COLORS.primary}}>Ver precisión y tiempo por tarea</summary>
+            <summary style={{fontSize:"max(.68rem, var(--nf-readable-size, 0px))",cursor:"pointer",color:COLORS.primary}}>Ver precisión y tiempo por tarea</summary>
             <div style={{marginTop:5}}>
-              {p.observations.map((o,i)=><div key={i} style={{fontSize:".68rem",lineHeight:1.45,color:COLORS.textMuted,marginTop:3}}>{o.text}</div>)}
+              {p.observations.map((o,i)=><div key={i} style={{fontSize:"max(.68rem, var(--nf-readable-size, 0px))",lineHeight:1.45,color:COLORS.textMuted,marginTop:3}}>{o.text}</div>)}
             </div>
           </details>}
         </div>)}
@@ -10467,22 +10485,22 @@ function AssessmentV2InterpretationPanel({ evalData }) {
 
     <Card style={{marginBottom:14}}>
       <p style={{fontWeight:800,margin:"0 0 4px"}}>Consistencia interna de la evidencia por dominio</p>
-      <p style={{fontSize:".72rem",color:COLORS.textMuted,lineHeight:1.5,margin:"0 0 12px"}}>Los rangos describen proximidad o separación interna entre resultados primarios. No demuestran equivalencia psicométrica ni constituyen categorías clínicas.</p>
+      <p style={{fontSize:"max(.72rem, var(--nf-readable-size, 0px))",color:COLORS.textMuted,lineHeight:1.5,margin:"0 0 12px"}}>Los rangos describen proximidad o separación interna entre resultados primarios. No demuestran equivalencia psicométrica ni constituyen categorías clínicas.</p>
       <div style={{display:"grid",gap:8}}>
         {(interpretation.domainInterpretations || []).map(d=>{
           const statusColor=d.convergence.status==="convergent"?COLORS.success:d.convergence.status==="discrepant"?COLORS.warning:d.convergence.status==="review"?COLORS.accent:COLORS.info;
           return <details key={d.domainId} style={{border:`1px solid ${COLORS.border}`,borderRadius:10,padding:"10px 12px"}}>
             <summary style={{cursor:"pointer",listStyle:"none",display:"flex",justifyContent:"space-between",gap:10,alignItems:"center"}}>
-              <span style={{fontWeight:700,fontSize:".8rem"}}>{d.label}</span>
+              <span style={{fontWeight:700,fontSize:"max(.8rem, var(--nf-readable-size, 0px))"}}>{d.label}</span>
               <Badge label={d.convergence.label} color={statusColor}/>
             </summary>
             <div style={{paddingTop:9,marginTop:9,borderTop:`1px solid ${COLORS.border}`}}>
-              {d.narrative.map((x,i)=><p key={i} style={{fontSize:".73rem",lineHeight:1.55,color:COLORS.textSecond,margin:"4px 0"}}>{x}</p>)}
+              {d.narrative.map((x,i)=><p key={i} style={{fontSize:"max(.73rem, var(--nf-readable-size, 0px))",lineHeight:1.55,color:COLORS.textSecond,margin:"4px 0"}}>{x}</p>)}
               {d.errorObservations.length>0 && <div style={{marginTop:8,padding:9,borderRadius:8,background:COLORS.bg}}>
-                <strong style={{fontSize:".7rem"}}>Patrones específicos</strong>
-                {d.errorObservations.map((x,i)=><div key={i} style={{fontSize:".7rem",color:COLORS.textMuted,lineHeight:1.5,marginTop:3}}>{x}</div>)}
+                <strong style={{fontSize:"max(.7rem, var(--nf-readable-size, 0px))"}}>Patrones específicos</strong>
+                {d.errorObservations.map((x,i)=><div key={i} style={{fontSize:"max(.7rem, var(--nf-readable-size, 0px))",color:COLORS.textMuted,lineHeight:1.5,marginTop:3}}>{x}</div>)}
               </div>}
-              <div style={{fontSize:".67rem",color:COLORS.textMuted,marginTop:7}}>
+              <div style={{fontSize:"max(.67rem, var(--nf-readable-size, 0px))",color:COLORS.textMuted,marginTop:7}}>
                 Fuentes: {d.convergence.evidence.map(e=>`${e.taskId} (${e.role})`).join(", ") || "—"}
                 {nfFinite(d.convergence.range)?` · rango interno ${Math.round(d.convergence.range)} pts`:""}
               </div>
@@ -10498,17 +10516,17 @@ function AssessmentV2InterpretationPanel({ evalData }) {
       </button>
       {showTasks && <div style={{marginTop:12,display:"grid",gap:8}}>
         {(interpretation.taskPatterns || []).map(t=><div key={t.taskId} style={{padding:10,borderRadius:9,background:COLORS.bg}}>
-          <div style={{fontWeight:700,fontSize:".76rem"}}>{t.taskId} · {t.taskName}</div>
+          <div style={{fontWeight:700,fontSize:"max(.76rem, var(--nf-readable-size, 0px))"}}>{t.taskId} · {t.taskName}</div>
           {t.observations.length
-            ? t.observations.map((o,i)=><div key={i} style={{fontSize:".69rem",lineHeight:1.5,color:COLORS.textSecond,marginTop:3}}>• {o}</div>)
-            : <div style={{fontSize:".69rem",color:COLORS.textMuted,marginTop:3}}>Sin patrón adicional automatizable; conservar resultados para revisión profesional.</div>}
+            ? t.observations.map((o,i)=><div key={i} style={{fontSize:"max(.69rem, var(--nf-readable-size, 0px))",lineHeight:1.5,color:COLORS.textSecond,marginTop:3}}>• {o}</div>)
+            : <div style={{fontSize:"max(.69rem, var(--nf-readable-size, 0px))",color:COLORS.textMuted,marginTop:3}}>Sin patrón adicional automatizable; conservar resultados para revisión profesional.</div>}
         </div>)}
       </div>}
     </Card>
 
     <Card style={{border:`1px solid ${COLORS.accent}25`}}>
       <p style={{fontWeight:700,margin:"0 0 6px",color:COLORS.accent}}>Límites de interpretación</p>
-      {(interpretation.limitations || []).map((x,i)=><div key={i} style={{fontSize:".72rem",color:COLORS.textMuted,lineHeight:1.55,marginTop:3}}>• {x}</div>)}
+      {(interpretation.limitations || []).map((x,i)=><div key={i} style={{fontSize:"max(.72rem, var(--nf-readable-size, 0px))",color:COLORS.textMuted,lineHeight:1.55,marginTop:3}}>• {x}</div>)}
     </Card>
   </div>;
 }
@@ -10861,23 +10879,23 @@ function AssessmentV2RecommendationsPanel({ evalData }) {
     const p=nfRecommendationPriority(r.priority);
     return <details key={r.id} style={{border:`1px solid ${COLORS.border}`,borderRadius:11,padding:"11px 13px",background:"#fff"}}>
       <summary style={{cursor:"pointer",listStyle:"none",display:"flex",justifyContent:"space-between",alignItems:"center",gap:10}}>
-        <span style={{fontWeight:700,fontSize:".82rem"}}>{r.rank}. {r.title}</span>
+        <span style={{fontWeight:700,fontSize:"max(.82rem, var(--nf-readable-size, 0px))"}}>{r.rank}. {r.title}</span>
         <Badge label={p.label} color={p.color}/>
       </summary>
       <div style={{paddingTop:10,marginTop:10,borderTop:`1px solid ${COLORS.border}`}}>
-        <p style={{fontSize:".74rem",lineHeight:1.6,color:COLORS.textSecond,margin:"0 0 8px"}}><strong>Objetivo sugerido:</strong> {r.objective}</p>
-        {r.evidenceLevel && <div style={{fontSize:".7rem",padding:"8px 9px",borderRadius:8,background:COLORS.bg,marginBottom:8}}>
+        <p style={{fontSize:"max(.74rem, var(--nf-readable-size, 0px))",lineHeight:1.6,color:COLORS.textSecond,margin:"0 0 8px"}}><strong>Objetivo sugerido:</strong> {r.objective}</p>
+        {r.evidenceLevel && <div style={{fontSize:"max(.7rem, var(--nf-readable-size, 0px))",padding:"8px 9px",borderRadius:8,background:COLORS.bg,marginBottom:8}}>
           <strong>{r.evidenceLevel.label}.</strong> {r.evidenceLevel.note}
         </div>}
-        {r.priorityBasis && <div style={{fontSize:".69rem",color:COLORS.textMuted,lineHeight:1.5,marginBottom:6}}><strong>Base de prioridad:</strong> {r.priorityBasis}</div>}
-        {(r.rationale||[]).filter(Boolean).map((x,i)=><div key={i} style={{fontSize:".7rem",color:COLORS.textMuted,lineHeight:1.5,marginTop:3}}>• {x}</div>)}
-        <div style={{marginTop:9,fontSize:".7rem",color:COLORS.textMuted}}>
+        {r.priorityBasis && <div style={{fontSize:"max(.69rem, var(--nf-readable-size, 0px))",color:COLORS.textMuted,lineHeight:1.5,marginBottom:6}}><strong>Base de prioridad:</strong> {r.priorityBasis}</div>}
+        {(r.rationale||[]).filter(Boolean).map((x,i)=><div key={i} style={{fontSize:"max(.7rem, var(--nf-readable-size, 0px))",color:COLORS.textMuted,lineHeight:1.5,marginTop:3}}>• {x}</div>)}
+        <div style={{marginTop:9,fontSize:"max(.7rem, var(--nf-readable-size, 0px))",color:COLORS.textMuted}}>
           Áreas terapéuticas relacionadas: {(r.trainingDomains||[]).map(id=>DOMINIOS_ADULTO[id]?.label || id).join(", ") || "Definir profesionalmente"}
         </div>
-        {(r.suggestedExerciseIds||[]).length>0 && <div style={{marginTop:4,fontSize:".7rem",color:COLORS.textMuted}}>
+        {(r.suggestedExerciseIds||[]).length>0 && <div style={{marginTop:4,fontSize:"max(.7rem, var(--nf-readable-size, 0px))",color:COLORS.textMuted}}>
           Ejercicios candidatos: {r.suggestedExerciseIds.join(", ")}
         </div>}
-        <div style={{marginTop:8,padding:8,borderRadius:8,background:COLORS.bg,fontSize:".68rem",color:COLORS.textMuted,lineHeight:1.5}}>
+        <div style={{marginTop:8,padding:8,borderRadius:8,background:COLORS.bg,fontSize:"max(.68rem, var(--nf-readable-size, 0px))",color:COLORS.textMuted,lineHeight:1.5}}>
           Sugerencia de apoyo a la decisión. No constituye una prescripción automática; el profesional decide si se incorpora al plan, su frecuencia, dificultad y modalidad.
         </div>
       </div>
@@ -10885,14 +10903,14 @@ function AssessmentV2RecommendationsPanel({ evalData }) {
   };
 
   return <Card style={{marginBottom:20,border:`1px solid ${COLORS.primary}20`}}>
-    <div style={{fontSize:".7rem",fontWeight:800,color:COLORS.primary,letterSpacing:".05em"}}>FASE 41 · {ASSESSMENT_RECOMMENDATION_VERSION}</div>
+    <div style={{fontSize:"max(.7rem, var(--nf-readable-size, 0px))",fontWeight:800,color:COLORS.primary,letterSpacing:".05em"}}>FASE 41 · {ASSESSMENT_RECOMMENDATION_VERSION}</div>
     <h3 style={{margin:"6px 0 6px"}}>Prioridades sugeridas para intervención</h3>
-    <p style={{fontSize:".75rem",color:COLORS.textMuted,lineHeight:1.6,margin:"0 0 14px"}}>
+    <p style={{fontSize:"max(.75rem, var(--nf-readable-size, 0px))",color:COLORS.textMuted,lineHeight:1.6,margin:"0 0 14px"}}>
       Las recomendaciones se generan a partir de calidad de evidencia, repetición de patrones y errores observables. Las cifras internas se muestran como descripción, no como puntos de corte clínicos. La decisión final sigue siendo profesional.
     </p>
-    {actionable.length?<div style={{display:"grid",gap:8}}>{actionable.map(renderRec)}</div>:<div style={{fontSize:".76rem",color:COLORS.textMuted,padding:12,background:COLORS.bg,borderRadius:9}}>No se generaron prioridades automáticas altas o medias. Revisar el perfil antes de definir objetivos.</div>}
+    {actionable.length?<div style={{display:"grid",gap:8}}>{actionable.map(renderRec)}</div>:<div style={{fontSize:"max(.76rem, var(--nf-readable-size, 0px))",color:COLORS.textMuted,padding:12,background:COLORS.bg,borderRadius:9}}>No se generaron prioridades automáticas altas o medias. Revisar el perfil antes de definir objetivos.</div>}
     {maintenance.length>0 && <details style={{marginTop:12}}>
-      <summary style={{cursor:"pointer",fontSize:".75rem",fontWeight:700,color:COLORS.textSecond}}>Ver áreas sugeridas para mantenimiento ({maintenance.length})</summary>
+      <summary style={{cursor:"pointer",fontSize:"max(.75rem, var(--nf-readable-size, 0px))",fontWeight:700,color:COLORS.textSecond}}>Ver áreas sugeridas para mantenimiento ({maintenance.length})</summary>
       <div style={{display:"grid",gap:8,marginTop:8}}>{maintenance.map(renderRec)}</div>
     </details>}
   </Card>;
@@ -11264,18 +11282,18 @@ function TherapeuticPrescriptionPreviewV2({ paciente, config }) {
   return <Card style={{marginBottom:20,border:`1px solid ${COLORS.primary}22`,background:COLORS.primary+"04"}}>
     <div className="nf-v2-dashboard-kicker">Propuesta terapéutica</div>
     <h3 style={{margin:"5px 0 5px"}}>Propuesta terapéutica desde la evaluación cognitiva</h3>
-    <p style={{fontSize:".73rem",color:COLORS.textMuted,lineHeight:1.55,margin:"0 0 12px"}}>
+    <p style={{fontSize:"max(.73rem, var(--nf-readable-size, 0px))",color:COLORS.textMuted,lineHeight:1.55,margin:"0 0 12px"}}>
       Distribuye prioridades y subprocesos observados, evita repetir innecesariamente ejercicios recientes y propone un nivel inicial. No inicia ni prescribe nada sin revisión profesional.
     </p>
     <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(135px,1fr))",gap:8,marginBottom:12}}>
-      <div style={{padding:10,borderRadius:9,background:"#fff",textAlign:"center"}}><strong>{blueprint.exerciseCount}</strong><div style={{fontSize:".66rem",color:COLORS.textMuted}}>ejercicios</div></div>
-      <div style={{padding:10,borderRadius:9,background:"#fff",textAlign:"center"}}><strong>~{blueprint.targetMinutes} min</strong><div style={{fontSize:".66rem",color:COLORS.textMuted}}>duración prevista</div></div>
-      <div style={{padding:10,borderRadius:9,background:"#fff",textAlign:"center"}}><strong>{blueprint.distribution.length}</strong><div style={{fontSize:".66rem",color:COLORS.textMuted}}>áreas terapéuticas</div></div>
+      <div style={{padding:10,borderRadius:9,background:"#fff",textAlign:"center"}}><strong>{blueprint.exerciseCount}</strong><div style={{fontSize:"max(.66rem, var(--nf-readable-size, 0px))",color:COLORS.textMuted}}>ejercicios</div></div>
+      <div style={{padding:10,borderRadius:9,background:"#fff",textAlign:"center"}}><strong>~{blueprint.targetMinutes} min</strong><div style={{fontSize:"max(.66rem, var(--nf-readable-size, 0px))",color:COLORS.textMuted}}>duración prevista</div></div>
+      <div style={{padding:10,borderRadius:9,background:"#fff",textAlign:"center"}}><strong>{blueprint.distribution.length}</strong><div style={{fontSize:"max(.66rem, var(--nf-readable-size, 0px))",color:COLORS.textMuted}}>áreas terapéuticas</div></div>
     </div>
     <div style={{display:"grid",gap:7}}>
       {blueprint.distribution.map(d=><div key={d.domainId} style={{display:"grid",gridTemplateColumns:"1fr auto",gap:8,alignItems:"center",padding:"8px 10px",background:"#fff",borderRadius:9,border:`1px solid ${COLORS.border}`}}>
-        <span style={{fontSize:".73rem",fontWeight:650}}><NFLineIcon name={DOMINIOS_ADULTO[d.domainId]?.icon || "default"} size={17}/> {DOMINIOS_ADULTO[d.domainId]?.label || d.domainId}</span>
-        <span style={{fontSize:".69rem",color:COLORS.textMuted}}>{d.count} ejercicio(s) · ~{d.estimatedMinutes} min · {d.pct}%</span>
+        <span style={{fontSize:"max(.73rem, var(--nf-readable-size, 0px))",fontWeight:650}}><NFLineIcon name={DOMINIOS_ADULTO[d.domainId]?.icon || "default"} size={17}/> {DOMINIOS_ADULTO[d.domainId]?.label || d.domainId}</span>
+        <span style={{fontSize:"max(.69rem, var(--nf-readable-size, 0px))",color:COLORS.textMuted}}>{d.count} ejercicio(s) · ~{d.estimatedMinutes} min · {d.pct}%</span>
       </div>)}
     </div>
   </Card>;
@@ -11613,7 +11631,7 @@ function NFClinicalProcessFollowUpPanel({ paciente }) {
   const rows=buildClinicalProcessFollowUp(paciente);
   if(!rows.length) return <Card style={{marginBottom:14}}>
     <p style={{fontWeight:800,margin:"0 0 5px"}}>Seguimiento por proceso trabajado</p>
-    <p style={{fontSize:".72rem",color:COLORS.textMuted,lineHeight:1.55,margin:0}}>
+    <p style={{fontSize:"max(.72rem, var(--nf-readable-size, 0px))",color:COLORS.textMuted,lineHeight:1.55,margin:0}}>
       Aún no hay sesiones con métricas de proceso suficientes. Las próximas sesiones auditadas irán construyendo este seguimiento.
     </p>
   </Card>;
@@ -11622,7 +11640,7 @@ function NFClinicalProcessFollowUpPanel({ paciente }) {
     <div style={{display:"flex",justifyContent:"space-between",gap:10,alignItems:"flex-start",flexWrap:"wrap",marginBottom:10}}>
       <div>
         <p style={{fontWeight:800,margin:"0 0 4px"}}>Seguimiento por proceso trabajado</p>
-        <p style={{fontSize:".7rem",color:COLORS.textMuted,lineHeight:1.5,margin:0,maxWidth:650}}>
+        <p style={{fontSize:"max(.7rem, var(--nf-readable-size, 0px))",color:COLORS.textMuted,lineHeight:1.5,margin:0,maxWidth:650}}>
           Resume precisión, errores, tiempo, dificultad y necesidad de apoyo de los procesos registrados durante las sesiones. Los cambios son descriptivos y requieren interpretación profesional.
         </p>
       </div>
@@ -11639,7 +11657,7 @@ function NFClinicalProcessFollowUpPanel({ paciente }) {
               : {label:"Datos insuficientes",color:COLORS.textMuted};
         return <details key={row.process} style={{border:`1px solid ${COLORS.border}`,borderRadius:10,padding:"10px 12px"}}>
           <summary style={{cursor:"pointer",listStyle:"none",display:"flex",justifyContent:"space-between",alignItems:"center",gap:10,flexWrap:"wrap"}}>
-            <span style={{fontSize:".78rem",fontWeight:800}}>{row.process}</span>
+            <span style={{fontSize:"max(.78rem, var(--nf-readable-size, 0px))",fontWeight:800}}>{row.process}</span>
             <span style={{display:"flex",gap:6,flexWrap:"wrap"}}>
               <Badge label={`${row.observations} registro(s)`} color={COLORS.info}/>
               <Badge label={trend.label} color={trend.color}/>
@@ -11657,11 +11675,11 @@ function NFClinicalProcessFollowUpPanel({ paciente }) {
               ["Falsas alarmas",row.falseAlarmsTotal!==null?row.falseAlarmsTotal:"—"],
               ["Cambio de nivel",row.levelDelta!==null?`${row.levelDelta>0?"+":""}${row.levelDelta}`:"—"],
             ].map(([label,value])=><div key={label} style={{padding:"8px 9px",borderRadius:8,background:COLORS.bg}}>
-              <div style={{fontSize:".61rem",color:COLORS.textMuted}}>{label}</div>
-              <div style={{fontSize:".82rem",fontWeight:800,marginTop:2}}>{value}</div>
+              <div style={{fontSize:"max(.61rem, var(--nf-readable-size, 0px))",color:COLORS.textMuted}}>{label}</div>
+              <div style={{fontSize:"max(.82rem, var(--nf-readable-size, 0px))",fontWeight:800,marginTop:2}}>{value}</div>
             </div>)}
           </div>
-          <div style={{fontSize:".64rem",color:COLORS.textMuted,lineHeight:1.5,marginTop:8}}>
+          <div style={{fontSize:"max(.64rem, var(--nf-readable-size, 0px))",color:COLORS.textMuted,lineHeight:1.5,marginTop:8}}>
             Basado en hasta 5 observaciones recientes del mismo proceso. No equivale a una puntuación normativa ni demuestra por sí solo cambio clínicamente significativo.
           </div>
         </details>;
@@ -11728,7 +11746,7 @@ function NFClinicalReadingPanel({ data }) {
     <div style={{display:"flex",justifyContent:"space-between",gap:10,alignItems:"flex-start",flexWrap:"wrap",marginBottom:10}}>
       <div>
         <p style={{fontWeight:800,margin:"0 0 4px"}}>Lectura clínica longitudinal</p>
-        <p style={{fontSize:".7rem",color:COLORS.textMuted,lineHeight:1.5,margin:0,maxWidth:670}}>
+        <p style={{fontSize:"max(.7rem, var(--nf-readable-size, 0px))",color:COLORS.textMuted,lineHeight:1.5,margin:0,maxWidth:670}}>
           Organiza los datos recientes para facilitar la revisión profesional. No constituye una conclusión diagnóstica ni aplica cambios automáticos al tratamiento.
         </p>
       </div>
@@ -11740,18 +11758,18 @@ function NFClinicalReadingPanel({ data }) {
         const narrative=nfClinicalFollowUpNarrative(d);
         return <div key={d.domainId} style={{padding:"10px 12px",borderRadius:10,border:`1px solid ${COLORS.border}`,background:COLORS.white}}>
           <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",gap:8,flexWrap:"wrap"}}>
-            <span style={{display:"inline-flex",alignItems:"center",gap:7,fontSize:".78rem",fontWeight:800}}>
+            <span style={{display:"inline-flex",alignItems:"center",gap:7,fontSize:"max(.78rem, var(--nf-readable-size, 0px))",fontWeight:800}}>
               <NFLineIcon name={DOMINIOS_ADULTO[d.domainId]?.icon || "default"} size={17}/>{d.label}
             </span>
             <Badge label={action.label} color={action.color}/>
           </div>
           <div style={{marginTop:7}}>
-            {narrative.slice(0,4).map((line,i)=><p key={i} style={{margin:i?"4px 0 0":0,fontSize:".69rem",lineHeight:1.5,color:COLORS.textSecond}}>{line}</p>)}
+            {narrative.slice(0,4).map((line,i)=><p key={i} style={{margin:i?"4px 0 0":0,fontSize:"max(.69rem, var(--nf-readable-size, 0px))",lineHeight:1.5,color:COLORS.textSecond}}>{line}</p>)}
           </div>
         </div>;
       })}
     </div>
-    <div style={{marginTop:9,padding:9,borderRadius:9,background:COLORS.bg,fontSize:".65rem",color:COLORS.textMuted,lineHeight:1.5}}>
+    <div style={{marginTop:9,padding:9,borderRadius:9,background:COLORS.bg,fontSize:"max(.65rem, var(--nf-readable-size, 0px))",color:COLORS.textMuted,lineHeight:1.5}}>
       Para decidir progresión, mantenimiento, ajuste o reevaluación deben integrarse estos datos con observación clínica, funcionamiento cotidiano, objetivos terapéuticos y condiciones particulares de cada sesión.
     </div>
   </Card>;
@@ -11788,15 +11806,15 @@ function NFTherapeuticTrajectorySummary({data}){
       <div style={{display:"flex",justifyContent:"space-between",gap:10,alignItems:"flex-start",flexWrap:"wrap",marginBottom:11}}>
         <div>
           <p style={{fontWeight:850,margin:"0 0 4px"}}>Estado terapéutico reciente</p>
-          <p style={{fontSize:".69rem",color:COLORS.textMuted,lineHeight:1.5,margin:0}}>Integra desempeño, autonomía, apoyos y dificultad administrada en las sesiones recientes.</p>
+          <p style={{fontSize:"max(.69rem, var(--nf-readable-size, 0px))",color:COLORS.textMuted,lineHeight:1.5,margin:0}}>Integra desempeño, autonomía, apoyos y dificultad administrada en las sesiones recientes.</p>
         </div>
         <Badge label={`${tr.sessions.length} sesión(es) en ventana`} color={COLORS.primary}/>
       </div>
       <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(145px,1fr))",gap:9}}>
         {metricCards.map(m=><div key={m.label} style={{padding:"11px 12px",borderRadius:10,background:COLORS.bg,border:`1px solid ${COLORS.border}`}}>
-          <div style={{fontSize:".62rem",color:COLORS.textMuted}}>{m.label}</div>
+          <div style={{fontSize:"max(.62rem, var(--nf-readable-size, 0px))",color:COLORS.textMuted}}>{m.label}</div>
           <div style={{fontSize:"1.05rem",fontWeight:900,color:m.color,marginTop:2}}>{m.value}</div>
-          <div style={{fontSize:".61rem",fontWeight:750,color:tone(m.delta),marginTop:3}}>{deltaText(m.delta,m.inverse)}</div>
+          <div style={{fontSize:"max(.61rem, var(--nf-readable-size, 0px))",fontWeight:750,color:tone(m.delta),marginTop:3}}>{deltaText(m.delta,m.inverse)}</div>
         </div>)}
       </div>
     </Card>
@@ -11805,7 +11823,7 @@ function NFTherapeuticTrajectorySummary({data}){
       <div style={{display:"flex",justifyContent:"space-between",gap:10,alignItems:"center",flexWrap:"wrap"}}>
         <div>
           <p style={{fontWeight:850,margin:"0 0 4px"}}>Tolerancia a la carga</p>
-          <p style={{fontSize:".68rem",color:COLORS.textMuted,lineHeight:1.45,margin:0}}>Resume controles de carga, pausas y ajustes realizados durante las sesiones.</p>
+          <p style={{fontSize:"max(.68rem, var(--nf-readable-size, 0px))",color:COLORS.textMuted,lineHeight:1.45,margin:0}}>Resume controles de carga, pausas y ajustes realizados durante las sesiones.</p>
         </div>
         <Badge label={tr.loadTolerance.status==="review"?"Revisar tolerancia":tr.loadTolerance.status==="watch"?"Observar":"Sin señal de sobrecarga repetida"} color={tr.loadTolerance.status==="review"?COLORS.warning:tr.loadTolerance.status==="watch"?COLORS.accent:COLORS.success}/>
       </div>
@@ -11816,7 +11834,7 @@ function NFTherapeuticTrajectorySummary({data}){
           ["Ajustes de nivel",tr.loadTolerance.levelAdjustments],
           ["Tiempo en pausas",tr.loadTolerance.pauseSeconds?fmt(tr.loadTolerance.pauseSeconds):"—"],
         ].map(([l,v])=><div key={l} style={{padding:"9px 10px",borderRadius:8,background:COLORS.bg}}>
-          <div style={{fontSize:".6rem",color:COLORS.textMuted}}>{l}</div><div style={{fontSize:".85rem",fontWeight:850,marginTop:2}}>{v}</div>
+          <div style={{fontSize:"max(.6rem, var(--nf-readable-size, 0px))",color:COLORS.textMuted}}>{l}</div><div style={{fontSize:"max(.85rem, var(--nf-readable-size, 0px))",fontWeight:850,marginTop:2}}>{v}</div>
         </div>)}
       </div>
     </Card>
@@ -11826,16 +11844,16 @@ function NFTherapeuticTrajectorySummary({data}){
 function NFTherapeuticChangeHighlights({items=[]}){
   if(!items.length)return <Card style={{marginBottom:14}}>
     <p style={{fontWeight:850,margin:"0 0 4px"}}>Cambios relevantes</p>
-    <p style={{fontSize:".69rem",color:COLORS.textMuted,margin:0}}>Aún no hay suficientes cambios descriptivos para destacar en la ventana reciente.</p>
+    <p style={{fontSize:"max(.69rem, var(--nf-readable-size, 0px))",color:COLORS.textMuted,margin:0}}>Aún no hay suficientes cambios descriptivos para destacar en la ventana reciente.</p>
   </Card>;
   const cfg={favorable:{color:COLORS.success,label:"Cambio favorable"},review:{color:COLORS.warning,label:"Revisar"},watch:{color:COLORS.accent,label:"Observar"}};
   return <Card style={{marginBottom:14}}>
     <p style={{fontWeight:850,margin:"0 0 4px"}}>Cambios relevantes</p>
-    <p style={{fontSize:".68rem",color:COLORS.textMuted,lineHeight:1.45,margin:"0 0 10px"}}>Señales descriptivas que conviene integrar con la observación clínica y los objetivos de intervención.</p>
+    <p style={{fontSize:"max(.68rem, var(--nf-readable-size, 0px))",color:COLORS.textMuted,lineHeight:1.45,margin:"0 0 10px"}}>Señales descriptivas que conviene integrar con la observación clínica y los objetivos de intervención.</p>
     <div style={{display:"grid",gap:7}}>
       {items.map((item,i)=>{const c=cfg[item.type]||cfg.watch;return <div key={i} style={{display:"flex",gap:9,alignItems:"flex-start",padding:"9px 10px",borderRadius:9,background:c.color+"08",border:`1px solid ${c.color}20`}}>
         <span style={{width:8,height:8,borderRadius:"50%",background:c.color,marginTop:5,flex:"0 0 auto"}}/>
-        <div><div style={{fontSize:".61rem",fontWeight:850,color:c.color}}>{c.label}</div><div style={{fontSize:".7rem",lineHeight:1.5,color:COLORS.textSecond,marginTop:2}}>{item.label}</div></div>
+        <div><div style={{fontSize:"max(.61rem, var(--nf-readable-size, 0px))",fontWeight:850,color:c.color}}>{c.label}</div><div style={{fontSize:"max(.7rem, var(--nf-readable-size, 0px))",lineHeight:1.5,color:COLORS.textSecond,marginTop:2}}>{item.label}</div></div>
       </div>})}
     </div>
   </Card>;
@@ -11851,7 +11869,7 @@ function TherapeuticFollowUpPanel({ paciente }) {
       <div>
       <div className="nf-v2-dashboard-kicker">Seguimiento terapéutico</div>
       <h3>Evolución y decisiones clínicas</h3>
-      <p style={{fontSize:".73rem",color:COLORS.textMuted,lineHeight:1.55,margin:0}}>
+      <p style={{fontSize:"max(.73rem, var(--nf-readable-size, 0px))",color:COLORS.textMuted,lineHeight:1.55,margin:0}}>
         Integra desempeño, autonomía, apoyos, tolerancia a la carga, dificultad administrada y evolución por proceso entre sesiones. Las sugerencias orientan la revisión clínica; no modifican automáticamente el plan.
       </p>
       </div>
@@ -11865,7 +11883,7 @@ function TherapeuticFollowUpPanel({ paciente }) {
         ["Revisar",data.summary.reviewReassessment,COLORS.accent],
       ].map(([label,value,color])=><Card key={label} className="nf-v2-followup-summary-card" style={{"--nf-action-color":color}}>
         <div style={{fontWeight:900,fontSize:"1.25rem",color}}>{value}</div>
-        <div style={{fontSize:".67rem",color:COLORS.textMuted}}>{label}</div>
+        <div style={{fontSize:"max(.67rem, var(--nf-readable-size, 0px))",color:COLORS.textMuted}}>{label}</div>
       </Card>)}
     </div>
 
@@ -11880,7 +11898,7 @@ function TherapeuticFollowUpPanel({ paciente }) {
       <div style={{display:"flex",justifyContent:"space-between",gap:10,alignItems:"center",flexWrap:"wrap",marginBottom:9}}>
         <div>
           <p style={{fontWeight:800,margin:"0 0 3px"}}>Trayectoria de sesiones recientes</p>
-          <p style={{fontSize:".68rem",color:COLORS.textMuted,margin:0,lineHeight:1.45}}>Vista conjunta de desempeño, autonomía, apoyo y dificultad administrada.</p>
+          <p style={{fontSize:"max(.68rem, var(--nf-readable-size, 0px))",color:COLORS.textMuted,margin:0,lineHeight:1.45}}>Vista conjunta de desempeño, autonomía, apoyo y dificultad administrada.</p>
         </div>
         <Badge label={`${Math.min(6,(paciente?.sesiones||[]).length)} sesión(es) recientes`} color={COLORS.info}/>
       </div>
@@ -11894,15 +11912,15 @@ function TherapeuticFollowUpPanel({ paciente }) {
             const date=session.date?new Date(session.date).toLocaleDateString("es",{day:"2-digit",month:"short"}):"—";
             const load=nfSessionLoadTolerance(session);
             return <div key={`${session.numero||idx}_${session.date||idx}`} style={{display:"grid",gridTemplateColumns:"1.2fr repeat(5,1fr)",gap:8,alignItems:"center",padding:"8px 9px",borderRadius:8,background:idx%2?COLORS.bg:"#fff",border:`1px solid ${COLORS.border}`}}>
-              <div><div style={{fontSize:".7rem",fontWeight:800}}>Sesión {session.numero || "—"}</div><div style={{fontSize:".6rem",color:COLORS.textMuted}}>{date}</div></div>
-              <div><div style={{fontSize:".59rem",color:COLORS.textMuted}}>Indicador</div><strong style={{fontSize:".76rem"}}>{indicator!==null?`${indicator}%`:"—"}</strong></div>
-              <div><div style={{fontSize:".59rem",color:COLORS.textMuted}}>Autonomía</div><strong style={{fontSize:".76rem"}}>{autonomy!==null?`${autonomy}%`:"—"}</strong></div>
-              <div><div style={{fontSize:".59rem",color:COLORS.textMuted}}>Apoyo</div><strong style={{fontSize:".76rem"}}>{support!==null?`${support}/3`:"—"}</strong></div>
-              <div><div style={{fontSize:".59rem",color:COLORS.textMuted}}>Nivel</div><strong style={{fontSize:".76rem"}}>{level!==null?`${level}/5`:"—"}</strong></div>
-              <div><div style={{fontSize:".59rem",color:COLORS.textMuted}}>Carga alta</div><strong style={{fontSize:".76rem",color:load.high?COLORS.warning:COLORS.textSecond}}>{load.tracked?load.high:"—"}</strong></div>
+              <div><div style={{fontSize:"max(.7rem, var(--nf-readable-size, 0px))",fontWeight:800}}>Sesión {session.numero || "—"}</div><div style={{fontSize:"max(.6rem, var(--nf-readable-size, 0px))",color:COLORS.textMuted}}>{date}</div></div>
+              <div><div style={{fontSize:"max(.59rem, var(--nf-readable-size, 0px))",color:COLORS.textMuted}}>Indicador</div><strong style={{fontSize:"max(.76rem, var(--nf-readable-size, 0px))"}}>{indicator!==null?`${indicator}%`:"—"}</strong></div>
+              <div><div style={{fontSize:"max(.59rem, var(--nf-readable-size, 0px))",color:COLORS.textMuted}}>Autonomía</div><strong style={{fontSize:"max(.76rem, var(--nf-readable-size, 0px))"}}>{autonomy!==null?`${autonomy}%`:"—"}</strong></div>
+              <div><div style={{fontSize:"max(.59rem, var(--nf-readable-size, 0px))",color:COLORS.textMuted}}>Apoyo</div><strong style={{fontSize:"max(.76rem, var(--nf-readable-size, 0px))"}}>{support!==null?`${support}/3`:"—"}</strong></div>
+              <div><div style={{fontSize:"max(.59rem, var(--nf-readable-size, 0px))",color:COLORS.textMuted}}>Nivel</div><strong style={{fontSize:"max(.76rem, var(--nf-readable-size, 0px))"}}>{level!==null?`${level}/5`:"—"}</strong></div>
+              <div><div style={{fontSize:"max(.59rem, var(--nf-readable-size, 0px))",color:COLORS.textMuted}}>Carga alta</div><strong style={{fontSize:"max(.76rem, var(--nf-readable-size, 0px))",color:load.high?COLORS.warning:COLORS.textSecond}}>{load.tracked?load.high:"—"}</strong></div>
             </div>;
           })}
-          {!(paciente?.sesiones||[]).length&&<div style={{fontSize:".7rem",color:COLORS.textMuted,padding:10}}>Aún no hay sesiones registradas.</div>}
+          {!(paciente?.sesiones||[]).length&&<div style={{fontSize:"max(.7rem, var(--nf-readable-size, 0px))",color:COLORS.textMuted,padding:10}}>Aún no hay sesiones registradas.</div>}
         </div>
       </div>
     </Card>
@@ -11914,20 +11932,20 @@ function TherapeuticFollowUpPanel({ paciente }) {
           const action=nfFollowUpActionLabel(d.action);
           return <details key={d.domainId} className="nf-v2-followup-domain">
             <summary style={{cursor:"pointer",listStyle:"none",display:"flex",justifyContent:"space-between",gap:10,alignItems:"center"}}>
-              <span style={{fontSize:".8rem",fontWeight:700}}><NFLineIcon name={DOMINIOS_ADULTO[d.domainId]?.icon || "default"} size={17}/> {d.label}</span>
+              <span style={{fontSize:"max(.8rem, var(--nf-readable-size, 0px))",fontWeight:700}}><NFLineIcon name={DOMINIOS_ADULTO[d.domainId]?.icon || "default"} size={17}/> {d.label}</span>
               <Badge label={action.label} color={action.color}/>
             </summary>
             <div style={{paddingTop:9,marginTop:9,borderTop:`1px solid ${COLORS.border}`}}>
-              {d.objective&&<p style={{fontSize:".72rem",lineHeight:1.55,color:COLORS.textSecond,margin:"0 0 7px"}}><strong>Objetivo vigente:</strong> {d.objective}</p>}
-              {d.reasons.map((r,i)=><div key={i} style={{fontSize:".7rem",lineHeight:1.5,color:COLORS.textMuted,marginTop:3}}>• {r}</div>)}
-              <div style={{display:"flex",gap:8,flexWrap:"wrap",marginTop:9,fontSize:".67rem",color:COLORS.textMuted}}>
+              {d.objective&&<p style={{fontSize:"max(.72rem, var(--nf-readable-size, 0px))",lineHeight:1.55,color:COLORS.textSecond,margin:"0 0 7px"}}><strong>Objetivo vigente:</strong> {d.objective}</p>}
+              {d.reasons.map((r,i)=><div key={i} style={{fontSize:"max(.7rem, var(--nf-readable-size, 0px))",lineHeight:1.5,color:COLORS.textMuted,marginTop:3}}>• {r}</div>)}
+              <div style={{display:"flex",gap:8,flexWrap:"wrap",marginTop:9,fontSize:"max(.67rem, var(--nf-readable-size, 0px))",color:COLORS.textMuted}}>
                 {d.latest?.pct!==null&&d.latest?.pct!==undefined&&<span>Último indicador: {d.latest.pct}%</span>}
                 {d.latest?.level!==null&&d.latest?.level!==undefined&&<span>Nivel: {d.latest.level}/5</span>}
                 {d.latest?.autonomy!==null&&d.latest?.autonomy!==undefined&&<span>Autonomía: {d.latest.autonomy}%</span>}
                 {d.latest?.support!==null&&d.latest?.support!==undefined&&<span>Apoyo: {d.latest.support}/3</span>}
                 <span>Sesiones observadas: {d.latest?Math.max(1,(paciente?.sesiones||[]).filter(s=>s?.byDom?.[d.domainId]).length):0}</span>
               </div>
-              <div style={{marginTop:8,padding:8,borderRadius:8,background:COLORS.bg,fontSize:".68rem",color:COLORS.textMuted}}>
+              <div style={{marginTop:8,padding:8,borderRadius:8,background:COLORS.bg,fontSize:"max(.68rem, var(--nf-readable-size, 0px))",color:COLORS.textMuted}}>
                 Requiere decisión profesional. No se aplicó ningún cambio automático.
               </div>
             </div>
@@ -11938,7 +11956,7 @@ function TherapeuticFollowUpPanel({ paciente }) {
 
     <Card className="nf-v2-followup-limits">
       <p style={{fontWeight:700,margin:"0 0 6px",color:COLORS.accent}}>Límites del seguimiento</p>
-      {data.limitations.map((x,i)=><div key={i} style={{fontSize:".7rem",color:COLORS.textMuted,lineHeight:1.5,marginTop:3}}>• {x}</div>)}
+      {data.limitations.map((x,i)=><div key={i} style={{fontSize:"max(.7rem, var(--nf-readable-size, 0px))",color:COLORS.textMuted,lineHeight:1.5,marginTop:3}}>• {x}</div>)}
     </Card>
   </div>;
 }
@@ -12148,7 +12166,7 @@ function SelectiveReassessmentChangeView({ record, onSave, onExit }) {
       <div>
       <div className="nf-v2-dashboard-kicker">Reevaluación selectiva</div>
       <h2>Comparación completada</h2>
-      <p style={{fontSize:".76rem",lineHeight:1.6,color:COLORS.textMuted,margin:0}}>
+      <p style={{fontSize:"max(.76rem, var(--nf-readable-size, 0px))",lineHeight:1.6,color:COLORS.textMuted,margin:0}}>
         Se comparan únicamente las mismas tareas administradas en la línea base y en esta reevaluación. El resultado no reemplaza automáticamente la línea base vigente.
       </p>
       </div>
@@ -12161,8 +12179,8 @@ function SelectiveReassessmentChangeView({ record, onSave, onExit }) {
           const color=!nfFinite(c.delta)?COLORS.textMuted:c.delta>0?COLORS.success:c.delta<0?COLORS.warning:COLORS.info;
           return <div key={c.taskId} style={{padding:11,borderRadius:10,border:`1px solid ${COLORS.border}`,display:"grid",gridTemplateColumns:"1fr auto",gap:10}}>
             <div>
-              <div style={{fontWeight:700,fontSize:".79rem"}}>{c.taskId} · {c.taskName}</div>
-              <div style={{fontSize:".69rem",color:COLORS.textMuted,marginTop:3}}>
+              <div style={{fontWeight:700,fontSize:"max(.79rem, var(--nf-readable-size, 0px))"}}>{c.taskId} · {c.taskName}</div>
+              <div style={{fontSize:"max(.69rem, var(--nf-readable-size, 0px))",color:COLORS.textMuted,marginTop:3}}>
                 Línea base: {nfFinite(c.previousScore)?c.previousScore:"—"} · Reevaluación: {nfFinite(c.currentScore)?c.currentScore:"—"}
                 {nfFinite(c.errorDelta)?` · Δ errores ${c.errorDelta>0?"+":""}${c.errorDelta}`:""}
                 {nfFinite(c.responseTimeDeltaMs)?` · Δ TR ${c.responseTimeDeltaMs>0?"+":""}${c.responseTimeDeltaMs} ms`:""}
@@ -12181,7 +12199,7 @@ function SelectiveReassessmentChangeView({ record, onSave, onExit }) {
         const label=d.direction==="higher"?"Resultados mayores en todas las tareas comparables":d.direction==="lower"?"Resultados menores en todas las tareas comparables":d.direction==="same"?"Resultados sin diferencia numérica":d.direction==="mixed"?"Cambios en direcciones distintas":"Evidencia insuficiente";
         const color=d.direction==="higher"?COLORS.success:d.direction==="lower"?COLORS.warning:(d.direction==="same"||d.direction==="mixed")?COLORS.info:COLORS.textMuted;
         return <div key={d.domainId} style={{padding:"10px 0",borderBottom:`1px solid ${COLORS.border}`,display:"flex",justifyContent:"space-between",gap:10,alignItems:"center"}}>
-          <div><strong style={{fontSize:".78rem"}}>{d.label}</strong><div style={{fontSize:".67rem",color:COLORS.textMuted}}>{d.comparableTasks} tarea(s) comparable(s) · {d.taskIds.join(", ") || "—"}</div></div>
+          <div><strong style={{fontSize:"max(.78rem, var(--nf-readable-size, 0px))"}}>{d.label}</strong><div style={{fontSize:"max(.67rem, var(--nf-readable-size, 0px))",color:COLORS.textMuted}}>{d.comparableTasks} tarea(s) comparable(s) · {d.taskIds.join(", ") || "—"}</div></div>
           <Badge label={nfFinite(d.meanTaskDelta)?`${label} · ${d.meanTaskDelta>0?"+":""}${d.meanTaskDelta}`:label} color={color}/>
         </div>
       })}
@@ -12189,7 +12207,7 @@ function SelectiveReassessmentChangeView({ record, onSave, onExit }) {
 
     <Card style={{marginBottom:16,border:`1px solid ${COLORS.accent}20`}}>
       <p style={{fontWeight:700,margin:"0 0 6px",color:COLORS.accent}}>Interpretación prudente</p>
-      {(change?.limitations||[]).map((x,i)=><div key={i} style={{fontSize:".7rem",lineHeight:1.5,color:COLORS.textMuted,marginTop:3}}>• {x}</div>)}
+      {(change?.limitations||[]).map((x,i)=><div key={i} style={{fontSize:"max(.7rem, var(--nf-readable-size, 0px))",lineHeight:1.5,color:COLORS.textMuted,marginTop:3}}>• {x}</div>)}
     </Card>
 
     <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:10}}>
@@ -13256,7 +13274,7 @@ function FamiliarizacionEvaluacion({ paciente, onComplete, onCancel }) {
         {current.id === "listen" && (
           <div className="nf-familiarization-audio">
             <BtnPrimary onClick={()=>{setListenChoice(null);playInstruction();}} >
-                <span style={{display:"inline-flex",alignItems:"center",justifyContent:"center",gap:8}}><NFIcon name="volume" size={18}/>Escuchar instrucción</span>
+                <span style={{display:"inline-flex",alignItems:"center",justifyContent:"center",gap:8}}><NFIcon name="volume" size={22}/>Escuchar instrucción</span>
               </BtnPrimary>
           </div>
         )}
@@ -13923,8 +13941,8 @@ function DomainInterpretationCard({ paciente, item }) {
     <Card style={{ padding: 16, border: `1px solid ${color}25` }}>
       <div style={{ display: "flex", justifyContent: "space-between", gap: 12, flexWrap: "wrap", alignItems: "flex-start" }}>
         <div>
-          <div style={{ fontWeight: 800, fontSize: ".92rem" }}><span style={{display:"inline-flex",alignItems:"center",gap:7}}><NFLineIcon name={dom?.icon || "default"} size={17}/>{dom?.label}</span></div>
-          <div style={{ marginTop: 3, fontSize: ".7rem", color, fontWeight: 700 }}>{interpretation.status}</div>
+          <div style={{ fontWeight: 800, fontSize: "max(.92rem, var(--nf-readable-size, 0px))" }}><span style={{display:"inline-flex",alignItems:"center",gap:7}}><NFLineIcon name={dom?.icon || "default"} size={17}/>{dom?.label}</span></div>
+          <div style={{ marginTop: 3, fontSize: "max(.7rem, var(--nf-readable-size, 0px))", color, fontWeight: 700 }}>{interpretation.status}</div>
         </div>
         <div style={{ fontWeight: 800, color }}>
           {pct !== null ? `${pct}%` : "Revisión"}
@@ -13932,17 +13950,17 @@ function DomainInterpretationCard({ paciente, item }) {
       </div>
 
       <div style={{ marginTop: 12 }}>
-        <div style={{ fontSize: ".66rem", fontWeight: 800, color: COLORS.textMuted, marginBottom: 3 }}>¿QUÉ ES ESTA FUNCIÓN?</div>
-        <p style={{ margin: 0, fontSize: ".76rem", color: COLORS.textSecond, lineHeight: 1.55 }}>{interpretation.definition}</p>
+        <div style={{ fontSize: "max(.66rem, var(--nf-readable-size, 0px))", fontWeight: 800, color: COLORS.textMuted, marginBottom: 3 }}>¿QUÉ ES ESTA FUNCIÓN?</div>
+        <p style={{ margin: 0, fontSize: "max(.76rem, var(--nf-readable-size, 0px))", color: COLORS.textSecond, lineHeight: 1.55 }}>{interpretation.definition}</p>
       </div>
 
       <div style={{ marginTop: 11, padding: "10px 11px", borderRadius: 10, background: color + "08" }}>
-        <div style={{ fontSize: ".66rem", fontWeight: 800, color, marginBottom: 3 }}>¿QUÉ OBSERVAMOS EN LAS TAREAS?</div>
-        <p style={{ margin: 0, fontSize: ".76rem", color: COLORS.textSecond, lineHeight: 1.55 }}>{interpretation.observation}</p>
+        <div style={{ fontSize: "max(.66rem, var(--nf-readable-size, 0px))", fontWeight: 800, color, marginBottom: 3 }}>¿QUÉ OBSERVAMOS EN LAS TAREAS?</div>
+        <p style={{ margin: 0, fontSize: "max(.76rem, var(--nf-readable-size, 0px))", color: COLORS.textSecond, lineHeight: 1.55 }}>{interpretation.observation}</p>
       </div>
 
       {interpretation.subcomponents.length > 0 && (
-        <div style={{ marginTop: 10, fontSize: ".68rem", color: COLORS.textMuted, lineHeight: 1.5 }}>
+        <div style={{ marginTop: 10, fontSize: "max(.68rem, var(--nf-readable-size, 0px))", color: COLORS.textMuted, lineHeight: 1.5 }}>
           <strong>Procesos explorados:</strong> {interpretation.subcomponents.join(" · ")}
         </div>
       )}
@@ -14033,16 +14051,16 @@ function FunctionalTransferCard({ paciente }) {
     <Card style={{ marginTop: 18 }}>
       <div style={{ marginBottom: 12 }}>
         <h3 style={{ margin:"0 0 4px",fontSize:".98rem",display:"flex",alignItems:"center",gap:8 }}><NFLineIcon name="next" size={18}/>Generalización a actividades cotidianas</h3>
-        <p style={{ margin:0,color:COLORS.textMuted,fontSize:".73rem",lineHeight:1.5 }}>
+        <p style={{ margin:0,color:COLORS.textMuted,fontSize:"max(.73rem, var(--nf-readable-size, 0px))",lineHeight:1.5 }}>
           Propuestas para practicar fuera de NeuroFlex las estrategias trabajadas. No significan que la transferencia se haya producido; el profesional decide cuáles son pertinentes para cada caso.
         </p>
       </div>
       <div style={{ display:"grid",gridTemplateColumns:"repeat(auto-fit, minmax(250px, 1fr))",gap:10 }}>
         {items.map(item => (
           <div key={item.domId} style={{ padding:12,border:`1px solid ${COLORS.border}`,borderRadius:11 }}>
-            <div style={{ fontWeight:800,fontSize:".8rem" }}><NFLineIcon name={DOMINIOS_ADULTO[item.domId]?.icon || "default"} size={17}/> {DOMINIOS_ADULTO[item.domId]?.label}</div>
-            <p style={{ margin:"5px 0 7px",fontSize:".71rem",color:COLORS.textSecond,lineHeight:1.45 }}>{item.goal}</p>
-            <ul style={{ margin:0,paddingLeft:17,color:COLORS.textMuted,fontSize:".68rem",lineHeight:1.5 }}>
+            <div style={{ fontWeight:800,fontSize:"max(.8rem, var(--nf-readable-size, 0px))" }}><NFLineIcon name={DOMINIOS_ADULTO[item.domId]?.icon || "default"} size={17}/> {DOMINIOS_ADULTO[item.domId]?.label}</div>
+            <p style={{ margin:"5px 0 7px",fontSize:"max(.71rem, var(--nf-readable-size, 0px))",color:COLORS.textSecond,lineHeight:1.45 }}>{item.goal}</p>
+            <ul style={{ margin:0,paddingLeft:17,color:COLORS.textMuted,fontSize:"max(.68rem, var(--nf-readable-size, 0px))",lineHeight:1.5 }}>
               {item.activities.map((a,i)=><li key={i}>{a}</li>)}
             </ul>
           </div>
@@ -14071,7 +14089,7 @@ function PerfilCognitivoView({ evalData, paciente, onIniciarSesion }) {
     const dom = DOMINIOS_ADULTO[h.id];
     return (
       <div key={h.id} style={{ display: "flex", justifyContent: "space-between", gap: 12, alignItems: "center", padding: "9px 0", borderBottom: `1px solid ${COLORS.border}` }}>
-        <span style={{ fontSize: ".88rem" }}><span style={{display:"inline-flex",alignItems:"center",gap:7}}><NFLineIcon name={dom?.icon || "default"} size={17}/>{dom?.label}</span></span>
+        <span style={{ fontSize: "max(.88rem, var(--nf-readable-size, 0px))" }}><span style={{display:"inline-flex",alignItems:"center",gap:7}}><NFLineIcon name={dom?.icon || "default"} size={17}/>{dom?.label}</span></span>
         <Badge label={typeof h.pct === "number" ? `${h.pct}% — ${label}` : label} color={color} />
       </div>
     );
@@ -14130,10 +14148,10 @@ function PerfilCognitivoView({ evalData, paciente, onIniciarSesion }) {
             return (
               <div key={h.id} style={{ marginBottom: 12 }}>
                 <div style={{ display: "flex", justifyContent: "space-between", gap: 10, marginBottom: 4 }}>
-                  <span style={{ fontSize: ".82rem", fontWeight: 500 }}><span style={{display:"inline-flex",alignItems:"center",gap:7}}><NFLineIcon name={dom?.icon || "default"} size={17}/>{dom?.label}</span></span>
+                  <span style={{ fontSize: "max(.82rem, var(--nf-readable-size, 0px))", fontWeight: 500 }}><span style={{display:"inline-flex",alignItems:"center",gap:7}}><NFLineIcon name={dom?.icon || "default"} size={17}/>{dom?.label}</span></span>
                   {numeric
-                    ? <span style={{ fontSize: ".82rem", fontWeight: 700, color: gradeColor(h.pct) }}>{h.pct}%</span>
-                    : <span style={{ fontSize: ".75rem", fontWeight: 600, color: COLORS.accent }}>Valoración profesional</span>}
+                    ? <span style={{ fontSize: "max(.82rem, var(--nf-readable-size, 0px))", fontWeight: 700, color: gradeColor(h.pct) }}>{h.pct}%</span>
+                    : <span style={{ fontSize: "max(.75rem, var(--nf-readable-size, 0px))", fontWeight: 600, color: COLORS.accent }}>Valoración profesional</span>}
                 </div>
                 {numeric && <ProgressBar value={h.pct} color={gradeColor(h.pct)} height={6} />}
               </div>
@@ -14145,7 +14163,7 @@ function PerfilCognitivoView({ evalData, paciente, onIniciarSesion }) {
       <div style={{ marginBottom: 24 }}>
         <div style={{ marginBottom: 12 }}>
           <p style={{ fontWeight: 800, margin: "0 0 3px", display:"flex", alignItems:"center", gap:8 }}><NFIcon name="brain" size={18}/>Interpretación descriptiva por función cognitiva</p>
-          <p style={{ color: COLORS.textMuted, fontSize: ".75rem", lineHeight: 1.5, margin: 0 }}>
+          <p style={{ color: COLORS.textMuted, fontSize: "max(.75rem, var(--nf-readable-size, 0px))", lineHeight: 1.5, margin: 0 }}>
             Explica qué representa cada función y qué patrón se observó en las tareas administradas. La interpretación se limita al desempeño dentro de NeuroFlex.
           </p>
         </div>
@@ -14157,7 +14175,7 @@ function PerfilCognitivoView({ evalData, paciente, onIniciarSesion }) {
       {prioritarias.length > 0 && (
         <Card style={{ marginBottom: 20, border: `1px solid ${COLORS.error}25` }}>
           <div className="nf-cognitive-group-title" style={{color:COLORS.error}}><NFLineIcon name="warning" size={17}/>Oportunidades prioritarias de fortalecimiento</div>
-          <p style={{ color: COLORS.textMuted, fontSize: ".76rem", marginBottom: 10 }}>Sugeridas por el desempeño en las tareas; el profesional determina los objetivos de intervención.</p>
+          <p style={{ color: COLORS.textMuted, fontSize: "max(.76rem, var(--nf-readable-size, 0px))", marginBottom: 10 }}>Sugeridas por el desempeño en las tareas; el profesional determina los objetivos de intervención.</p>
           {prioritarias.map(h => renderArea(h, "Oportunidad de fortalecimiento", COLORS.error))}
         </Card>
       )}
@@ -14165,7 +14183,7 @@ function PerfilCognitivoView({ evalData, paciente, onIniciarSesion }) {
       {fortalecimiento.length > 0 && (
         <Card style={{ marginBottom: 20, border: `1px solid ${COLORS.warning}25` }}>
           <div className="nf-cognitive-group-title" style={{color:COLORS.warning}}><NFLineIcon name="reasoning" size={17}/>Áreas para seguimiento y fortalecimiento</div>
-          <p style={{ color: COLORS.textMuted, fontSize: ".76rem", marginBottom: 10 }}>Desempeño intermedio observado en las tareas realizadas.</p>
+          <p style={{ color: COLORS.textMuted, fontSize: "max(.76rem, var(--nf-readable-size, 0px))", marginBottom: 10 }}>Desempeño intermedio observado en las tareas realizadas.</p>
           {fortalecimiento.map(h => renderArea(h, "Desempeño intermedio", COLORS.warning))}
         </Card>
       )}
@@ -14173,7 +14191,7 @@ function PerfilCognitivoView({ evalData, paciente, onIniciarSesion }) {
       {fortalezas.length > 0 && (
         <Card style={{ marginBottom: 20, border: `1px solid ${COLORS.success}25` }}>
           <div className="nf-cognitive-group-title" style={{color:COLORS.success}}><NFLineIcon name="next" size={17}/>Fortalezas relativas observadas</div>
-          <p style={{ color: COLORS.textMuted, fontSize: ".76rem", marginBottom: 10 }}>Buen desempeño relativo dentro de las tareas administradas.</p>
+          <p style={{ color: COLORS.textMuted, fontSize: "max(.76rem, var(--nf-readable-size, 0px))", marginBottom: 10 }}>Buen desempeño relativo dentro de las tareas administradas.</p>
           {fortalezas.map(h => renderArea(h, "Fortaleza relativa", COLORS.success))}
         </Card>
       )}
@@ -14181,7 +14199,7 @@ function PerfilCognitivoView({ evalData, paciente, onIniciarSesion }) {
       {pendientes.length > 0 && (
         <Card style={{ marginBottom: 20, border: `1px solid ${COLORS.accent}25` }}>
           <div className="nf-cognitive-group-title" style={{color:COLORS.accent}}><NFLineIcon name="clinical" size={17}/>Respuestas para valoración profesional</div>
-          <p style={{ color: COLORS.textMuted, fontSize: ".76rem", marginBottom: 10 }}>
+          <p style={{ color: COLORS.textMuted, fontSize: "max(.76rem, var(--nf-readable-size, 0px))", marginBottom: 10 }}>
             Estas tareas contienen respuestas abiertas y no se convierten automáticamente en un porcentaje cognitivo.
           </p>
           {pendientes.map(h => renderArea(h, "Revisar clínicamente", COLORS.accent))}
@@ -14735,7 +14753,7 @@ function ClinicalStatusBanner({paciente,onGo,onSession}) {
   else if(sessions>0){icon="followup";title="Seguimiento en curso";detail=`${sessions} sesión(es) registrada(s). Revisa la evolución o continúa la intervención.`;action="Ver progreso";fn=()=>onGo?.("progreso");}
   return <div className="nf-clinical-status">
     <div className="nf-clinical-status__content"><span className="nf-clinical-status__icon"><NFLineIcon name={icon} size={20}/></span><div><div className="nf-clinical-status__title">{title}</div><div className="nf-clinical-status__detail">{detail}</div></div></div>
-    {action && <BtnSecondary onClick={fn} style={{fontSize:".76rem",whiteSpace:"nowrap"}}>{action}</BtnSecondary>}
+    {action && <BtnSecondary onClick={fn} style={{fontSize:"max(.76rem, var(--nf-readable-size, 0px))",whiteSpace:"nowrap"}}>{action}</BtnSecondary>}
   </div>;
 }
 
@@ -14901,9 +14919,9 @@ function ReviewSuggestionCard({ suggestion, area, onApply }) {
         <div style={{ display: "flex", gap: 10 }}>
           <div className="nf-review-suggestion__icon"><NFLineIcon name={suggestion.icon || "default"} size={18}/></div>
           <div>
-            <div style={{ fontWeight: 800, fontSize: ".86rem" }}><span style={{display:"inline-flex",alignItems:"center",gap:7}}><NFLineIcon name={dom?.icon || "default"} size={17}/>{dom?.label}</span></div>
-            <div style={{ fontWeight: 700, fontSize: ".76rem", marginTop: 3, color: COLORS.primary }}>{suggestion.title}</div>
-            <p style={{ margin: "5px 0 0", fontSize: ".73rem", color: COLORS.textMuted, lineHeight: 1.5 }}>{suggestion.detail}</p>
+            <div style={{ fontWeight: 800, fontSize: "max(.86rem, var(--nf-readable-size, 0px))" }}><span style={{display:"inline-flex",alignItems:"center",gap:7}}><NFLineIcon name={dom?.icon || "default"} size={17}/>{dom?.label}</span></div>
+            <div style={{ fontWeight: 700, fontSize: "max(.76rem, var(--nf-readable-size, 0px))", marginTop: 3, color: COLORS.primary }}>{suggestion.title}</div>
+            <p style={{ margin: "5px 0 0", fontSize: "max(.73rem, var(--nf-readable-size, 0px))", color: COLORS.textMuted, lineHeight: 1.5 }}>{suggestion.detail}</p>
           </div>
         </div>
         <Badge
@@ -14913,7 +14931,7 @@ function ReviewSuggestionCard({ suggestion, area, onApply }) {
       </div>
 
       {suggestion.metrics && (
-        <div style={{ display: "flex", gap: 12, flexWrap: "wrap", marginTop: 10, paddingTop: 8, borderTop: `1px solid ${COLORS.border}`, fontSize: ".68rem", color: COLORS.textMuted }}>
+        <div style={{ display: "flex", gap: 12, flexWrap: "wrap", marginTop: 10, paddingTop: 8, borderTop: `1px solid ${COLORS.border}`, fontSize: "max(.68rem, var(--nf-readable-size, 0px))", color: COLORS.textMuted }}>
           {m.avgPct !== null && m.avgPct !== undefined && <span>Desempeño reciente: {m.avgPct}%</span>}
           {m.autonomyRate !== null && m.autonomyRate !== undefined && <span>Autonomía: {m.autonomyRate}%</span>}
           {m.avgLevel !== null && m.avgLevel !== undefined && <span>Nivel medio: {m.avgLevel}/5</span>}
@@ -14923,11 +14941,11 @@ function ReviewSuggestionCard({ suggestion, area, onApply }) {
       )}
 
       <div style={{ display: "flex", justifyContent: "space-between", gap: 10, alignItems: "center", marginTop: 10, flexWrap: "wrap" }}>
-        <div style={{ fontSize: ".7rem", color: COLORS.textMuted }}>
+        <div style={{ fontSize: "max(.7rem, var(--nf-readable-size, 0px))", color: COLORS.textMuted }}>
           Sugerencia: <strong>{suggestion.suggestedState}</strong> · prioridad <strong>{suggestion.suggestedPriority}</strong>
         </div>
         {willChange && (
-          <BtnSecondary onClick={() => onApply?.(suggestion)} style={{ fontSize: ".72rem", padding: "6px 10px" }}>
+          <BtnSecondary onClick={() => onApply?.(suggestion)} style={{ fontSize: "max(.72rem, var(--nf-readable-size, 0px))", padding: "6px 10px" }}>
             Aplicar al borrador
           </BtnSecondary>
         )}
@@ -14948,7 +14966,7 @@ function F63InterventionCoveragePanel(){
       <div>
         <div className="nf-v2-dashboard-kicker">Cobertura terapéutica</div>
         <h3 style={{margin:"4px 0"}}>Correspondencia entre evaluación e intervención</h3>
-        <p style={{margin:0,fontSize:".7rem",color:COLORS.textMuted,lineHeight:1.5}}>
+        <p style={{margin:0,fontSize:"max(.7rem, var(--nf-readable-size, 0px))",color:COLORS.textMuted,lineHeight:1.5}}>
           Los 17 dominios evaluados tienen un puente explícito hacia ejercicios de intervención. Los nuevos ejercicios cubren vacíos detectados sin sustituir el juicio profesional.
         </p>
       </div>
@@ -14958,13 +14976,13 @@ function F63InterventionCoveragePanel(){
         {gaps>0&&<Badge label={`${gaps} vacío(s)`} color={COLORS.error}/>}
       </div>
     </div>
-    <button type="button" onClick={()=>setOpen(v=>!v)} style={{marginTop:10,border:"none",background:"transparent",padding:0,color:COLORS.primary,fontWeight:700,fontSize:".69rem",cursor:"pointer"}}>
+    <button type="button" onClick={()=>setOpen(v=>!v)} style={{marginTop:10,border:"none",background:"transparent",padding:0,color:COLORS.primary,fontWeight:700,fontSize:"max(.69rem, var(--nf-readable-size, 0px))",cursor:"pointer"}}>
       {open?"Ocultar detalle":"Ver los 17 objetivos terapéuticos"}
     </button>
     {open&&<div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(210px,1fr))",gap:7,marginTop:10}}>
       {audit.map(a=><div key={a.domainId} style={{padding:9,borderRadius:9,background:"#fff",border:`1px solid ${COLORS.border}`}}>
-        <div style={{fontSize:".7rem",fontWeight:700}}>{a.label}</div>
-        <div style={{fontSize:".62rem",color:COLORS.textMuted,marginTop:3}}>{a.availableCount} ejercicio(s) vinculados · {a.status==="covered"?"variedad disponible":a.status==="limited"?"ampliar variedad":"sin cobertura"}</div>
+        <div style={{fontSize:"max(.7rem, var(--nf-readable-size, 0px))",fontWeight:700}}>{a.label}</div>
+        <div style={{fontSize:"max(.62rem, var(--nf-readable-size, 0px))",color:COLORS.textMuted,marginTop:3}}>{a.availableCount} ejercicio(s) vinculados · {a.status==="covered"?"variedad disponible":a.status==="limited"?"ampliar variedad":"sin cobertura"}</div>
       </div>)}
     </div>}
   </Card>;
@@ -15165,9 +15183,9 @@ function PerfilIntervencion({ paciente, onUpdate, onIniciarSesion }) {
         </div>
         {generationMessage && (
           <div style={{ marginTop: 10, padding: "9px 11px", borderRadius: 9, background: COLORS.bg, border: `1px solid ${COLORS.border}` }}>
-            <p style={{ margin: 0, fontSize: ".76rem", fontWeight: 700 }}>{generationMessage}</p>
+            <p style={{ margin: 0, fontSize: "max(.76rem, var(--nf-readable-size, 0px))", fontWeight: 700 }}>{generationMessage}</p>
             {plan?.length > 0 && (
-              <p style={{ margin: "3px 0 0", fontSize: ".68rem", color: COLORS.textMuted }}>
+              <p style={{ margin: "3px 0 0", fontSize: "max(.68rem, var(--nf-readable-size, 0px))", color: COLORS.textMuted }}>
                 {plan.filter(a => a.estado === "objetivo" || a.estado === "seguimiento").length} área(s) activa(s) · {plan.filter(a => a.estado === "mantenimiento").length} en mantenimiento · {plan.filter(a => a.estado === "revision").length} para revisión
               </p>
             )}
@@ -15204,8 +15222,8 @@ function PerfilIntervencion({ paciente, onUpdate, onIniciarSesion }) {
               <div key={area.id} className="nf-intervention-area nf-v2-intervention-area">
                 <div style={{ display: "flex", justifyContent: "space-between", gap: 12, alignItems: "center", marginBottom: 10 }}>
                   <div>
-                    <div style={{ fontWeight: 700, fontSize: ".9rem" }}><span style={{display:"inline-flex",alignItems:"center",gap:7}}><NFLineIcon name={dom?.icon || "default"} size={17}/>{dom?.label}</span></div>
-                    <div style={{ color: COLORS.textMuted, fontSize: ".72rem", marginTop: 2 }}>
+                    <div style={{ fontWeight: 700, fontSize: "max(.9rem, var(--nf-readable-size, 0px))" }}><span style={{display:"inline-flex",alignItems:"center",gap:7}}><NFLineIcon name={dom?.icon || "default"} size={17}/>{dom?.label}</span></div>
+                    <div style={{ color: COLORS.textMuted, fontSize: "max(.72rem, var(--nf-readable-size, 0px))", marginTop: 2 }}>
                       {typeof evalItem?.pct === "number" ? `Indicador inicial: ${evalItem.pct}%` : "Requiere valoración profesional"}
                     </div>
                   </div>
@@ -15214,7 +15232,7 @@ function PerfilIntervencion({ paciente, onUpdate, onIniciarSesion }) {
 
                 <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: 10, marginBottom: 10 }}>
                   <div>
-                    <label style={{ fontSize: ".72rem", color: COLORS.textMuted, fontWeight: 600 }}>Estado</label>
+                    <label style={{ fontSize: "max(.72rem, var(--nf-readable-size, 0px))", color: COLORS.textMuted, fontWeight: 600 }}>Estado</label>
                     <NFDropdown label="Estado"
                       value={area.estado}
                       onChange={e => updateArea(area.id, { estado: e.target.value })}
@@ -15228,7 +15246,7 @@ function PerfilIntervencion({ paciente, onUpdate, onIniciarSesion }) {
                   </div>
 
                   <div>
-                    <label style={{ fontSize: ".72rem", color: COLORS.textMuted, fontWeight: 600 }}>Prioridad</label>
+                    <label style={{ fontSize: "max(.72rem, var(--nf-readable-size, 0px))", color: COLORS.textMuted, fontWeight: 600 }}>Prioridad</label>
                     <NFDropdown label="Prioridad"
                       value={area.prioridad}
                       onChange={e => updateArea(area.id, { prioridad: e.target.value })}
@@ -15241,12 +15259,12 @@ function PerfilIntervencion({ paciente, onUpdate, onIniciarSesion }) {
                   </div>
                 </div>
 
-                <label style={{ fontSize: ".72rem", color: COLORS.textMuted, fontWeight: 600 }}>Objetivo clínico / funcional</label>
+                <label style={{ fontSize: "max(.72rem, var(--nf-readable-size, 0px))", color: COLORS.textMuted, fontWeight: 600 }}>Objetivo clínico / funcional</label>
                 <input
                   value={area.objetivo || ""}
                   onChange={e => updateArea(area.id, { objetivo: e.target.value })}
                   placeholder={`Ej.: fortalecer ${dom?.label?.toLowerCase() || "esta área"} en actividades funcionales`}
-                  style={{ width: "100%", marginTop: 4, padding: "10px 12px", borderRadius: 9, border: `1.5px solid ${COLORS.border}`, fontFamily: "inherit", fontSize: ".82rem" }}
+                  style={{ width: "100%", marginTop: 4, padding: "10px 12px", borderRadius: 9, border: `1.5px solid ${COLORS.border}`, fontFamily: "inherit", fontSize: "max(.82rem, var(--nf-readable-size, 0px))" }}
                 />
               </div>
             );
@@ -15264,7 +15282,7 @@ function PerfilIntervencion({ paciente, onUpdate, onIniciarSesion }) {
             </div>
           </div>
           <button onClick={() => setShowReview(v => !v)}
-            style={{ border: `1px solid ${COLORS.border}`, background: COLORS.white, borderRadius: 8, padding: "6px 10px", cursor: "pointer", fontFamily: "inherit", fontSize: ".72rem" }}>
+            style={{ border: `1px solid ${COLORS.border}`, background: COLORS.white, borderRadius: 8, padding: "6px 10px", cursor: "pointer", fontFamily: "inherit", fontSize: "max(.72rem, var(--nf-readable-size, 0px))" }}>
             {showReview ? "Ocultar" : "Mostrar"}
           </button>
         </div>
@@ -15272,7 +15290,7 @@ function PerfilIntervencion({ paciente, onUpdate, onIniciarSesion }) {
         {showReview && (
           <div>
             {reviewSuggestions.length === 0 ? (
-              <p style={{ color: COLORS.textMuted, fontSize: ".8rem" }}>No hay áreas disponibles para revisar.</p>
+              <p style={{ color: COLORS.textMuted, fontSize: "max(.8rem, var(--nf-readable-size, 0px))" }}>No hay áreas disponibles para revisar.</p>
             ) : reviewSuggestions.map(s => {
               const area = plan.find(a => a.id === s.id);
               return area ? (
@@ -15526,7 +15544,7 @@ function GestionProfesionales() {
         <Avatar name={selectedProf.nombre} size={40} />
         <div>
           <h2 style={{ fontWeight: 700, margin: 0, fontSize: "1.1rem" }}>{selectedProf.nombre}</h2>
-          <p style={{ color: COLORS.textMuted, margin: 0, fontSize: ".82rem" }}>{selectedProf.especialidad || "Sin especialidad"} · {selectedProf.centro || "Sin sede"}</p>
+          <p style={{ color: COLORS.textMuted, margin: 0, fontSize: "max(.82rem, var(--nf-readable-size, 0px))" }}>{selectedProf.especialidad || "Sin especialidad"} · {selectedProf.centro || "Sin sede"}</p>
         </div>
         <Badge label={`${pacientesProf.length} pacientes`} color={COLORS.primary} />
       </div>
@@ -15536,7 +15554,7 @@ function GestionProfesionales() {
           <thead>
             <tr style={{ background: COLORS.bg }}>
               {["Paciente", "Edad", "Diagnóstico", "Sesiones", "Evaluación", "Estado"].map((h, i) => (
-                <th key={i} style={{ padding: "12px 20px", textAlign: "left", fontSize: ".75rem", fontWeight: 600, color: COLORS.textMuted, textTransform: "uppercase", letterSpacing: .5 }}>{h}</th>
+                <th key={i} style={{ padding: "12px 20px", textAlign: "left", fontSize: "max(.75rem, var(--nf-readable-size, 0px))", fontWeight: 600, color: COLORS.textMuted, textTransform: "uppercase", letterSpacing: .5 }}>{h}</th>
               ))}
             </tr>
           </thead>
@@ -15551,13 +15569,13 @@ function GestionProfesionales() {
                   <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
                     <Avatar name={p.nombre} size={32} />
                     <div>
-                      <p style={{ fontWeight: 600, fontSize: ".88rem", margin: 0 }}>{p.nombre}</p>
-                      <p style={{ color: COLORS.textMuted, fontSize: ".72rem", margin: 0 }}>{p.email}</p>
+                      <p style={{ fontWeight: 600, fontSize: "max(.88rem, var(--nf-readable-size, 0px))", margin: 0 }}>{p.nombre}</p>
+                      <p style={{ color: COLORS.textMuted, fontSize: "max(.72rem, var(--nf-readable-size, 0px))", margin: 0 }}>{p.email}</p>
                     </div>
                   </div>
                 </td>
-                <td style={{ padding: "14px 20px", fontSize: ".85rem" }}>{p.edad} años</td>
-                <td style={{ padding: "14px 20px", fontSize: ".85rem", color: COLORS.textSecond }}>{p.diagnostico || "—"}</td>
+                <td style={{ padding: "14px 20px", fontSize: "max(.85rem, var(--nf-readable-size, 0px))" }}>{p.edad} años</td>
+                <td style={{ padding: "14px 20px", fontSize: "max(.85rem, var(--nf-readable-size, 0px))", color: COLORS.textSecond }}>{p.diagnostico || "—"}</td>
                 <td style={{ padding: "14px 20px" }}><Badge label={`${p.sesiones?.length || 0} sesiones`} color={COLORS.primary} /></td>
                 <td style={{ padding: "14px 20px" }}><Badge label={p.eval ? "Evaluado" : "Pendiente"} color={p.eval ? COLORS.success : COLORS.warning} /></td>
                 <td style={{ padding: "14px 20px" }}><Badge label={p.activo ? "Activo" : "Inactivo"} color={p.activo ? COLORS.success : COLORS.textMuted} /></td>
@@ -15586,7 +15604,7 @@ function GestionProfesionales() {
             <Input label="Especialidad" value={form.especialidad} onChange={e => setForm(f => ({ ...f, especialidad: e.target.value }))} placeholder="Ej: Neuropsicología" />
             <Input label="Centro / Sede" value={form.centro} onChange={e => setForm(f => ({ ...f, centro: e.target.value }))} placeholder="Ej: Sede Barranquilla" />
           </div>
-          {error && <p style={{ color: COLORS.error, fontSize: ".82rem", marginBottom: 12, display:"flex", alignItems:"center", gap:7 }}><NFLineIcon name="warning" size={16}/>{error}</p>}
+          {error && <p style={{ color: COLORS.error, fontSize: "max(.82rem, var(--nf-readable-size, 0px))", marginBottom: 12, display:"flex", alignItems:"center", gap:7 }}><NFLineIcon name="warning" size={16}/>{error}</p>}
           <div style={{ display: "flex", gap: 10 }}>
             <BtnPrimary onClick={crearProfesional} disabled={loading}>{loading ? "Creando..." : "Crear profesional"}</BtnPrimary>
             <BtnSecondary onClick={() => { setShowForm(false); setError(""); }}>Cancelar</BtnSecondary>
@@ -15599,7 +15617,7 @@ function GestionProfesionales() {
           <thead>
             <tr style={{ background: COLORS.bg }}>
               {["Profesional", "Especialidad", "Centro", "Estado", "Pacientes", ""].map((h, i) => (
-                <th key={i} style={{ padding: "12px 20px", textAlign: "left", fontSize: ".75rem", fontWeight: 600, color: COLORS.textMuted, textTransform: "uppercase", letterSpacing: .5 }}>{h}</th>
+                <th key={i} style={{ padding: "12px 20px", textAlign: "left", fontSize: "max(.75rem, var(--nf-readable-size, 0px))", fontWeight: 600, color: COLORS.textMuted, textTransform: "uppercase", letterSpacing: .5 }}>{h}</th>
               ))}
             </tr>
           </thead>
@@ -15616,15 +15634,15 @@ function GestionProfesionales() {
                   <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
                     <Avatar name={p.nombre} size={34} />
                     <div>
-                      <p style={{ fontWeight: 600, fontSize: ".88rem", margin: 0 }}>{p.nombre}</p>
-                      <p style={{ color: COLORS.textMuted, fontSize: ".75rem", margin: 0 }}>{p.email}</p>
+                      <p style={{ fontWeight: 600, fontSize: "max(.88rem, var(--nf-readable-size, 0px))", margin: 0 }}>{p.nombre}</p>
+                      <p style={{ color: COLORS.textMuted, fontSize: "max(.75rem, var(--nf-readable-size, 0px))", margin: 0 }}>{p.email}</p>
                     </div>
                   </div>
                 </td>
-                <td style={{ padding: "14px 20px", fontSize: ".85rem", color: COLORS.textSecond }}>{p.especialidad || "—"}</td>
-                <td style={{ padding: "14px 20px", fontSize: ".85rem", color: COLORS.textSecond }}>{p.centro || "—"}</td>
+                <td style={{ padding: "14px 20px", fontSize: "max(.85rem, var(--nf-readable-size, 0px))", color: COLORS.textSecond }}>{p.especialidad || "—"}</td>
+                <td style={{ padding: "14px 20px", fontSize: "max(.85rem, var(--nf-readable-size, 0px))", color: COLORS.textSecond }}>{p.centro || "—"}</td>
                 <td style={{ padding: "14px 20px" }}><Badge label={p.activo ? "Activo" : "Inactivo"} color={p.activo ? COLORS.success : COLORS.textMuted} /></td>
-                <td style={{ padding: "14px 20px", fontSize: ".82rem", color: COLORS.textMuted }}>Ver pacientes</td>
+                <td style={{ padding: "14px 20px", fontSize: "max(.82rem, var(--nf-readable-size, 0px))", color: COLORS.textMuted }}>Ver pacientes</td>
                 <td style={{ padding: "14px 20px" }}>
                   <span className="nf-admin-row-next"><NFLineIcon name="next" size={16}/></span>
                 </td>
@@ -15810,15 +15828,15 @@ function DashboardProfesional({ user }) {
         <Card>
           <div className="nf-dashboard-section-title"><span className="nf-dashboard-title-icon"><NFIcon name="users" size={18} color={COLORS.primary}/></span><div><p>Pacientes más activos</p><span>Seguimiento por número de sesiones</span></div></div>
           {masActivos.length === 0 ? (
-            <p style={{ color: COLORS.textMuted, fontSize: ".85rem" }}>Sin sesiones registradas aún.</p>
+            <p style={{ color: COLORS.textMuted, fontSize: "max(.85rem, var(--nf-readable-size, 0px))" }}>Sin sesiones registradas aún.</p>
           ) : masActivos.map((p, i) => (
             <div key={p.id} style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "10px 0", borderBottom: `1px solid ${COLORS.border}` }}>
               <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-                <span style={{ fontWeight: 900, color: COLORS.textMuted, fontSize: ".85rem", width: 16 }}>{i + 1}</span>
+                <span style={{ fontWeight: 900, color: COLORS.textMuted, fontSize: "max(.85rem, var(--nf-readable-size, 0px))", width: 16 }}>{i + 1}</span>
                 <Avatar name={p.nombre} size={32} />
                 <div>
-                  <p style={{ margin: 0, fontWeight: 600, fontSize: ".85rem" }}>{p.nombre}</p>
-                  <p style={{ margin: 0, fontSize: ".72rem", color: COLORS.textMuted }}>{p.edad} años</p>
+                  <p style={{ margin: 0, fontWeight: 600, fontSize: "max(.85rem, var(--nf-readable-size, 0px))" }}>{p.nombre}</p>
+                  <p style={{ margin: 0, fontSize: "max(.72rem, var(--nf-readable-size, 0px))", color: COLORS.textMuted }}>{p.edad} años</p>
                 </div>
               </div>
               <Badge label={`${p.sesiones?.length || 0} sesiones`} color={COLORS.primary} />
@@ -15830,13 +15848,13 @@ function DashboardProfesional({ user }) {
         <Card>
           <div className="nf-dashboard-section-title"><span className="nf-dashboard-title-icon"><NFIcon name="trend" size={18} color={COLORS.primary}/></span><div><p>Mayor progreso</p><span>Cambio entre sesiones cuantificables</span></div></div>
           {masProgreso.length === 0 ? (
-            <p style={{ color: COLORS.textMuted, fontSize: ".85rem" }}>Se necesitan al menos 2 sesiones por paciente.</p>
+            <p style={{ color: COLORS.textMuted, fontSize: "max(.85rem, var(--nf-readable-size, 0px))" }}>Se necesitan al menos 2 sesiones por paciente.</p>
           ) : masProgreso.map((p, i) => (
             <div key={p.id} style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "10px 0", borderBottom: `1px solid ${COLORS.border}` }}>
               <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-                <span style={{ fontWeight: 900, color: COLORS.textMuted, fontSize: ".85rem", width: 16 }}>{i + 1}</span>
+                <span style={{ fontWeight: 900, color: COLORS.textMuted, fontSize: "max(.85rem, var(--nf-readable-size, 0px))", width: 16 }}>{i + 1}</span>
                 <Avatar name={p.nombre} size={32} />
-                <p style={{ margin: 0, fontWeight: 600, fontSize: ".85rem" }}>{p.nombre}</p>
+                <p style={{ margin: 0, fontWeight: 600, fontSize: "max(.85rem, var(--nf-readable-size, 0px))" }}>{p.nombre}</p>
               </div>
               <Badge
                 label={`${p.mejora > 0 ? "+" : ""}${p.mejora} pts`}
@@ -15866,22 +15884,22 @@ function DashboardProfesional({ user }) {
                 display: "flex", alignItems: "center", justifyContent: "center", fontSize: "1rem"
               }}><NFIcon name="calendar" size={18} color={COLORS.primary}/></div>
               <div>
-                <p style={{ margin: 0, fontWeight: 600, fontSize: ".85rem" }}>{s.pacienteNombre}</p>
-                <p style={{ margin: 0, fontSize: ".72rem", color: COLORS.textMuted }}>Sesión {s.numero} · {new Date(s.date).toLocaleDateString("es", { day: "numeric", month: "short", year: "numeric" })}</p>
+                <p style={{ margin: 0, fontWeight: 600, fontSize: "max(.85rem, var(--nf-readable-size, 0px))" }}>{s.pacienteNombre}</p>
+                <p style={{ margin: 0, fontSize: "max(.72rem, var(--nf-readable-size, 0px))", color: COLORS.textMuted }}>Sesión {s.numero} · {new Date(s.date).toLocaleDateString("es", { day: "numeric", month: "short", year: "numeric" })}</p>
               </div>
             </div>
             <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
               {(() => {
                 const state = getDashboardSessionState(s);
                 if (state.type === "numeric") {
-                  return <span style={{ fontWeight: 700, color: gradeColor(state.value), fontSize: ".9rem" }}>{state.label}</span>;
+                  return <span style={{ fontWeight: 700, color: gradeColor(state.value), fontSize: "max(.9rem, var(--nf-readable-size, 0px))" }}>{state.label}</span>;
                 }
                 if (state.type === "review") {
-                  return <span style={{ fontWeight: 600, color: COLORS.accent, fontSize: ".72rem" }}>{state.label}</span>;
+                  return <span style={{ fontWeight: 600, color: COLORS.accent, fontSize: "max(.72rem, var(--nf-readable-size, 0px))" }}>{state.label}</span>;
                 }
-                return <span style={{ fontWeight: 600, color: COLORS.textMuted, fontSize: ".72rem" }}>{state.label}</span>;
+                return <span style={{ fontWeight: 600, color: COLORS.textMuted, fontSize: "max(.72rem, var(--nf-readable-size, 0px))" }}>{state.label}</span>;
               })()}
-              <span style={{ fontSize: ".75rem", color: COLORS.textMuted }}>{fmt(s.secs || 0)}</span>
+              <span style={{ fontSize: "max(.75rem, var(--nf-readable-size, 0px))", color: COLORS.textMuted }}>{fmt(s.secs || 0)}</span>
             </div>
           </div>
         ))}
@@ -15890,7 +15908,7 @@ function DashboardProfesional({ user }) {
       {/* Rendimiento por dominio: solo líneas base válidas */}
       <Card>
         <div className="nf-dashboard-section-title" style={{marginBottom:6}}><span className="nf-dashboard-title-icon"><NFIcon name="brain" size={18} color={COLORS.cognitive}/></span><div><p>Rendimiento promedio por dominio cognitivo</p><span>Resumen descriptivo de líneas base válidas</span></div></div>
-        <p style={{ fontSize: ".75rem", color: COLORS.textMuted, marginBottom: 16, lineHeight: 1.5 }}>
+        <p style={{ fontSize: "max(.75rem, var(--nf-readable-size, 0px))", color: COLORS.textMuted, marginBottom: 16, lineHeight: 1.5 }}>
           Basado únicamente en líneas base válidas ({conEval} paciente(s)). Un 0% representa un resultado cuantificable real; la ausencia de datos o la valoración profesional se muestran por separado.
         </p>
 
@@ -15902,9 +15920,9 @@ function DashboardProfesional({ user }) {
             return (
               <div key={id} style={{ marginBottom: 12 }}>
                 <div style={{ display: "flex", justifyContent: "space-between", gap:10, marginBottom: 4 }}>
-                  <span style={{ fontSize: ".82rem", fontWeight: 600, display:"inline-flex", alignItems:"center", gap:8, color:COLORS.textPrimary }}><span className="nf-domain-mini-icon"><NFLineIcon name={dom.icon || "default"} size={16}/></span>{dom.label}</span>
-                  <span style={{ fontWeight: 700, color: gradeColor(agg.value), fontSize: ".82rem" }}>
-                    {agg.value}% <span style={{ color:COLORS.textMuted,fontWeight:500,fontSize:".65rem" }}>n={agg.n}</span>
+                  <span style={{ fontSize: "max(.82rem, var(--nf-readable-size, 0px))", fontWeight: 600, display:"inline-flex", alignItems:"center", gap:8, color:COLORS.textPrimary }}><span className="nf-domain-mini-icon"><NFLineIcon name={dom.icon || "default"} size={16}/></span>{dom.label}</span>
+                  <span style={{ fontWeight: 700, color: gradeColor(agg.value), fontSize: "max(.82rem, var(--nf-readable-size, 0px))" }}>
+                    {agg.value}% <span style={{ color:COLORS.textMuted,fontWeight:500,fontSize:"max(.65rem, var(--nf-readable-size, 0px))" }}>n={agg.n}</span>
                   </span>
                 </div>
                 <ProgressBar value={agg.value} color={gradeColor(agg.value)} height={8} />
@@ -15914,9 +15932,9 @@ function DashboardProfesional({ user }) {
 
           return (
             <div key={id} style={{ marginBottom: 10, padding:"8px 10px", borderRadius:9, background:COLORS.bg, display:"flex",justifyContent:"space-between",gap:10,alignItems:"center" }}>
-              <span style={{ fontSize: ".82rem", fontWeight: 600, display:"inline-flex", alignItems:"center", gap:8, color:COLORS.textPrimary }}><span className="nf-domain-mini-icon"><NFLineIcon name={dom.icon || "default"} size={16}/></span>{dom.label}</span>
+              <span style={{ fontSize: "max(.82rem, var(--nf-readable-size, 0px))", fontWeight: 600, display:"inline-flex", alignItems:"center", gap:8, color:COLORS.textPrimary }}><span className="nf-domain-mini-icon"><NFLineIcon name={dom.icon || "default"} size={16}/></span>{dom.label}</span>
               <span style={{
-                fontSize:".7rem",fontWeight:700,
+                fontSize:"max(.7rem, var(--nf-readable-size, 0px))",fontWeight:700,
                 color:agg.type==="review" ? COLORS.accent : COLORS.textMuted
               }}>
                 {agg.type === "review" ? "Valoración profesional" : "Sin datos"}
@@ -15952,7 +15970,7 @@ const NF_PATIENT_EMPTY_FORM = {
 
 function NFPatientSelect({label,value,onChange,children}){
   return <div style={{marginBottom:16}}>
-    <label style={{display:"block",fontWeight:600,fontSize:".82rem",color:COLORS.textSecond,marginBottom:6}}>{label}</label>
+    <label style={{display:"block",fontWeight:600,fontSize:"max(.82rem, var(--nf-readable-size, 0px))",color:COLORS.textSecond,marginBottom:6}}>{label}</label>
     <NFDropdown label={label} value={value||""} onChange={onChange}>
       {children}
     </NFDropdown>
@@ -15962,8 +15980,8 @@ function NFPatientSelect({label,value,onChange,children}){
 function NFPatientSection({title,subtitle,children}){
   return <div style={{padding:"18px 0",borderTop:`1px solid ${COLORS.border}`}}>
     <div style={{marginBottom:14}}>
-      <h4 style={{margin:"0 0 3px",fontSize:".9rem",fontWeight:800,color:COLORS.textPrimary}}>{title}</h4>
-      {subtitle&&<p style={{margin:0,fontSize:".69rem",color:COLORS.textMuted,lineHeight:1.45}}>{subtitle}</p>}
+      <h4 style={{margin:"0 0 3px",fontSize:"max(.9rem, var(--nf-readable-size, 0px))",fontWeight:800,color:COLORS.textPrimary}}>{title}</h4>
+      {subtitle&&<p style={{margin:0,fontSize:"max(.69rem, var(--nf-readable-size, 0px))",color:COLORS.textMuted,lineHeight:1.45}}>{subtitle}</p>}
     </div>
     {children}
   </div>;
@@ -16027,20 +16045,20 @@ function GestionPacientes({ user, onVerPaciente }) {
             <div style={{ textAlign: "center", marginBottom: 20 }}>
               <div style={{ width: 52, height: 52, margin: "0 auto 12px", borderRadius: "50%", background: COLORS.primarySoft, color: COLORS.primary, display: "flex", alignItems: "center", justifyContent: "center" }}><NFIcon name="patient" size={26} /></div>
               <h3 style={{ fontWeight: 700, marginBottom: 4 }}>Paciente creado</h3>
-              <p style={{ color: COLORS.textMuted, fontSize: ".88rem" }}>Guarda estas credenciales para el paciente</p>
+              <p style={{ color: COLORS.textMuted, fontSize: "max(.88rem, var(--nf-readable-size, 0px))" }}>Guarda estas credenciales para el paciente</p>
             </div>
             <div style={{ background: COLORS.bg, borderRadius: 14, padding: 20, marginBottom: 20 }}>
               <p style={{ fontWeight: 700, marginBottom: 4 }}>{createdCredentials.nombre}</p>
               <div style={{ marginBottom: 10 }}>
-                <p style={{ fontSize: ".75rem", color: COLORS.textMuted, fontWeight: 600, textTransform: "uppercase", marginBottom: 2 }}>Usuario (email)</p>
-                <p style={{ fontFamily: "monospace", fontSize: ".9rem", color: COLORS.primary, wordBreak: "break-all" }}>{createdCredentials.email}</p>
+                <p style={{ fontSize: "max(.75rem, var(--nf-readable-size, 0px))", color: COLORS.textMuted, fontWeight: 600, textTransform: "uppercase", marginBottom: 2 }}>Usuario (email)</p>
+                <p style={{ fontFamily: "monospace", fontSize: "max(.9rem, var(--nf-readable-size, 0px))", color: COLORS.primary, wordBreak: "break-all" }}>{createdCredentials.email}</p>
               </div>
               <div>
-                <p style={{ fontSize: ".75rem", color: COLORS.textMuted, fontWeight: 600, textTransform: "uppercase", marginBottom: 2 }}>Contraseña</p>
+                <p style={{ fontSize: "max(.75rem, var(--nf-readable-size, 0px))", color: COLORS.textMuted, fontWeight: 600, textTransform: "uppercase", marginBottom: 2 }}>Contraseña</p>
                 <p style={{ fontFamily: "monospace", fontSize: "1.2rem", fontWeight: 900, color: COLORS.primary, letterSpacing: 3 }}>{createdCredentials.password}</p>
               </div>
             </div>
-            <div style={{ fontSize: ".82rem", color: COLORS.error, marginBottom: 16, padding: "10px 12px", borderRadius: 10, background: COLORS.error + "0D", border: `1px solid ${COLORS.error}22` }}>Anota estas credenciales ahora. No podrás volver a consultarlas desde esta pantalla.</div>
+            <div style={{ fontSize: "max(.82rem, var(--nf-readable-size, 0px))", color: COLORS.error, marginBottom: 16, padding: "10px 12px", borderRadius: 10, background: COLORS.error + "0D", border: `1px solid ${COLORS.error}22` }}>Anota estas credenciales ahora. No podrás volver a consultarlas desde esta pantalla.</div>
             <BtnPrimary onClick={() => setCreatedCredentials(null)} style={{ width: "100%" }}>Entendido</BtnPrimary>
           </div>
         </div>
@@ -16054,7 +16072,7 @@ function GestionPacientes({ user, onVerPaciente }) {
         <input
           value={busqueda} onChange={e => setBusqueda(e.target.value)}
           placeholder="Buscar paciente..."
-          style={{ flex: 1, maxWidth: 320, padding: "9px 14px", borderRadius: 10, border: `1.5px solid ${COLORS.border}`, fontSize: ".88rem", outline: "none" }}
+          style={{ flex: 1, maxWidth: 320, padding: "9px 14px", borderRadius: 10, border: `1.5px solid ${COLORS.border}`, fontSize: "max(.88rem, var(--nf-readable-size, 0px))", outline: "none" }}
         />
         <BtnPrimary onClick={() => setShowForm(true)}><span style={{display:"inline-flex",alignItems:"center",gap:7}}><NFIcon name="plus" size={17}/>Nuevo paciente</span></BtnPrimary>
         </div>
@@ -16064,9 +16082,9 @@ function GestionPacientes({ user, onVerPaciente }) {
         <Card className="nf-v2-patient-form" style={{ marginBottom:24,padding:28 }}>
           <div style={{display:"flex",justifyContent:"space-between",alignItems:"flex-start",gap:12,marginBottom:4}}>
             <div>
-              <div style={{fontSize:".67rem",fontWeight:800,color:COLORS.primary}}>INGRESO DEL PACIENTE</div>
+              <div style={{fontSize:"max(.67rem, var(--nf-readable-size, 0px))",fontWeight:800,color:COLORS.primary}}>INGRESO DEL PACIENTE</div>
               <h3 style={{fontWeight:800,margin:"4px 0",fontSize:"1.08rem"}}>Información personal y motivo de consulta</h3>
-              <p style={{margin:0,color:COLORS.textMuted,fontSize:".72rem"}}>Esta información formará parte de la ficha permanente del paciente y podrá editarse después.</p>
+              <p style={{margin:0,color:COLORS.textMuted,fontSize:"max(.72rem, var(--nf-readable-size, 0px))"}}>Esta información formará parte de la ficha permanente del paciente y podrá editarse después.</p>
             </div>
             <BtnSecondary onClick={()=>{setShowForm(false);setForm({...NF_PATIENT_EMPTY_FORM})}}>Cancelar</BtnSecondary>
           </div>
@@ -16081,8 +16099,8 @@ function GestionPacientes({ user, onVerPaciente }) {
               <Input label="Número de documento" value={form.numeroDocumento} onChange={e=>setForm(f=>({...f,numeroDocumento:e.target.value}))}/>
               <Input label="Fecha de nacimiento *" type="date" value={form.fechaNacimiento} onChange={e=>setForm(f=>({...f,fechaNacimiento:e.target.value}))}/>
               <div style={{marginBottom:16}}>
-                <label style={{display:"block",fontWeight:600,fontSize:".82rem",color:COLORS.textSecond,marginBottom:6}}>Edad</label>
-                <div style={{padding:"10px 12px",borderRadius:10,background:COLORS.bg,border:`1.5px solid ${COLORS.border}`,fontSize:".88rem",fontWeight:700}}>{form.fechaNacimiento ? `${nfEdadDesdeFecha(form.fechaNacimiento)} años` : "Se calcula automáticamente"}</div>
+                <label style={{display:"block",fontWeight:600,fontSize:"max(.82rem, var(--nf-readable-size, 0px))",color:COLORS.textSecond,marginBottom:6}}>Edad</label>
+                <div style={{padding:"10px 12px",borderRadius:10,background:COLORS.bg,border:`1.5px solid ${COLORS.border}`,fontSize:"max(.88rem, var(--nf-readable-size, 0px))",fontWeight:700}}>{form.fechaNacimiento ? `${nfEdadDesdeFecha(form.fechaNacimiento)} años` : "Se calcula automáticamente"}</div>
               </div>
               <NFPatientSelect label="Género" value={form.genero} onChange={e=>setForm(f=>({...f,genero:e.target.value}))}>
                 <option value="">Seleccionar</option><option>Femenino</option><option>Masculino</option><option>Otro</option><option>Prefiere no indicar</option>
@@ -16125,18 +16143,18 @@ function GestionPacientes({ user, onVerPaciente }) {
 
           <NFPatientSection title="Información clínica inicial" subtitle="El motivo de consulta es de escritura libre; no se limita a categorías predeterminadas.">
             <div style={{marginBottom:16}}>
-              <label style={{display:"block",fontWeight:600,fontSize:".82rem",color:COLORS.textSecond,marginBottom:6}}>Motivo de consulta *</label>
+              <label style={{display:"block",fontWeight:600,fontSize:"max(.82rem, var(--nf-readable-size, 0px))",color:COLORS.textSecond,marginBottom:6}}>Motivo de consulta *</label>
               <textarea value={form.motivo} onChange={e=>setForm(f=>({...f,motivo:e.target.value}))} placeholder="Describe con las palabras del paciente, familiar o remitente la razón principal de consulta..."
-                style={{width:"100%",minHeight:105,padding:"12px 14px",borderRadius:10,border:`1.5px solid ${COLORS.border}`,fontSize:".9rem",resize:"vertical",fontFamily:"inherit",color:COLORS.textPrimary}}/>
+                style={{width:"100%",minHeight:105,padding:"12px 14px",borderRadius:10,border:`1.5px solid ${COLORS.border}`,fontSize:"max(.9rem, var(--nf-readable-size, 0px))",resize:"vertical",fontFamily:"inherit",color:COLORS.textPrimary}}/>
             </div>
             <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(230px,1fr))",gap:"0 18px"}}>
               <Input label="Remitido por / profesional remitente" value={form.remitidoPor} onChange={e=>setForm(f=>({...f,remitidoPor:e.target.value}))}/>
               <Input label="Diagnóstico / condición conocida" value={form.diagnostico} onChange={e=>setForm(f=>({...f,diagnostico:e.target.value}))}/>
             </div>
             <div style={{marginBottom:16}}>
-              <label style={{display:"block",fontWeight:600,fontSize:".82rem",color:COLORS.textSecond,marginBottom:6}}>Observaciones iniciales</label>
+              <label style={{display:"block",fontWeight:600,fontSize:"max(.82rem, var(--nf-readable-size, 0px))",color:COLORS.textSecond,marginBottom:6}}>Observaciones iniciales</label>
               <textarea value={form.observacionesIniciales} onChange={e=>setForm(f=>({...f,observacionesIniciales:e.target.value}))}
-                style={{width:"100%",minHeight:85,padding:"12px 14px",borderRadius:10,border:`1.5px solid ${COLORS.border}`,fontSize:".9rem",resize:"vertical",fontFamily:"inherit"}}/>
+                style={{width:"100%",minHeight:85,padding:"12px 14px",borderRadius:10,border:`1.5px solid ${COLORS.border}`,fontSize:"max(.9rem, var(--nf-readable-size, 0px))",resize:"vertical",fontFamily:"inherit"}}/>
             </div>
           </NFPatientSection>
 
@@ -16154,7 +16172,7 @@ function GestionPacientes({ user, onVerPaciente }) {
           <thead>
             <tr style={{ background: COLORS.bg }}>
               {["Paciente", "Edad", "Diagnóstico", "Estado", "Última sesión", ""].map((h, i) => (
-                <th key={i} style={{ padding: "12px 20px", textAlign: "left", fontSize: ".75rem", fontWeight: 600, color: COLORS.textMuted, textTransform: "uppercase", letterSpacing: .5 }}>{h}</th>
+                <th key={i} style={{ padding: "12px 20px", textAlign: "left", fontSize: "max(.75rem, var(--nf-readable-size, 0px))", fontWeight: 600, color: COLORS.textMuted, textTransform: "uppercase", letterSpacing: .5 }}>{h}</th>
               ))}
             </tr>
           </thead>
@@ -16173,19 +16191,19 @@ function GestionPacientes({ user, onVerPaciente }) {
                   <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
                     <Avatar name={p.nombre} size={34} />
                     <div>
-                      <p style={{ fontWeight: 600, fontSize: ".88rem", margin: 0 }}>{p.nombre}</p>
-                      <p style={{ color: COLORS.textMuted, fontSize: ".72rem", margin: 0 }}>{p.email || "Sin correo"}</p>
+                      <p style={{ fontWeight: 600, fontSize: "max(.88rem, var(--nf-readable-size, 0px))", margin: 0 }}>{p.nombre}</p>
+                      <p style={{ color: COLORS.textMuted, fontSize: "max(.72rem, var(--nf-readable-size, 0px))", margin: 0 }}>{p.email || "Sin correo"}</p>
                     </div>
                   </div>
                 </td>
-                <td style={{ padding: "14px 20px", fontSize: ".85rem" }}>{p.edad} años</td>
-                <td style={{ padding: "14px 20px", fontSize: ".85rem", color: COLORS.textSecond }}>{p.diagnostico || "—"}</td>
+                <td style={{ padding: "14px 20px", fontSize: "max(.85rem, var(--nf-readable-size, 0px))" }}>{p.edad} años</td>
+                <td style={{ padding: "14px 20px", fontSize: "max(.85rem, var(--nf-readable-size, 0px))", color: COLORS.textSecond }}>{p.diagnostico || "—"}</td>
                 <td style={{ padding: "14px 20px" }}><Badge label={p.activo ? "Activo" : "Inactivo"} color={p.activo ? COLORS.success : COLORS.textMuted} /></td>
-                <td style={{ padding: "14px 20px", fontSize: ".82rem", color: COLORS.textMuted }}>
+                <td style={{ padding: "14px 20px", fontSize: "max(.82rem, var(--nf-readable-size, 0px))", color: COLORS.textMuted }}>
                   {p.sesiones?.length > 0 ? new Date(p.sesiones[p.sesiones.length-1]?.date).toLocaleDateString("es") : "Sin sesiones"}
                 </td>
                 <td style={{ padding: "14px 20px" }}>
-                  <span style={{ color: COLORS.primary, fontSize: ".82rem", fontWeight: 600 }}>Ver perfil →</span>
+                  <span style={{ color: COLORS.primary, fontSize: "max(.82rem, var(--nf-readable-size, 0px))", fontWeight: 600 }}>Ver perfil →</span>
                 </td>
               </tr>
             ))}
@@ -16223,7 +16241,7 @@ function HistoriaClinicaEditor({ paciente, onUpdate }) {
 
   const textareaStyle = {
     width: "100%", padding: "12px 14px", borderRadius: 12,
-    border: `1px solid ${COLORS.border}`, fontSize: ".9rem", resize: "vertical",
+    border: `1px solid ${COLORS.border}`, fontSize: "max(.9rem, var(--nf-readable-size, 0px))", resize: "vertical",
     fontFamily: "inherit", color: COLORS.textPrimary, lineHeight: 1.65,
     outline: "none", background: COLORS.white, transition: "border-color .15s ease, box-shadow .15s ease"
   };
@@ -16399,7 +16417,7 @@ function NFPatientPersonalInfoEditor({paciente,onUpdate}){
   if(!editing)return <div style={{display:"grid",gap:16}}>
     <Card style={{padding:24}}>
       <div style={{display:"flex",justifyContent:"space-between",gap:12,alignItems:"flex-start",marginBottom:18}}>
-        <div><div style={{fontSize:".67rem",fontWeight:800,color:COLORS.primary}}>FICHA DEL PACIENTE</div><h3 style={{margin:"4px 0"}}>Información personal</h3></div>
+        <div><div style={{fontSize:"max(.67rem, var(--nf-readable-size, 0px))",fontWeight:800,color:COLORS.primary}}>FICHA DEL PACIENTE</div><h3 style={{margin:"4px 0"}}>Información personal</h3></div>
         <BtnSecondary onClick={()=>setEditing(true)}>Editar información</BtnSecondary>
       </div>
       {[
@@ -16418,30 +16436,30 @@ function NFPatientPersonalInfoEditor({paciente,onUpdate}){
           ["Teléfono",paciente.contactoEmergenciaTelefono],["Correo",paciente.contactoEmergenciaEmail],
         ]],
       ].map(([title,rows])=><div key={title} style={{padding:"16px 0",borderTop:`1px solid ${COLORS.border}`}}>
-        <h4 style={{margin:"0 0 10px",fontSize:".82rem"}}>{title}</h4>
+        <h4 style={{margin:"0 0 10px",fontSize:"max(.82rem, var(--nf-readable-size, 0px))"}}>{title}</h4>
         <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(190px,1fr))",gap:10}}>
           {rows.map(([k,v])=><div key={k} style={{padding:10,borderRadius:9,background:COLORS.bg}}>
-            <div style={{fontSize:".61rem",fontWeight:700,color:COLORS.textMuted,textTransform:"uppercase"}}>{k}</div>
-            <div style={{fontSize:".76rem",fontWeight:650,marginTop:3}}>{value(v)}</div>
+            <div style={{fontSize:"max(.61rem, var(--nf-readable-size, 0px))",fontWeight:700,color:COLORS.textMuted,textTransform:"uppercase"}}>{k}</div>
+            <div style={{fontSize:"max(.76rem, var(--nf-readable-size, 0px))",fontWeight:650,marginTop:3}}>{value(v)}</div>
           </div>)}
         </div>
       </div>)}
     </Card>
     <Card style={{padding:24}}>
-      <div style={{fontSize:".67rem",fontWeight:800,color:COLORS.accent}}>INFORMACIÓN CLÍNICA INICIAL</div>
+      <div style={{fontSize:"max(.67rem, var(--nf-readable-size, 0px))",fontWeight:800,color:COLORS.accent}}>INFORMACIÓN CLÍNICA INICIAL</div>
       <h3 style={{margin:"4px 0 14px"}}>Motivo de consulta</h3>
-      <div style={{padding:16,borderRadius:11,background:COLORS.bg,fontSize:".78rem",lineHeight:1.65,whiteSpace:"pre-wrap"}}>{value(paciente.motivo)}</div>
+      <div style={{padding:16,borderRadius:11,background:COLORS.bg,fontSize:"max(.78rem, var(--nf-readable-size, 0px))",lineHeight:1.65,whiteSpace:"pre-wrap"}}>{value(paciente.motivo)}</div>
       <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(220px,1fr))",gap:10,marginTop:12}}>
-        <div><strong style={{fontSize:".68rem"}}>Remitido por</strong><p style={{fontSize:".75rem",color:COLORS.textSecond}}>{value(paciente.remitidoPor)}</p></div>
-        <div><strong style={{fontSize:".68rem"}}>Diagnóstico / condición conocida</strong><p style={{fontSize:".75rem",color:COLORS.textSecond}}>{value(paciente.diagnostico)}</p></div>
+        <div><strong style={{fontSize:"max(.68rem, var(--nf-readable-size, 0px))"}}>Remitido por</strong><p style={{fontSize:"max(.75rem, var(--nf-readable-size, 0px))",color:COLORS.textSecond}}>{value(paciente.remitidoPor)}</p></div>
+        <div><strong style={{fontSize:"max(.68rem, var(--nf-readable-size, 0px))"}}>Diagnóstico / condición conocida</strong><p style={{fontSize:"max(.75rem, var(--nf-readable-size, 0px))",color:COLORS.textSecond}}>{value(paciente.diagnostico)}</p></div>
       </div>
-      {paciente.observacionesIniciales&&<div style={{marginTop:8}}><strong style={{fontSize:".68rem"}}>Observaciones iniciales</strong><p style={{fontSize:".75rem",color:COLORS.textSecond,whiteSpace:"pre-wrap"}}>{paciente.observacionesIniciales}</p></div>}
+      {paciente.observacionesIniciales&&<div style={{marginTop:8}}><strong style={{fontSize:"max(.68rem, var(--nf-readable-size, 0px))"}}>Observaciones iniciales</strong><p style={{fontSize:"max(.75rem, var(--nf-readable-size, 0px))",color:COLORS.textSecond,whiteSpace:"pre-wrap"}}>{paciente.observacionesIniciales}</p></div>}
     </Card>
   </div>;
 
   return <Card style={{padding:26}}>
     <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:10}}>
-      <div><div style={{fontSize:".67rem",fontWeight:800,color:COLORS.primary}}>EDITAR FICHA</div><h3 style={{margin:"4px 0"}}>Información del paciente</h3></div>
+      <div><div style={{fontSize:"max(.67rem, var(--nf-readable-size, 0px))",fontWeight:800,color:COLORS.primary}}>EDITAR FICHA</div><h3 style={{margin:"4px 0"}}>Información del paciente</h3></div>
       <BtnSecondary onClick={()=>setEditing(false)}>Cancelar</BtnSecondary>
     </div>
     <NFPatientSection title="Identificación">
@@ -16477,12 +16495,12 @@ function NFPatientPersonalInfoEditor({paciente,onUpdate}){
       </div>
     </NFPatientSection>
     <NFPatientSection title="Información clínica inicial">
-      <div style={{marginBottom:16}}><label style={{display:"block",fontWeight:600,fontSize:".82rem",color:COLORS.textSecond,marginBottom:6}}>Motivo de consulta</label><textarea value={form.motivo} onChange={e=>setForm(f=>({...f,motivo:e.target.value}))} style={{width:"100%",minHeight:105,padding:"12px 14px",borderRadius:10,border:`1.5px solid ${COLORS.border}`,fontFamily:"inherit",resize:"vertical"}}/></div>
+      <div style={{marginBottom:16}}><label style={{display:"block",fontWeight:600,fontSize:"max(.82rem, var(--nf-readable-size, 0px))",color:COLORS.textSecond,marginBottom:6}}>Motivo de consulta</label><textarea value={form.motivo} onChange={e=>setForm(f=>({...f,motivo:e.target.value}))} style={{width:"100%",minHeight:105,padding:"12px 14px",borderRadius:10,border:`1.5px solid ${COLORS.border}`,fontFamily:"inherit",resize:"vertical"}}/></div>
       <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(220px,1fr))",gap:"0 18px"}}>
         <Input label="Remitido por" value={form.remitidoPor} onChange={e=>setForm(f=>({...f,remitidoPor:e.target.value}))}/>
         <Input label="Diagnóstico / condición conocida" value={form.diagnostico} onChange={e=>setForm(f=>({...f,diagnostico:e.target.value}))}/>
       </div>
-      <div><label style={{display:"block",fontWeight:600,fontSize:".82rem",color:COLORS.textSecond,marginBottom:6}}>Observaciones iniciales</label><textarea value={form.observacionesIniciales} onChange={e=>setForm(f=>({...f,observacionesIniciales:e.target.value}))} style={{width:"100%",minHeight:85,padding:"12px 14px",borderRadius:10,border:`1.5px solid ${COLORS.border}`,fontFamily:"inherit",resize:"vertical"}}/></div>
+      <div><label style={{display:"block",fontWeight:600,fontSize:"max(.82rem, var(--nf-readable-size, 0px))",color:COLORS.textSecond,marginBottom:6}}>Observaciones iniciales</label><textarea value={form.observacionesIniciales} onChange={e=>setForm(f=>({...f,observacionesIniciales:e.target.value}))} style={{width:"100%",minHeight:85,padding:"12px 14px",borderRadius:10,border:`1.5px solid ${COLORS.border}`,fontFamily:"inherit",resize:"vertical"}}/></div>
     </NFPatientSection>
     <div style={{display:"flex",justifyContent:"flex-end",gap:10,marginTop:12}}><BtnSecondary onClick={()=>setEditing(false)}>Cancelar</BtnSecondary><BtnPrimary onClick={save} disabled={saving}>{saving?"Guardando...":"Guardar cambios"}</BtnPrimary></div>
   </Card>;
@@ -16586,7 +16604,7 @@ function PerfilPaciente({ paciente: pacienteInit, onVolver, profesionalUid, onIn
             <Avatar name={paciente.nombre} size={48} />
             <div>
               <h2 style={{ fontWeight: 700, fontSize: "1.15rem", margin: "0 0 4px" }}>{paciente.nombre}</h2>
-              <p style={{ color: COLORS.textMuted, fontSize: ".82rem", margin: 0 }}>
+              <p style={{ color: COLORS.textMuted, fontSize: "max(.82rem, var(--nf-readable-size, 0px))", margin: 0 }}>
                 {paciente.edad} años · {paciente.diagnostico || "Sin diagnóstico"} · {paciente.sesiones?.length || 0} sesiones
               </p>
             </div>
@@ -16602,7 +16620,7 @@ function PerfilPaciente({ paciente: pacienteInit, onVolver, profesionalUid, onIn
               padding: "5px 12px", borderRadius: 20, border: `1.5px solid ${paciente.modoMayor ? COLORS.accent : COLORS.border}`,
               background: paciente.modoMayor ? COLORS.accent + "15" : "transparent",
               color: paciente.modoMayor ? COLORS.accent : COLORS.textMuted,
-              cursor: "pointer", fontSize: ".78rem", fontWeight: 600, fontFamily: "inherit"
+              cursor: "pointer", fontSize: "max(.78rem, var(--nf-readable-size, 0px))", fontWeight: 600, fontFamily: "inherit"
             }}>
               <span style={{display:"inline-flex",alignItems:"center",gap:6}}><NFLineIcon name="person" size={15}/>{paciente.modoMayor ? "Modo accesible ON" : "Modo accesible"}</span>
             </button>
@@ -16615,13 +16633,13 @@ function PerfilPaciente({ paciente: pacienteInit, onVolver, profesionalUid, onIn
               padding: "5px 12px", borderRadius: 20, border: `1.5px solid ${paciente.showDemo ? COLORS.primary : COLORS.border}`,
               background: paciente.showDemo ? COLORS.primary + "15" : "transparent",
               color: paciente.showDemo ? COLORS.primary : COLORS.textMuted,
-              cursor: "pointer", fontSize: ".78rem", fontWeight: 600, fontFamily: "inherit"
+              cursor: "pointer", fontSize: "max(.78rem, var(--nf-readable-size, 0px))", fontWeight: 600, fontFamily: "inherit"
             }}>
               <span style={{display:"inline-flex",alignItems:"center",gap:6}}><NFLineIcon name="next" size={15}/>{paciente.showDemo ? "Demo ON" : "Demo"}</span>
             </button>
             {getActiveEvaluation(paciente)
-              ? <BtnPrimary onClick={onIniciarSesion} style={{ padding: "8px 16px", fontSize: ".82rem" }}><span style={{display:"inline-flex",alignItems:"center",gap:7}}><NFLineIcon name="next" size={16}/>Iniciar sesión</span></BtnPrimary>
-              : <BtnPrimary onClick={() => setShowEval(true)} style={{ padding: "8px 16px", fontSize: ".82rem", background: `linear-gradient(135deg, ${COLORS.accent}, ${COLORS.primary})` }}>
+              ? <BtnPrimary onClick={onIniciarSesion} style={{ padding: "8px 16px", fontSize: "max(.82rem, var(--nf-readable-size, 0px))" }}><span style={{display:"inline-flex",alignItems:"center",gap:7}}><NFLineIcon name="next" size={16}/>Iniciar sesión</span></BtnPrimary>
+              : <BtnPrimary onClick={() => setShowEval(true)} style={{ padding: "8px 16px", fontSize: "max(.82rem, var(--nf-readable-size, 0px))", background: `linear-gradient(135deg, ${COLORS.accent}, ${COLORS.primary})` }}>
                   <span style={{display:"inline-flex",alignItems:"center",gap:7}}><NFLineIcon name="brain" size={16}/>{getEvaluationHistory(paciente).length ? "Reevaluar" : "Evaluar"}</span>
                 </BtnPrimary>
             }
@@ -17093,9 +17111,9 @@ function ClinicalSynthesisBlock({ title = "Síntesis profesional", observations 
   if (!observations.length) return null;
   return (
     <div style={{ marginTop: 16, padding: 14, borderRadius: 10, border: "1px solid #dfe3ea", background: "#fbfcfe" }}>
-      <div style={{ fontWeight: 800, fontSize: ".82rem", marginBottom: 7 }}>{title}</div>
+      <div style={{ fontWeight: 800, fontSize: "max(.82rem, var(--nf-readable-size, 0px))", marginBottom: 7 }}>{title}</div>
       {observations.map((x,i) => (
-        <p key={i} style={{ margin: i ? "5px 0 0" : 0, fontSize: ".73rem", color: "#475467", lineHeight: 1.55 }}>{x}</p>
+        <p key={i} style={{ margin: i ? "5px 0 0" : 0, fontSize: "max(.73rem, var(--nf-readable-size, 0px))", color: "#475467", lineHeight: 1.55 }}>{x}</p>
       ))}
     </div>
   );
@@ -17103,7 +17121,7 @@ function ClinicalSynthesisBlock({ title = "Síntesis profesional", observations 
 
 function ReportDisclaimer() {
   return (
-    <div style={{ marginTop: 18, padding: 12, borderRadius: 10, background: "#f7f8fb", border: "1px solid #e6e8ef", fontSize: ".72rem", color: "#667085", lineHeight: 1.55 }}>
+    <div style={{ marginTop: 18, padding: 12, borderRadius: 10, background: "#f7f8fb", border: "1px solid #e6e8ef", fontSize: "max(.72rem, var(--nf-readable-size, 0px))", color: "#667085", lineHeight: 1.55 }}>
       Los resultados presentados describen exclusivamente el desempeño observado en las tareas administradas mediante NeuroFlex.
       No corresponden a puntuaciones normativas, no sustituyen instrumentos neuropsicológicos estandarizados y no constituyen por sí solos un diagnóstico.
       Los cambios observados dentro de la plataforma no demuestran automáticamente generalización a actividades de la vida diaria.
@@ -17127,17 +17145,17 @@ function ProfessionalLongitudinalReportSection({ paciente }) {
   if(!rows.length) return null;
   return <section style={{marginBottom:22}}>
     <h3 style={{fontSize:"1rem",marginBottom:6}}>Lectura longitudinal para revisión profesional</h3>
-    <p style={{fontSize:".7rem",color:"#667085",lineHeight:1.5,margin:"0 0 10px"}}>
+    <p style={{fontSize:"max(.7rem, var(--nf-readable-size, 0px))",color:"#667085",lineHeight:1.5,margin:"0 0 10px"}}>
       Integra desempeño, autonomía, apoyos y dificultad administrada. Las orientaciones siguientes son descriptivas y requieren juicio profesional antes de modificar el plan.
     </p>
     {rows.map(row=><div key={row.domainId} style={{padding:"9px 0",borderBottom:"1px solid #eceef3"}}>
       <div style={{display:"flex",justifyContent:"space-between",gap:10,alignItems:"center",flexWrap:"wrap"}}>
-        <div style={{fontWeight:800,fontSize:".78rem",display:"inline-flex",alignItems:"center",gap:7}}>
+        <div style={{fontWeight:800,fontSize:"max(.78rem, var(--nf-readable-size, 0px))",display:"inline-flex",alignItems:"center",gap:7}}>
           <NFLineIcon name={DOMINIOS_ADULTO[row.domainId]?.icon || "default"} size={17}/>{row.label}
         </div>
-        <div style={{fontSize:".68rem",fontWeight:700,color:"#475467"}}>{row.actionLabel}</div>
+        <div style={{fontSize:"max(.68rem, var(--nf-readable-size, 0px))",fontWeight:700,color:"#475467"}}>{row.actionLabel}</div>
       </div>
-      {row.clinicalReading.slice(0,3).map((x,i)=><p key={i} style={{fontSize:".69rem",color:"#667085",lineHeight:1.5,margin:i?"3px 0 0":"5px 0 0"}}>{x}</p>)}
+      {row.clinicalReading.slice(0,3).map((x,i)=><p key={i} style={{fontSize:"max(.69rem, var(--nf-readable-size, 0px))",color:"#667085",lineHeight:1.5,margin:i?"3px 0 0":"5px 0 0"}}>{x}</p>)}
     </div>)}
   </section>;
 }
@@ -17147,20 +17165,20 @@ function ProfessionalProcessReportSection({ paciente }) {
   if(!rows.length) return null;
   return <section style={{marginBottom:22}}>
     <h3 style={{fontSize:"1rem",marginBottom:6}}>Procesos trabajados durante la intervención</h3>
-    <p style={{fontSize:".7rem",color:"#667085",lineHeight:1.5,margin:"0 0 10px"}}>
+    <p style={{fontSize:"max(.7rem, var(--nf-readable-size, 0px))",color:"#667085",lineHeight:1.5,margin:"0 0 10px"}}>
       Se muestran únicamente procesos con métricas registradas en sesiones. No constituyen puntuaciones normativas.
     </p>
     <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(220px,1fr))",gap:8}}>
       {rows.map(row=><div key={row.process} style={{padding:10,border:"1px solid #eceef3",borderRadius:9}}>
-        <div style={{fontWeight:800,fontSize:".75rem",lineHeight:1.35}}>{row.process}</div>
-        <div style={{fontSize:".66rem",color:"#667085",lineHeight:1.5,marginTop:5}}>
+        <div style={{fontWeight:800,fontSize:"max(.75rem, var(--nf-readable-size, 0px))",lineHeight:1.35}}>{row.process}</div>
+        <div style={{fontSize:"max(.66rem, var(--nf-readable-size, 0px))",color:"#667085",lineHeight:1.5,marginTop:5}}>
           {row.observations} registro(s)
           {row.lastPct!==null?` · último indicador ${row.lastPct}%`:""}
           {row.autonomyRate!==null?` · autonomía ${row.autonomyRate}%`:""}
           {row.avgSupport!==null?` · apoyo medio ${row.avgSupport}/3`:""}
           {row.levelDelta!==null?` · cambio de nivel ${row.levelDelta>0?"+":""}${row.levelDelta}`:""}
         </div>
-        {(row.omissionsTotal!==null||row.falseAlarmsTotal!==null)&&<div style={{fontSize:".64rem",color:"#98a2b3",marginTop:4}}>
+        {(row.omissionsTotal!==null||row.falseAlarmsTotal!==null)&&<div style={{fontSize:"max(.64rem, var(--nf-readable-size, 0px))",color:"#98a2b3",marginTop:4}}>
           {row.omissionsTotal!==null?`Omisiones: ${row.omissionsTotal}`:""}{row.omissionsTotal!==null&&row.falseAlarmsTotal!==null?" · ":""}{row.falseAlarmsTotal!==null?`Falsas alarmas: ${row.falseAlarmsTotal}`:""}
         </div>}
       </div>)}
@@ -17212,12 +17230,12 @@ function ProfessionalConclusionsSection({paciente}) {
   return <section style={{marginBottom:22}}>
     <h3 style={{fontSize:"1rem",marginBottom:8}}>Conclusiones y recomendaciones clínicas</h3>
     <div style={{padding:12,border:"1px solid #eceef3",borderRadius:10,background:"#fbfcfe",marginBottom:10}}>
-      <div style={{fontSize:".74rem",fontWeight:800,marginBottom:6}}>Síntesis</div>
-      {data.conclusions.map((x,i)=><p key={i} style={{fontSize:".71rem",color:"#475467",lineHeight:1.55,margin:i?"5px 0 0":0}}>{x}</p>)}
+      <div style={{fontSize:"max(.74rem, var(--nf-readable-size, 0px))",fontWeight:800,marginBottom:6}}>Síntesis</div>
+      {data.conclusions.map((x,i)=><p key={i} style={{fontSize:"max(.71rem, var(--nf-readable-size, 0px))",color:"#475467",lineHeight:1.55,margin:i?"5px 0 0":0}}>{x}</p>)}
     </div>
     <div style={{padding:12,border:"1px solid #eceef3",borderRadius:10}}>
-      <div style={{fontSize:".74rem",fontWeight:800,marginBottom:6}}>Recomendaciones para revisión profesional</div>
-      {data.recommendations.slice(0,8).map((x,i)=><p key={i} style={{fontSize:".71rem",color:"#667085",lineHeight:1.55,margin:i?"5px 0 0":0}}>• {x}</p>)}
+      <div style={{fontSize:"max(.74rem, var(--nf-readable-size, 0px))",fontWeight:800,marginBottom:6}}>Recomendaciones para revisión profesional</div>
+      {data.recommendations.slice(0,8).map((x,i)=><p key={i} style={{fontSize:"max(.71rem, var(--nf-readable-size, 0px))",color:"#667085",lineHeight:1.55,margin:i?"5px 0 0":0}}>• {x}</p>)}
     </div>
   </section>;
 }
@@ -17284,8 +17302,8 @@ function ReportePacienteFamiliaImprimible({paciente}) {
     />
 
     <div style={{padding:14,borderRadius:12,background:"#f7f8fb",border:"1px solid #eceef3",marginBottom:20}}>
-      <div style={{fontWeight:800,fontSize:".9rem",marginBottom:5}}>¿Qué resume este documento?</div>
-      <p style={{fontSize:".76rem",color:"#475467",lineHeight:1.6,margin:0}}>
+      <div style={{fontWeight:800,fontSize:"max(.9rem, var(--nf-readable-size, 0px))",marginBottom:5}}>¿Qué resume este documento?</div>
+      <p style={{fontSize:"max(.76rem, var(--nf-readable-size, 0px))",color:"#475467",lineHeight:1.6,margin:0}}>
         Este resumen explica de forma sencilla lo que se ha trabajado con {firstName} y cómo ha sido su desempeño dentro de NeuroFlex. No es un diagnóstico ni reemplaza la explicación del profesional.
       </p>
     </div>
@@ -17299,10 +17317,10 @@ function ReportePacienteFamiliaImprimible({paciente}) {
           ["Nivel de reto reciente",data.summary.lastLevel!==null?`${data.summary.lastLevel}/5`:"—"],
         ].map(([label,value])=><div key={label} style={{padding:11,border:"1px solid #eceef3",borderRadius:9,textAlign:"center"}}>
           <div style={{fontWeight:900,fontSize:"1rem"}}>{value}</div>
-          <div style={{fontSize:".67rem",color:"#667085",marginTop:3}}>{label}</div>
+          <div style={{fontSize:"max(.67rem, var(--nf-readable-size, 0px))",color:"#667085",marginTop:3}}>{label}</div>
         </div>)}
       </div>
-      <p style={{fontSize:".7rem",color:"#667085",lineHeight:1.5,marginTop:9}}>
+      <p style={{fontSize:"max(.7rem, var(--nf-readable-size, 0px))",color:"#667085",lineHeight:1.5,marginTop:9}}>
         Estos datos describen únicamente las actividades realizadas en NeuroFlex. El nivel de reto indica la dificultad de las tareas administradas, no una calificación de capacidad.
       </p>
     </section>
@@ -17311,10 +17329,10 @@ function ReportePacienteFamiliaImprimible({paciente}) {
       <h3 style={{fontSize:"1rem",marginBottom:10}}>Áreas que estamos trabajando</h3>
       <div style={{display:"grid",gap:8}}>
         {data.active.map(a=><div key={a.id} style={{padding:10,border:"1px solid #eceef3",borderRadius:9}}>
-          <div style={{display:"flex",alignItems:"center",gap:8,fontWeight:800,fontSize:".78rem"}}>
+          <div style={{display:"flex",alignItems:"center",gap:8,fontWeight:800,fontSize:"max(.78rem, var(--nf-readable-size, 0px))"}}>
             <NFLineIcon name={DOMINIOS_ADULTO[a.id]?.icon || "default"} size={17}/>{DOMINIOS_ADULTO[a.id]?.label || a.id}
           </div>
-          {a.objetivo&&<div style={{fontSize:".7rem",color:"#667085",lineHeight:1.5,marginTop:4}}>{a.objetivo}</div>}
+          {a.objetivo&&<div style={{fontSize:"max(.7rem, var(--nf-readable-size, 0px))",color:"#667085",lineHeight:1.5,marginTop:4}}>{a.objetivo}</div>}
         </div>)}
       </div>
     </section>}
@@ -17324,12 +17342,12 @@ function ReportePacienteFamiliaImprimible({paciente}) {
       <div style={{display:"grid",gap:8}}>
         {data.areas.map(a=><div key={a.id} style={{padding:"10px 12px",border:"1px solid #eceef3",borderRadius:10}}>
           <div style={{display:"flex",justifyContent:"space-between",gap:10,alignItems:"center",flexWrap:"wrap"}}>
-            <div style={{display:"inline-flex",alignItems:"center",gap:7,fontWeight:800,fontSize:".78rem"}}>
+            <div style={{display:"inline-flex",alignItems:"center",gap:7,fontWeight:800,fontSize:"max(.78rem, var(--nf-readable-size, 0px))"}}>
               <NFLineIcon name={DOMINIOS_ADULTO[a.id]?.icon || "default"} size={17}/>{a.label}
             </div>
-            <div style={{fontSize:".68rem",fontWeight:800,color:"#475467"}}>{a.actionText}</div>
+            <div style={{fontSize:"max(.68rem, var(--nf-readable-size, 0px))",fontWeight:800,color:"#475467"}}>{a.actionText}</div>
           </div>
-          <p style={{fontSize:".69rem",lineHeight:1.5,color:"#667085",margin:"5px 0 0"}}>
+          <p style={{fontSize:"max(.69rem, var(--nf-readable-size, 0px))",lineHeight:1.5,color:"#667085",margin:"5px 0 0"}}>
             {a.action==="progress"?"Las sesiones recientes permiten considerar tareas un poco más exigentes, de forma gradual."
               :a.action==="maintain"?"El trabajo reciente sugiere seguir practicando y consolidando el nivel actual."
               :a.action==="adjust_strategy"?"Puede ser útil cambiar apoyos, estrategia o cantidad de dificultad antes de aumentar el reto."
@@ -17342,12 +17360,12 @@ function ReportePacienteFamiliaImprimible({paciente}) {
 
     <section style={{marginBottom:22}}>
       <h3 style={{fontSize:"1rem",marginBottom:8}}>Qué sigue</h3>
-      <p style={{fontSize:".74rem",color:"#475467",lineHeight:1.6,margin:0}}>
+      <p style={{fontSize:"max(.74rem, var(--nf-readable-size, 0px))",color:"#475467",lineHeight:1.6,margin:0}}>
         El profesional continuará revisando qué actividades conviene mantener, cuáles pueden aumentar gradualmente de dificultad y en cuáles es mejor cambiar la estrategia o realizar una nueva valoración. Las decisiones se toman con los resultados de NeuroFlex junto con la observación clínica y el funcionamiento cotidiano.
       </p>
     </section>
 
-    <div style={{padding:12,borderRadius:10,background:"#f7f8fb",border:"1px solid #e6e8ef",fontSize:".7rem",color:"#667085",lineHeight:1.55}}>
+    <div style={{padding:12,borderRadius:10,background:"#f7f8fb",border:"1px solid #e6e8ef",fontSize:"max(.7rem, var(--nf-readable-size, 0px))",color:"#667085",lineHeight:1.55}}>
       Este documento está pensado como material informativo para acompañar la explicación profesional. Los resultados de NeuroFlex no son puntuaciones normativas y los cambios observados en la plataforma no demuestran por sí solos cambios equivalentes en la vida diaria.
     </div>
   </div>;
@@ -17427,7 +17445,7 @@ function ReporteEvolucionImprimible({ paciente }) {
       {!baselineEval ? (
         <section style={{marginBottom:22}}>
           <h3 style={{fontSize:"1rem",marginBottom:8}}>Evaluación cognitiva</h3>
-          <p style={{color:"#667085",fontSize:".76rem"}}>No se registra una evaluación válida activa para generar este informe.</p>
+          <p style={{color:"#667085",fontSize:"max(.76rem, var(--nf-readable-size, 0px))"}}>No se registra una evaluación válida activa para generar este informe.</p>
         </section>
       ) : (
         <>
@@ -17442,7 +17460,7 @@ function ReporteEvolucionImprimible({ paciente }) {
 
           <section style={{marginBottom:22}}>
             <h3 style={{fontSize:"1rem",marginBottom:7}}>2. Perfil cognitivo</h3>
-            <p style={{fontSize:".72rem",color:"#667085",lineHeight:1.5,margin:"0 0 11px"}}>
+            <p style={{fontSize:"max(.72rem, var(--nf-readable-size, 0px))",color:"#667085",lineHeight:1.5,margin:"0 0 11px"}}>
               Los índices son descriptivos del desempeño dentro de NeuroFlex. No corresponden a puntuaciones normativas.
             </p>
             <div className="nf-assessment-domain-grid">
@@ -17473,7 +17491,7 @@ function ReporteEvolucionImprimible({ paciente }) {
 
           {!!interpreted.length && <section style={{marginBottom:22}}>
             <h3 style={{fontSize:"1rem",marginBottom:7}}>3. Interpretación descriptiva por áreas</h3>
-            <p style={{fontSize:".72rem",color:"#667085",lineHeight:1.5,margin:"0 0 11px"}}>
+            <p style={{fontSize:"max(.72rem, var(--nf-readable-size, 0px))",color:"#667085",lineHeight:1.5,margin:"0 0 11px"}}>
               Esta lectura describe el patrón observado en la evaluación y los procesos explorados. Las categorías expresan diferencias relativas dentro de las tareas administradas.
             </p>
             <div className="nf-assessment-interpretation-list">
@@ -17516,7 +17534,7 @@ function ReporteEvolucionImprimible({ paciente }) {
 
           <section style={{marginBottom:22}}>
             <h3 style={{fontSize:"1rem",marginBottom:8}}>5. Orientación para la intervención</h3>
-            <p style={{fontSize:".72rem",color:"#667085",lineHeight:1.55,margin:"0 0 10px"}}>
+            <p style={{fontSize:"max(.72rem, var(--nf-readable-size, 0px))",color:"#667085",lineHeight:1.55,margin:"0 0 10px"}}>
               A partir del perfil obtenido, las siguientes áreas pueden considerarse al formular o revisar los objetivos de intervención. La selección final corresponde al profesional.
             </p>
             {[...opportunities,...followUp].length ? <div className="nf-assessment-recommendations">
@@ -17524,7 +17542,7 @@ function ReporteEvolucionImprimible({ paciente }) {
                 <span><NFLineIcon name={dom?.icon || "treatmentPlan"} size={17}/></span>
                 <div><strong>{dom?.label || h.id}</strong><p>{interpretation.observation}</p></div>
               </div>)}
-            </div> : <p style={{fontSize:".74rem",color:"#667085"}}>La evaluación no genera por sí sola una indicación terapéutica automática. Integrar los resultados con el motivo de consulta y la valoración clínica.</p>}
+            </div> : <p style={{fontSize:"max(.74rem, var(--nf-readable-size, 0px))",color:"#667085"}}>La evaluación no genera por sí sola una indicación terapéutica automática. Integrar los resultados con el motivo de consulta y la valoración clínica.</p>}
           </section>
 
           <section style={{marginBottom:22}}>
@@ -17575,7 +17593,7 @@ function ReporteIntervencionEvolucionImprimible({ paciente }) {
 
     {!sesiones.length ? <section style={{marginBottom:22}}>
       <h3 style={{fontSize:"1rem",marginBottom:8}}>Intervención</h3>
-      <p style={{fontSize:".74rem",color:"#667085"}}>No se registran sesiones de intervención para generar un análisis evolutivo.</p>
+      <p style={{fontSize:"max(.74rem, var(--nf-readable-size, 0px))",color:"#667085"}}>No se registran sesiones de intervención para generar un análisis evolutivo.</p>
     </section> : <>
       <section style={{marginBottom:22}}>
         <h3 style={{fontSize:"1rem",marginBottom:8}}>1. Síntesis del proceso</h3>
@@ -17596,7 +17614,7 @@ function ReporteIntervencionEvolucionImprimible({ paciente }) {
 
       <section style={{marginBottom:22}}>
         <h3 style={{fontSize:"1rem",marginBottom:8}}>2. Objetivos y áreas trabajadas</h3>
-        {!active.length ? <p style={{fontSize:".72rem",color:"#667085"}}>No se registran objetivos activos en el plan de intervención.</p> :
+        {!active.length ? <p style={{fontSize:"max(.72rem, var(--nf-readable-size, 0px))",color:"#667085"}}>No se registran objetivos activos en el plan de intervención.</p> :
         <div className="nf-intervention-report-objectives">
           {active.map(a=>{
             const dom=DOMINIOS_ADULTO[a.id];
@@ -17615,10 +17633,10 @@ function ReporteIntervencionEvolucionImprimible({ paciente }) {
 
       <section style={{marginBottom:22}}>
         <h3 style={{fontSize:"1rem",marginBottom:7}}>3. Evolución por área de intervención</h3>
-        <p style={{fontSize:".7rem",color:"#667085",lineHeight:1.5,margin:"0 0 10px"}}>
+        <p style={{fontSize:"max(.7rem, var(--nf-readable-size, 0px))",color:"#667085",lineHeight:1.5,margin:"0 0 10px"}}>
           Se integran desempeño, dificultad administrada, autonomía y apoyos. Una variación porcentual aislada no se interpreta como mejoría o deterioro cognitivo.
         </p>
-        {!followRows.length ? <p style={{fontSize:".72rem",color:"#667085"}}>Todavía no hay información longitudinal suficiente por área.</p> :
+        {!followRows.length ? <p style={{fontSize:"max(.72rem, var(--nf-readable-size, 0px))",color:"#667085"}}>Todavía no hay información longitudinal suficiente por área.</p> :
         <div className="nf-intervention-follow-grid">
           {followRows.map(row=>{
             const dom=DOMINIOS_ADULTO[row.domainId];
@@ -17643,7 +17661,7 @@ function ReporteIntervencionEvolucionImprimible({ paciente }) {
 
       {!!processRows.length&&<section style={{marginBottom:22}}>
         <h3 style={{fontSize:"1rem",marginBottom:7}}>4. Procesos entrenados</h3>
-        <p style={{fontSize:".7rem",color:"#667085",lineHeight:1.5,margin:"0 0 10px"}}>
+        <p style={{fontSize:"max(.7rem, var(--nf-readable-size, 0px))",color:"#667085",lineHeight:1.5,margin:"0 0 10px"}}>
           Se incluyen únicamente procesos con métricas registradas durante las sesiones.
         </p>
         <div className="nf-intervention-process-grid">
@@ -17716,7 +17734,7 @@ function ReporteSesionImprimible({ paciente, sesion }) {
         ].map(([label, value]) => (
           <div key={label} style={{ padding: 10, border: "1px solid #eceef3", borderRadius: 8, textAlign: "center" }}>
             <div style={{ fontWeight: 900 }}>{value}</div>
-            <div style={{ fontSize: ".66rem", color: "#667085" }}>{label}</div>
+            <div style={{ fontSize: "max(.66rem, var(--nf-readable-size, 0px))", color: "#667085" }}>{label}</div>
           </div>
         ))}
       </div>
@@ -17725,16 +17743,16 @@ function ReporteSesionImprimible({ paciente, sesion }) {
       {(sesion.results || []).map((r, i) => (
         <div key={i} style={{ padding: "8px 0", borderBottom: "1px solid #eceef3" }}>
           <div style={{ display: "flex", justifyContent: "space-between", gap: 10 }}>
-            <strong style={{ fontSize: ".78rem" }}><NFLineIcon name={DOMINIOS_ADULTO[r.domId]?.icon || "default"} size={17}/> {r.nombre}</strong>
-            <span style={{ fontSize: ".75rem" }}>{typeof r.pct === "number" ? `${r.pct}%` : "Valoración profesional"}</span>
+            <strong style={{ fontSize: "max(.78rem, var(--nf-readable-size, 0px))" }}><NFLineIcon name={DOMINIOS_ADULTO[r.domId]?.icon || "default"} size={17}/> {r.nombre}</strong>
+            <span style={{ fontSize: "max(.75rem, var(--nf-readable-size, 0px))" }}>{typeof r.pct === "number" ? `${r.pct}%` : "Valoración profesional"}</span>
           </div>
-          <div style={{ color: "#667085", fontSize: ".7rem", marginTop: 2 }}>
+          <div style={{ color: "#667085", fontSize: "max(.7rem, var(--nf-readable-size, 0px))", marginTop: 2 }}>
             Nivel {r.adaptiveLevel ?? "—"}/5 · Apoyo: {supportLabel(getTrackedSupportLevel(r))}
             {typeof r.seconds === "number" ? ` · ${fmt(r.seconds)}` : ""}
             {r.professionalOverride ? " · Ajuste profesional" : ""}
           </div>
           {r.specificMetrics && Object.keys(r.specificMetrics).length > 0 && (
-            <div style={{ color:"#667085",fontSize:".68rem",marginTop:3 }}>
+            <div style={{ color:"#667085",fontSize:"max(.68rem, var(--nf-readable-size, 0px))",marginTop:3 }}>
               Métricas específicas: {Object.entries(r.specificMetrics)
                 .filter(([k]) => !["adaptiveLevel","supportLevel","totalSeconds"].includes(k))
                 .map(([k,v]) => `${specificMetricLabel(k)}: ${formatSpecificMetric(k,v)}`)
@@ -17742,7 +17760,7 @@ function ReporteSesionImprimible({ paciente, sesion }) {
             </div>
           )}
           {r.metacognition && (
-            <div style={{ color:"#667085",fontSize:".68rem",marginTop:3 }}>
+            <div style={{ color:"#667085",fontSize:"max(.68rem, var(--nf-readable-size, 0px))",marginTop:3 }}>
               Estrategia percibida: {r.metacognition.strategy || "—"}
               {typeof r.metacognition.perceivedDifficulty === "number" ? ` · Dificultad percibida: ${["","Fácil","Adecuada","Difícil"][r.metacognition.perceivedDifficulty]}` : ""}
               {r.metacognition.changedStrategy === true ? " · Cambió de estrategia" : ""}
@@ -17759,7 +17777,7 @@ function ReporteSesionImprimible({ paciente, sesion }) {
       {sesion.nota && (
         <div style={{ marginTop: 18 }}>
           <h3 style={{ fontSize: "1rem", marginBottom: 8 }}>Nota clínica</h3>
-          <div style={{ padding: 12, background: "#f7f8fb", borderRadius: 8, fontSize: ".76rem", lineHeight: 1.55 }}>{sesion.nota}</div>
+          <div style={{ padding: 12, background: "#f7f8fb", borderRadius: 8, fontSize: "max(.76rem, var(--nf-readable-size, 0px))", lineHeight: 1.55 }}>{sesion.nota}</div>
         </div>
       )}
 
@@ -17951,7 +17969,7 @@ function DashboardPaciente({ user }) {
     <Card style={{ padding: 18, minHeight: 108 }}>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 12 }}>
         <div>
-          <p style={{ color: COLORS.textMuted, fontSize: ".78rem", margin: "0 0 10px", fontWeight: 600 }}>{label}</p>
+          <p style={{ color: COLORS.textMuted, fontSize: "max(.78rem, var(--nf-readable-size, 0px))", margin: "0 0 10px", fontWeight: 600 }}>{label}</p>
           <p style={{ color: COLORS.textPrimary, fontSize: "1.55rem", fontWeight: 700, margin: 0 }}>{value}</p>
         </div>
         <div style={{ width: 42, height: 42, borderRadius: 12, background: accent + "12", color: accent, display: "flex", alignItems: "center", justifyContent: "center" }}>
@@ -17984,13 +18002,13 @@ function DashboardPaciente({ user }) {
           <Card style={{ padding: 24 }}>
             <div style={{ display: "flex", justifyContent: "space-between", gap: 18, alignItems: "flex-start", marginBottom: 20 }}>
               <div>
-                <p style={{ color: COLORS.primary, fontWeight: 700, fontSize: ".82rem", margin: "0 0 6px" }}>ÚLTIMA SESIÓN</p>
+                <p style={{ color: COLORS.primary, fontWeight: 700, fontSize: "max(.82rem, var(--nf-readable-size, 0px))", margin: "0 0 6px" }}>ÚLTIMA SESIÓN</p>
                 <h3 style={{ color: COLORS.textPrimary, margin: "0 0 4px", fontSize: "1.15rem" }}>Sesión {ultimaSesion.numero}</h3>
-                <p style={{ color: COLORS.textMuted, fontSize: ".82rem", margin: 0 }}>{new Date(ultimaSesion.date).toLocaleDateString("es", { weekday: "long", day: "numeric", month: "long" })}</p>
+                <p style={{ color: COLORS.textMuted, fontSize: "max(.82rem, var(--nf-readable-size, 0px))", margin: 0 }}>{new Date(ultimaSesion.date).toLocaleDateString("es", { weekday: "long", day: "numeric", month: "long" })}</p>
               </div>
               <div style={{ textAlign: "right" }}>
                 <p style={{ fontSize: "1.7rem", fontWeight: 700, color: COLORS.primary, margin: 0 }}>{typeof getSessionMetric(ultimaSesion, "taskIndicator") === "number" ? `${getSessionMetric(ultimaSesion, "taskIndicator")}%` : "Revisión"}</p>
-                <p style={{ color: COLORS.textMuted, fontSize: ".75rem", margin: 0 }}>{fmt(ultimaSesion.secs || 0)}</p>
+                <p style={{ color: COLORS.textMuted, fontSize: "max(.75rem, var(--nf-readable-size, 0px))", margin: 0 }}>{fmt(ultimaSesion.secs || 0)}</p>
               </div>
             </div>
             <div style={{ display: "grid", gap: 12 }}>
@@ -17999,16 +18017,16 @@ function DashboardPaciente({ user }) {
                 const pct = typeof d.pct === "number" ? d.pct : (d.total > 0 ? Math.round((d.correct / d.total) * 100) : null);
                 return <div key={id}>
                   <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 5, gap: 12 }}>
-                    <span style={{ fontSize: ".82rem", color: COLORS.textSecond }}>{dom?.label || id}</span>
-                    <span style={{ fontSize: ".78rem", fontWeight: 650, color: pct !== null ? COLORS.primary : COLORS.textMuted }}>{pct !== null ? `${pct}%` : "Revisión clínica"}</span>
+                    <span style={{ fontSize: "max(.82rem, var(--nf-readable-size, 0px))", color: COLORS.textSecond }}>{dom?.label || id}</span>
+                    <span style={{ fontSize: "max(.78rem, var(--nf-readable-size, 0px))", fontWeight: 650, color: pct !== null ? COLORS.primary : COLORS.textMuted }}>{pct !== null ? `${pct}%` : "Revisión clínica"}</span>
                   </div>
                   {pct !== null && <ProgressBar value={pct} color={COLORS.primary} height={6} />}
                 </div>;
               })}
             </div>
             {ultimaSesion.nota && <div style={{ marginTop: 18, padding: "13px 15px", background: COLORS.primarySoft, borderRadius: 12 }}>
-              <p style={{ fontSize: ".72rem", color: COLORS.primary, fontWeight: 700, margin: "0 0 5px" }}>Nota de tu profesional</p>
-              <p style={{ margin: 0, fontSize: ".86rem", color: COLORS.textSecond, lineHeight: 1.6 }}>{ultimaSesion.nota}</p>
+              <p style={{ fontSize: "max(.72rem, var(--nf-readable-size, 0px))", color: COLORS.primary, fontWeight: 700, margin: "0 0 5px" }}>Nota de tu profesional</p>
+              <p style={{ margin: 0, fontSize: "max(.86rem, var(--nf-readable-size, 0px))", color: COLORS.textSecond, lineHeight: 1.6 }}>{ultimaSesion.nota}</p>
             </div>}
           </Card>
 
@@ -18016,11 +18034,11 @@ function DashboardPaciente({ user }) {
             <p style={{ fontWeight: 700, color: COLORS.textPrimary, margin: "0 0 18px" }}>Resumen de progreso</p>
             <div style={{ width: 126, height: 126, borderRadius: "50%", margin: "0 auto 18px", display: "grid", placeItems: "center", background: `conic-gradient(${COLORS.primary} ${Math.max(0,promedioGlobal || 0) * 3.6}deg, ${COLORS.bgDark} 0)` }}>
               <div style={{ width: 100, height: 100, borderRadius: "50%", background: COLORS.white, display: "grid", placeItems: "center", textAlign: "center" }}>
-                <div><div style={{ color: COLORS.primary, fontSize: "1.6rem", fontWeight: 700 }}>{promedioGlobal !== null ? `${promedioGlobal}%` : "—"}</div><div style={{ color: COLORS.textMuted, fontSize: ".7rem" }}>progreso general</div></div>
+                <div><div style={{ color: COLORS.primary, fontSize: "1.6rem", fontWeight: 700 }}>{promedioGlobal !== null ? `${promedioGlobal}%` : "—"}</div><div style={{ color: COLORS.textMuted, fontSize: "max(.7rem, var(--nf-readable-size, 0px))" }}>progreso general</div></div>
               </div>
             </div>
             {sesionesCuantificables.length > 1 && <div>
-              <p style={{ fontSize: ".78rem", color: COLORS.textMuted, marginBottom: 10 }}>Evolución reciente</p>
+              <p style={{ fontSize: "max(.78rem, var(--nf-readable-size, 0px))", color: COLORS.textMuted, marginBottom: 10 }}>Evolución reciente</p>
               <svg width="100%" height="78" viewBox={`0 0 ${Math.max(100, sesionesCuantificables.length * 44)} 70`} preserveAspectRatio="none">
                 <polyline points={sesionesCuantificables.map((s, i) => `${i * 44 + 20},${66 - getSessionMetric(s, "taskIndicator") * .55}`).join(" ")} fill="none" stroke={COLORS.primary} strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
                 {sesionesCuantificables.map((s, i) => <circle key={i} cx={i * 44 + 20} cy={66 - getSessionMetric(s, "taskIndicator") * .55} r="3.5" fill={COLORS.white} stroke={COLORS.primary} strokeWidth="2" />)}
@@ -18032,7 +18050,7 @@ function DashboardPaciente({ user }) {
         <Card style={{ textAlign: "center", padding: 42 }}>
           <div style={{ width: 62, height: 62, margin: "0 auto 16px", borderRadius: "50%", background: COLORS.primarySoft, color: COLORS.primary, display: "flex", alignItems: "center", justifyContent: "center" }}><NFIcon name="calendar" size={30} /></div>
           <h3 style={{ margin: "0 0 8px", color: COLORS.textPrimary }}>Aún no tienes sesiones registradas</h3>
-          <p style={{ color: COLORS.textMuted, fontSize: ".9rem", margin: 0 }}>Cuando completes tu primera sesión, aquí podrás consultar tu progreso.</p>
+          <p style={{ color: COLORS.textMuted, fontSize: "max(.9rem, var(--nf-readable-size, 0px))", margin: 0 }}>Cuando completes tu primera sesión, aquí podrás consultar tu progreso.</p>
         </Card>
       )}
     </div>
@@ -19390,22 +19408,22 @@ function LongitudinalDecisionControl({ paciente, row, onSaveDecision }) {
   };
 
   return <div style={{marginTop:10,padding:10,borderRadius:10,border:`1px solid ${COLORS.border}`,background:COLORS.bg}}>
-    <div style={{fontSize:".68rem",fontWeight:800,marginBottom:6}}>Decisión profesional</div>
+    <div style={{fontSize:"max(.68rem, var(--nf-readable-size, 0px))",fontWeight:800,marginBottom:6}}>Decisión profesional</div>
     <div style={{display:"grid",gridTemplateColumns:"minmax(200px,1fr) minmax(220px,1.6fr)",gap:8}}>
       <NFDropdown label="Decisión clínica" value={decision} onChange={e=>{setDecision(e.target.value);setSaved(false);}}>
         {NF_LONGITUDINAL_DECISION_OPTIONS.map(o=><option key={o.id} value={o.id}>{o.label}</option>)}
       </NFDropdown>
       <input value={note} onChange={e=>{setNote(e.target.value);setSaved(false);}}
         placeholder="Nota clínica opcional sobre la decisión"
-        style={{padding:"9px 10px",borderRadius:9,border:`1px solid ${COLORS.border}`,background:COLORS.white,fontFamily:"inherit",fontSize:".72rem"}}/>
+        style={{padding:"9px 10px",borderRadius:9,border:`1px solid ${COLORS.border}`,background:COLORS.white,fontFamily:"inherit",fontSize:"max(.72rem, var(--nf-readable-size, 0px))"}}/>
     </div>
     <div style={{display:"flex",justifyContent:"space-between",gap:8,alignItems:"center",marginTop:8,flexWrap:"wrap"}}>
-      <span style={{fontSize:".65rem",color:COLORS.textMuted}}>
+      <span style={{fontSize:"max(.65rem, var(--nf-readable-size, 0px))",color:COLORS.textMuted}}>
         La sugerencia de NeuroFlex no se aplica hasta que el profesional registre su decisión.
       </span>
-      <BtnSecondary onClick={save} style={{padding:"7px 11px",fontSize:".7rem"}}>{saved?"Decisión guardada":"Guardar decisión"}</BtnSecondary>
+      <BtnSecondary onClick={save} style={{padding:"7px 11px",fontSize:"max(.7rem, var(--nf-readable-size, 0px))"}}>{saved?"Decisión guardada":"Guardar decisión"}</BtnSecondary>
     </div>
-    {latest&&<div style={{fontSize:".64rem",color:COLORS.textMuted,marginTop:6}}>
+    {latest&&<div style={{fontSize:"max(.64rem, var(--nf-readable-size, 0px))",color:COLORS.textMuted,marginTop:6}}>
       Último registro: {latest.recordedAt?new Date(latest.recordedAt).toLocaleString("es"):"—"}.
     </div>}
   </div>;
@@ -19418,9 +19436,9 @@ function LongitudinalClinicalDomainPanel({ paciente, onSaveDecision }) {
   return <Card className="nf-v2-longitudinal-domain-panel" style={{marginBottom:18}}>
     <div style={{display:"flex",justifyContent:"space-between",gap:12,alignItems:"flex-start",flexWrap:"wrap",marginBottom:12}}>
       <div>
-        <div style={{fontSize:".68rem",fontWeight:800,color:COLORS.primary,letterSpacing:".05em"}}>Seguimiento clínico</div>
+        <div style={{fontSize:"max(.68rem, var(--nf-readable-size, 0px))",fontWeight:800,color:COLORS.primary,letterSpacing:".05em"}}>Seguimiento clínico</div>
         <h3 style={{margin:"4px 0 4px"}}>Panel longitudinal por área</h3>
-        <p style={{fontSize:".72rem",color:COLORS.textMuted,lineHeight:1.55,margin:0,maxWidth:650}}>
+        <p style={{fontSize:"max(.72rem, var(--nf-readable-size, 0px))",color:COLORS.textMuted,lineHeight:1.55,margin:0,maxWidth:650}}>
           Integra la línea base, las sesiones de intervención y la reevaluación selectiva vinculada. Describe el curso dentro de NeuroFlex y mantiene la decisión final en manos del profesional.
         </p>
       </div>
@@ -19434,7 +19452,7 @@ function LongitudinalClinicalDomainPanel({ paciente, onSaveDecision }) {
         const session=row.session || {};
         return <details key={row.trainingDomainId} style={{border:`1px solid ${COLORS.border}`,borderRadius:12,padding:"11px 13px",background:COLORS.white}}>
           <summary style={{cursor:"pointer",listStyle:"none",display:"flex",justifyContent:"space-between",gap:10,alignItems:"center",flexWrap:"wrap"}}>
-            <span style={{display:"inline-flex",alignItems:"center",gap:8,fontSize:".82rem",fontWeight:800}}>
+            <span style={{display:"inline-flex",alignItems:"center",gap:8,fontSize:"max(.82rem, var(--nf-readable-size, 0px))",fontWeight:800}}>
               <NFLineIcon name={row.icon} size={18}/>{row.label}
             </span>
             <span style={{display:"flex",gap:6,flexWrap:"wrap"}}>
@@ -19446,51 +19464,51 @@ function LongitudinalClinicalDomainPanel({ paciente, onSaveDecision }) {
           <div style={{paddingTop:10,marginTop:10,borderTop:`1px solid ${COLORS.border}`}}>
             <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(135px,1fr))",gap:8,marginBottom:10}}>
               <div style={{padding:9,borderRadius:9,background:COLORS.bg}}>
-                <div style={{fontSize:".63rem",color:COLORS.textMuted}}>Sesiones del área</div>
+                <div style={{fontSize:"max(.63rem, var(--nf-readable-size, 0px))",color:COLORS.textMuted}}>Sesiones del área</div>
                 <div style={{fontWeight:800,marginTop:2}}>{session.sessions ?? 0}</div>
               </div>
               <div style={{padding:9,borderRadius:9,background:COLORS.bg}}>
-                <div style={{fontSize:".63rem",color:COLORS.textMuted}}>Último indicador</div>
+                <div style={{fontSize:"max(.63rem, var(--nf-readable-size, 0px))",color:COLORS.textMuted}}>Último indicador</div>
                 <div style={{fontWeight:800,marginTop:2}}>{session.lastPct!==null&&session.lastPct!==undefined?`${session.lastPct}%`:"—"}</div>
               </div>
               <div style={{padding:9,borderRadius:9,background:COLORS.bg}}>
-                <div style={{fontSize:".63rem",color:COLORS.textMuted}}>Autonomía reciente</div>
+                <div style={{fontSize:"max(.63rem, var(--nf-readable-size, 0px))",color:COLORS.textMuted}}>Autonomía reciente</div>
                 <div style={{fontWeight:800,marginTop:2}}>{session.lastAutonomy!==null&&session.lastAutonomy!==undefined?`${session.lastAutonomy}%`:"—"}</div>
               </div>
               <div style={{padding:9,borderRadius:9,background:COLORS.bg}}>
-                <div style={{fontSize:".63rem",color:COLORS.textMuted}}>Nivel reciente</div>
+                <div style={{fontSize:"max(.63rem, var(--nf-readable-size, 0px))",color:COLORS.textMuted}}>Nivel reciente</div>
                 <div style={{fontWeight:800,marginTop:2}}>{session.lastLevel!==null&&session.lastLevel!==undefined?`${session.lastLevel}/5`:"—"}</div>
               </div>
             </div>
 
             {row.baselineDomains.length>0 && <div style={{marginBottom:9}}>
-              <div style={{fontSize:".68rem",fontWeight:800,marginBottom:4}}>Referencia de línea base</div>
-              {row.baselineDomains.map(d=><div key={d.domainId} style={{fontSize:".69rem",color:COLORS.textSecond,lineHeight:1.5}}>
+              <div style={{fontSize:"max(.68rem, var(--nf-readable-size, 0px))",fontWeight:800,marginBottom:4}}>Referencia de línea base</div>
+              {row.baselineDomains.map(d=><div key={d.domainId} style={{fontSize:"max(.69rem, var(--nf-readable-size, 0px))",color:COLORS.textSecond,lineHeight:1.5}}>
                 {d.label}: {d.descriptiveIndex!==null?`índice descriptivo ${d.descriptiveIndex}`:"sin índice cuantificable"}.
               </div>)}
             </div>}
 
-            <div style={{fontSize:".69rem",color:COLORS.textSecond,lineHeight:1.55,marginBottom:7}}>
+            <div style={{fontSize:"max(.69rem, var(--nf-readable-size, 0px))",color:COLORS.textSecond,lineHeight:1.55,marginBottom:7}}>
               <strong>Correspondencia evaluativa:</strong>{" "}
               {row.mapping.safe && row.mapping.assessmentDomainIds.length
                 ? row.mapping.assessmentDomainIds.map(id=>ASSESSMENT_DOMAINS_V2[id]?.label || id).join(", ")
                 : "requiere revisión profesional antes de vincular una reevaluación."}
             </div>
 
-            {row.latestSelective&&<div style={{fontSize:".69rem",color:COLORS.textSecond,lineHeight:1.55,marginBottom:7}}>
+            {row.latestSelective&&<div style={{fontSize:"max(.69rem, var(--nf-readable-size, 0px))",color:COLORS.textSecond,lineHeight:1.55,marginBottom:7}}>
               <strong>Última reevaluación comparable:</strong> {change.label}
               {nfFinite(row.latestSelective.meanTaskDelta)?` · diferencia descriptiva ${row.latestSelective.meanTaskDelta>0?"+":""}${row.latestSelective.meanTaskDelta} pts`:""}
               {row.latestSelective.date?` · ${new Date(row.latestSelective.date).toLocaleDateString("es")}`:""}.
             </div>}
 
             {row.follow?.reasons?.length>0&&<div style={{marginTop:8}}>
-              <div style={{fontSize:".68rem",fontWeight:800,marginBottom:4}}>Lectura para revisión profesional</div>
-              {row.follow.reasons.slice(0,3).map((reason,i)=><div key={i} style={{fontSize:".68rem",color:COLORS.textMuted,lineHeight:1.48,marginTop:2}}>• {reason}</div>)}
+              <div style={{fontSize:"max(.68rem, var(--nf-readable-size, 0px))",fontWeight:800,marginBottom:4}}>Lectura para revisión profesional</div>
+              {row.follow.reasons.slice(0,3).map((reason,i)=><div key={i} style={{fontSize:"max(.68rem, var(--nf-readable-size, 0px))",color:COLORS.textMuted,lineHeight:1.48,marginTop:2}}>• {reason}</div>)}
             </div>}
 
             <LongitudinalDecisionControl paciente={paciente} row={row} onSaveDecision={onSaveDecision}/>
 
-            <div style={{marginTop:9,padding:8,borderRadius:8,background:COLORS.primary+"07",fontSize:".66rem",color:COLORS.textMuted,lineHeight:1.45}}>
+            <div style={{marginTop:9,padding:8,borderRadius:8,background:COLORS.primary+"07",fontSize:"max(.66rem, var(--nf-readable-size, 0px))",color:COLORS.textMuted,lineHeight:1.45}}>
               No modifica automáticamente objetivos, dificultad ni frecuencia. Los cambios entre sesiones y reevaluaciones son descriptivos dentro de NeuroFlex.
             </div>
           </div>
@@ -20867,7 +20885,7 @@ function ReporteSesion({ sesion, paciente, onVolver }) {
       <Card style={{ marginBottom: 20, background: `linear-gradient(135deg, ${COLORS.primary}, ${COLORS.accent})`, color: COLORS.white, padding: "28px 24px" }}>
         <div className="nf-eval-complete-mark" style={{margin:"0 0 10px"}}><NFIcon name="check" size={24}/></div>
         <h2 style={{ fontWeight: 800, marginBottom: 4 }}>Sesión {sesion.numero} · {paciente.nombre}</h2>
-        <p style={{ opacity: .85, fontSize: ".88rem" }}>{new Date(sesion.date).toLocaleDateString("es", { weekday: "long", year: "numeric", month: "long", day: "numeric" })}</p>
+        <p style={{ opacity: .85, fontSize: "max(.88rem, var(--nf-readable-size, 0px))" }}>{new Date(sesion.date).toLocaleDateString("es", { weekday: "long", year: "numeric", month: "long", day: "numeric" })}</p>
       </Card>
 
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(145px, 1fr))", gap: 12, marginBottom: 20 }}>
@@ -20881,7 +20899,7 @@ function ReporteSesion({ sesion, paciente, onVolver }) {
         ].map((s, i) => (
           <Card key={i} style={{ textAlign: "center", padding: 14 }}>
             <div style={{ fontSize: "1.35rem", fontWeight: 900, color: s.color }}>{s.value}</div>
-            <div style={{ fontSize: ".69rem", color: COLORS.textMuted, marginTop: 4 }}>{s.label}</div>
+            <div style={{ fontSize: "max(.69rem, var(--nf-readable-size, 0px))", color: COLORS.textMuted, marginTop: 4 }}>{s.label}</div>
           </Card>
         ))}
       </div>
@@ -20896,13 +20914,13 @@ function ReporteSesion({ sesion, paciente, onVolver }) {
           return (
             <div key={id} style={{ marginBottom: 16, paddingBottom: 12, borderBottom: `1px solid ${COLORS.border}` }}>
               <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 5 }}>
-                <span style={{ fontSize: ".85rem", fontWeight: 600 }}><span style={{display:"inline-flex",alignItems:"center",gap:7}}><NFLineIcon name={dom?.icon || "default"} size={17}/>{dom?.label}</span></span>
+                <span style={{ fontSize: "max(.85rem, var(--nf-readable-size, 0px))", fontWeight: 600 }}><span style={{display:"inline-flex",alignItems:"center",gap:7}}><NFLineIcon name={dom?.icon || "default"} size={17}/>{dom?.label}</span></span>
                 {pct !== null
                   ? <span style={{ fontWeight: 700, color: gradeColor(pct) }}>{pct}%</span>
-                  : <span style={{ color: COLORS.accent, fontSize: ".75rem", fontWeight: 600 }}>Valoración profesional</span>}
+                  : <span style={{ color: COLORS.accent, fontSize: "max(.75rem, var(--nf-readable-size, 0px))", fontWeight: 600 }}>Valoración profesional</span>}
               </div>
               {pct !== null && <ProgressBar value={pct} color={gradeColor(pct)} height={7} />}
-              <div style={{ display: "flex", gap: 12, flexWrap: "wrap", marginTop: 6, fontSize: ".69rem", color: COLORS.textMuted }}>
+              <div style={{ display: "flex", gap: 12, flexWrap: "wrap", marginTop: 6, fontSize: "max(.69rem, var(--nf-readable-size, 0px))", color: COLORS.textMuted }}>
                 {d.averageAdaptiveLevel !== undefined && d.averageAdaptiveLevel !== null && <span>Nivel: {d.averageAdaptiveLevel}/5</span>}
                 {d.autonomyRate !== undefined && d.autonomyRate !== null && <span>Autonomía: {d.autonomyRate}%</span>}
                 {d.averageSeconds !== undefined && d.averageSeconds !== null && <span>Tiempo medio: {fmt(d.averageSeconds)}</span>}
@@ -20920,22 +20938,22 @@ function ReporteSesion({ sesion, paciente, onVolver }) {
           return (
             <div key={i} style={{ display: "flex", justifyContent: "space-between", gap: 12, alignItems: "center", padding: "10px 0", borderBottom: `1px solid ${COLORS.border}` }}>
               <div>
-                <p style={{ margin: 0, fontWeight: 600, fontSize: ".85rem" }}><NFLineIcon name={dom?.icon || "default"} size={17}/> {r.nombre}</p>
-                <p style={{ margin: "2px 0 0", fontSize: ".7rem", color: COLORS.textMuted }}>
+                <p style={{ margin: 0, fontWeight: 600, fontSize: "max(.85rem, var(--nf-readable-size, 0px))" }}><NFLineIcon name={dom?.icon || "default"} size={17}/> {r.nombre}</p>
+                <p style={{ margin: "2px 0 0", fontSize: "max(.7rem, var(--nf-readable-size, 0px))", color: COLORS.textMuted }}>
                   {typeof r.pct === "number" ? `${r.correct}/${r.total} correctos` : "Respuesta para valoración profesional"}
                   {typeof r.adaptiveLevel === "number" ? ` · Nivel ${r.adaptiveLevel}/5` : ""}
                   {typeof r.seconds === "number" ? ` · ${fmt(r.seconds)}` : ""}
                   {r.preparationMode && r.preparationMode !== "comprobacion" ? ` · Preparación: ${r.preparationMode}` : ""}
                 </p>
-                <p style={{ margin: "2px 0 0", fontSize: ".68rem", color: getTrackedSupportLevel(r) === null ? COLORS.textMuted : getTrackedSupportLevel(r) > 0 ? COLORS.accent : COLORS.success }}>
+                <p style={{ margin: "2px 0 0", fontSize: "max(.68rem, var(--nf-readable-size, 0px))", color: getTrackedSupportLevel(r) === null ? COLORS.textMuted : getTrackedSupportLevel(r) > 0 ? COLORS.accent : COLORS.success }}>
                   Apoyo: {supportLabel(getTrackedSupportLevel(r))}
                 </p>
                 {r.professionalOverride ? (
-                  <p style={{ margin: "2px 0 0", fontSize: ".66rem", color: COLORS.accent }}>
+                  <p style={{ margin: "2px 0 0", fontSize: "max(.66rem, var(--nf-readable-size, 0px))", color: COLORS.accent }}>
                     Prescripción ajustada por el profesional
                   </p>
                 ) : r.selectedBy === "intelligent" && r.selectionReasons && (
-                  <p style={{ margin: "2px 0 0", fontSize: ".66rem", color: COLORS.textMuted }}>
+                  <p style={{ margin: "2px 0 0", fontSize: "max(.66rem, var(--nf-readable-size, 0px))", color: COLORS.textMuted }}>
                     Selección: ajuste de dificultad {r.selectionReasons.difficultyFit}
                     {r.selectionReasons.recentUse ? ` · usado ${r.selectionReasons.recentUse} vez/veces recientemente` : " · no reciente"}
                     {r.selectionReasons.subcomponent ? ` · ${r.selectionReasons.subcomponent}` : ""}
@@ -20955,7 +20973,7 @@ function ReporteSesion({ sesion, paciente, onVolver }) {
           <p style={{ fontWeight: 700, marginBottom: 8,display:"flex",alignItems:"center",gap:7 }}><NFLineIcon name="plan" size={17}/>Prescripción aplicada</p>
                 <FunctionalTransferCard paciente={paciente} />
 
-<div style={{ display: "flex", gap: 10, flexWrap: "wrap", fontSize: ".75rem", color: COLORS.textMuted }}>
+<div style={{ display: "flex", gap: 10, flexWrap: "wrap", fontSize: "max(.75rem, var(--nf-readable-size, 0px))", color: COLORS.textMuted }}>
             <span>Revisada antes de iniciar: Sí</span>
             <span>Ajustes profesionales: {sesion.professionalOverrideCount || 0}</span>
             <span>Selección inteligente: {sesion.intelligentSelectionEnabled ? "Activa" : "No"}</span>
@@ -20965,7 +20983,7 @@ function ReporteSesion({ sesion, paciente, onVolver }) {
 
       <Card style={{ marginBottom: 20, background: COLORS.primary + "06", border: `1px solid ${COLORS.primary}18` }}>
         <p style={{ fontWeight: 700, marginBottom: 6,display:"flex",alignItems:"center",gap:7 }}><NFLineIcon name="perception" size={17}/>Lectura de la sesión</p>
-        <p style={{ color: COLORS.textMuted, fontSize: ".77rem", lineHeight: 1.6, margin: 0 }}>
+        <p style={{ color: COLORS.textMuted, fontSize: "max(.77rem, var(--nf-readable-size, 0px))", lineHeight: 1.6, margin: 0 }}>
           El porcentaje debe leerse junto con el nivel de dificultad, el tiempo y los apoyos utilizados.
           Un desempeño similar puede representar condiciones de ejecución diferentes si cambian la autonomía o la dificultad.
           Estos indicadores son descriptivos de NeuroFlex y no sustituyen medidas normativas ni juicio clínico.
@@ -20976,9 +20994,9 @@ function ReporteSesion({ sesion, paciente, onVolver }) {
         <p style={{ fontWeight: 700, marginBottom: 12,display:"flex",alignItems:"center",gap:7 }}><NFLineIcon name="clinical" size={17}/>Nota clínica</p>
         <textarea value={nota} onChange={e => setNota(e.target.value)}
           placeholder="Observaciones del profesional: actitud del paciente, dificultades observadas, logros, recomendaciones..."
-          style={{ width: "100%", minHeight: 100, padding: 12, borderRadius: 10, border: `1.5px solid ${COLORS.border}`, fontSize: ".88rem", resize: "vertical", marginBottom: 10, fontFamily: "inherit" }} />
+          style={{ width: "100%", minHeight: 100, padding: 12, borderRadius: 10, border: `1.5px solid ${COLORS.border}`, fontSize: "max(.88rem, var(--nf-readable-size, 0px))", resize: "vertical", marginBottom: 10, fontFamily: "inherit" }} />
         <div style={{ display: "flex", justifyContent: "flex-end" }}>
-          <BtnSecondary onClick={guardarNota} style={{ fontSize: ".82rem", padding: "8px 16px" }}>
+          <BtnSecondary onClick={guardarNota} style={{ fontSize: "max(.82rem, var(--nf-readable-size, 0px))", padding: "8px 16px" }}>
             {guardado ? "Guardado" : "Guardar nota"}
           </BtnSecondary>
         </div>
@@ -21125,7 +21143,7 @@ function NFPortalProfessional({paciente, profesionalUid, onUpdate}) {
     <Card style={cardStyle}>
       <div className="nf-v2-dashboard-kicker">NeuroFlex en casa</div>
       <h2 style={{fontSize:"1.25rem",margin:"5px 0 8px"}}>Acceso y entrenamiento domiciliario</h2>
-      <p style={{fontSize:".82rem",color:COLORS.textMuted,marginBottom:16}}>El registro clínico no activa el portal. Solo la psicóloga habilita y publica contenido específico para este paciente.</p>
+      <p style={{fontSize:"max(.82rem, var(--nf-readable-size, 0px))",color:COLORS.textMuted,marginBottom:16}}>El registro clínico no activa el portal. Solo la psicóloga habilita y publica contenido específico para este paciente.</p>
       <Badge label={enabled?"Acceso habilitado":uid?"Acceso suspendido":"Sin acceso domiciliario"} color={enabled?COLORS.success:COLORS.warning}/>
       <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(220px,1fr))",gap:12,marginTop:17}}>
         <Input label="Correo de acceso" type="email" value={email} disabled={!!uid} onChange={e=>setEmail(e.target.value)}/>
@@ -21133,27 +21151,27 @@ function NFPortalProfessional({paciente, profesionalUid, onUpdate}) {
       </div>
       {!uid&&<BtnSecondary onClick={()=>setPass(Array.from(crypto.getRandomValues(new Uint8Array(14)),n=>"ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789"[n%"ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789".length]).join(""))}>Generar contraseña segura</BtnSecondary>}
       <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(160px,1fr))",gap:12,marginTop:18}}>
-        <div><label style={{fontSize:".77rem",fontWeight:700}}>Duración objetivo diaria</label><NFDropdown label="Duración objetivo diaria" value={minutes} onChange={e=>setMinutes(Number(e.target.value))}>{[10,15,20,25,30].map(n=><option key={n} value={n}>{n} minutos</option>)}</NFDropdown></div>
-        <div><label style={{fontSize:".77rem",fontWeight:700}}>Días por semana</label><NFDropdown label="Días por semana" value={days} onChange={e=>setDays(Number(e.target.value))}>{[1,2,3,4,5,6,7].map(n=><option key={n} value={n}>{n} días</option>)}</NFDropdown></div>
+        <div><label style={{fontSize:"max(.77rem, var(--nf-readable-size, 0px))",fontWeight:700}}>Duración objetivo diaria</label><NFDropdown label="Duración objetivo diaria" value={minutes} onChange={e=>setMinutes(Number(e.target.value))}>{[10,15,20,25,30].map(n=><option key={n} value={n}>{n} minutos</option>)}</NFDropdown></div>
+        <div><label style={{fontSize:"max(.77rem, var(--nf-readable-size, 0px))",fontWeight:700}}>Días por semana</label><NFDropdown label="Días por semana" value={days} onChange={e=>setDays(Number(e.target.value))}>{[1,2,3,4,5,6,7].map(n=><option key={n} value={n}>{n} días</option>)}</NFDropdown></div>
       </div>
     </Card>
     <Card style={cardStyle}>
       <h3 style={{fontSize:"1rem",marginBottom:8}}>Objetivos y ejercicios autorizados</h3>
-      <p style={{color:COLORS.textMuted,fontSize:".78rem",marginBottom:14}}>Selecciona las áreas de entrenamiento autónomo. No autorices aquí tareas que requieren supervisión.</p>
-      <div style={{display:"flex",flexWrap:"wrap",gap:8,marginBottom:18}}>{Object.keys(EX_ADULTO).filter(x=>EX_ADULTO[x]?.length).map(id=><label key={id} style={{padding:"8px 11px",background:selected.includes(id)?COLORS.primarySoft:COLORS.bg,border:`1px solid ${selected.includes(id)?COLORS.primary:COLORS.border}`,borderRadius:10,fontSize:".76rem",cursor:"pointer"}}><input type="checkbox" checked={selected.includes(id)} onChange={()=>setSelected(p=>p.includes(id)?p.filter(x=>x!==id):[...p,id])} style={{marginRight:6}}/>{nfHomeDomainName(id)}</label>)}</div>
+      <p style={{color:COLORS.textMuted,fontSize:"max(.78rem, var(--nf-readable-size, 0px))",marginBottom:14}}>Selecciona las áreas de entrenamiento autónomo. No autorices aquí tareas que requieren supervisión.</p>
+      <div style={{display:"flex",flexWrap:"wrap",gap:8,marginBottom:18}}>{Object.keys(EX_ADULTO).filter(x=>EX_ADULTO[x]?.length).map(id=><label key={id} style={{padding:"8px 11px",background:selected.includes(id)?COLORS.primarySoft:COLORS.bg,border:`1px solid ${selected.includes(id)?COLORS.primary:COLORS.border}`,borderRadius:10,fontSize:"max(.76rem, var(--nf-readable-size, 0px))",cursor:"pointer"}}><input type="checkbox" checked={selected.includes(id)} onChange={()=>setSelected(p=>p.includes(id)?p.filter(x=>x!==id):[...p,id])} style={{marginRight:6}}/>{nfHomeDomainName(id)}</label>)}</div>
       <div style={{margin:"12px 0 18px",padding:14,background:COLORS.bg,borderRadius:12}}>
-        <h4 style={{marginBottom:8,fontSize:".88rem"}}>Ejercicios autorizados para realizar sin profesional</h4>
-        <p style={{fontSize:".74rem",color:COLORS.textMuted,marginBottom:10}}>Selecciona las actividades que revisaste. NeuroFlex excluye las identificadas como de valoración profesional.</p>
-        {selected.filter(id=>EX_ADULTO[id]?.length).map(domId=><div key={domId} style={{marginBottom:12}}><p style={{fontWeight:700,fontSize:".8rem",marginBottom:6}}>{nfHomeDomainName(domId)}</p><div style={{display:"flex",flexWrap:"wrap",gap:7}}>{(EX_ADULTO[domId]||[]).filter(ex=>!getExerciseMetadata(domId,ex).requiereValoracionProfesional && getExerciseQualityProfile(ex.id)?.interpretacion!=="requiere revisión profesional").map(ex=><label key={ex.id} style={{display:"inline-flex",alignItems:"center",gap:6,background:"white",padding:"7px 10px",borderRadius:9,border:`1px solid ${COLORS.border}`,fontSize:".73rem"}}><input type="checkbox" checked={approved.includes(ex.id)} onChange={()=>setApproved(a=>a.includes(ex.id)?a.filter(x=>x!==ex.id):[...a,ex.id])}/>{ex.nombre}</label>)}</div></div>)}
+        <h4 style={{marginBottom:8,fontSize:"max(.88rem, var(--nf-readable-size, 0px))"}}>Ejercicios autorizados para realizar sin profesional</h4>
+        <p style={{fontSize:"max(.74rem, var(--nf-readable-size, 0px))",color:COLORS.textMuted,marginBottom:10}}>Selecciona las actividades que revisaste. NeuroFlex excluye las identificadas como de valoración profesional.</p>
+        {selected.filter(id=>EX_ADULTO[id]?.length).map(domId=><div key={domId} style={{marginBottom:12}}><p style={{fontWeight:700,fontSize:"max(.8rem, var(--nf-readable-size, 0px))",marginBottom:6}}>{nfHomeDomainName(domId)}</p><div style={{display:"flex",flexWrap:"wrap",gap:7}}>{(EX_ADULTO[domId]||[]).filter(ex=>!getExerciseMetadata(domId,ex).requiereValoracionProfesional && getExerciseQualityProfile(ex.id)?.interpretacion!=="requiere revisión profesional").map(ex=><label key={ex.id} style={{display:"inline-flex",alignItems:"center",gap:6,background:"white",padding:"7px 10px",borderRadius:9,border:`1px solid ${COLORS.border}`,fontSize:"max(.73rem, var(--nf-readable-size, 0px))"}}><input type="checkbox" checked={approved.includes(ex.id)} onChange={()=>setApproved(a=>a.includes(ex.id)?a.filter(x=>x!==ex.id):[...a,ex.id])}/>{ex.nombre}</label>)}</div></div>)}
       </div>
-      <label style={{display:"block",fontWeight:700,fontSize:".78rem",marginBottom:5}}>Meta de entrenamiento</label>
+      <label style={{display:"block",fontWeight:700,fontSize:"max(.78rem, var(--nf-readable-size, 0px))",marginBottom:5}}>Meta de entrenamiento</label>
       <textarea value={goal} onChange={e=>setGoal(e.target.value)} rows={2} style={{width:"100%",padding:12,border:`1px solid ${COLORS.border}`,borderRadius:10,resize:"vertical",marginBottom:14}}/>
-      <label style={{display:"block",fontWeight:700,fontSize:".78rem",marginBottom:5}}>Recomendaciones para la vida diaria (una por línea)</label>
+      <label style={{display:"block",fontWeight:700,fontSize:"max(.78rem, var(--nf-readable-size, 0px))",marginBottom:5}}>Recomendaciones para la vida diaria (una por línea)</label>
       <textarea value={custom} onChange={e=>setCustom(e.target.value)} rows={4} placeholder="Ej.: Preparar una lista de pasos para las actividades cotidianas." style={{width:"100%",padding:12,border:`1px solid ${COLORS.border}`,borderRadius:10,resize:"vertical"}}/>
-      {!!automatic.length&&<p style={{fontSize:".75rem",color:COLORS.textSecond,margin:"10px 0"}}>Sugerencias automáticas según áreas: {automatic.join(" · ")}</p>}
-      <label style={{display:"block",fontWeight:700,fontSize:".78rem",margin:"12px 0 5px"}}>Mensaje visible para el paciente</label>
+      {!!automatic.length&&<p style={{fontSize:"max(.75rem, var(--nf-readable-size, 0px))",color:COLORS.textSecond,margin:"10px 0"}}>Sugerencias automáticas según áreas: {automatic.join(" · ")}</p>}
+      <label style={{display:"block",fontWeight:700,fontSize:"max(.78rem, var(--nf-readable-size, 0px))",margin:"12px 0 5px"}}>Mensaje visible para el paciente</label>
       <textarea value={notes} onChange={e=>setNotes(e.target.value)} rows={3} style={{width:"100%",padding:12,border:`1px solid ${COLORS.border}`,borderRadius:10,resize:"vertical"}}/>
-      {error&&<p style={{color:COLORS.error,margin:"12px 0",fontSize:".81rem"}}>{error}</p>}
+      {error&&<p style={{color:COLORS.error,margin:"12px 0",fontSize:"max(.81rem, var(--nf-readable-size, 0px))"}}>{error}</p>}
       <div style={{display:"flex",gap:10,flexWrap:"wrap",marginTop:16}}>
         {!uid?<BtnPrimary disabled={busy} onClick={enable}>{busy?"Creando...":"Crear usuario y habilitar portal"}</BtnPrimary>:<><BtnPrimary disabled={busy} onClick={save}>{busy?"Guardando...":"Publicar plan y recomendaciones"}</BtnPrimary><BtnSecondary onClick={toggle}>{enabled?"Suspender acceso":"Reactivar acceso"}</BtnSecondary></>}
       </div>
@@ -21161,8 +21179,8 @@ function NFPortalProfessional({paciente, profesionalUid, onUpdate}) {
     {credentials&&<Card style={{...cardStyle,border:`2px solid ${COLORS.success}`}}><h3>Acceso creado</h3><p>Entrega las credenciales de forma privada al paciente. No se guardará su contraseña.</p><p>Correo: <strong>{credentials.email}</strong></p><p>Contraseña temporal: <strong>{credentials.password}</strong></p><BtnSecondary onClick={()=>setCredentials(null)}>Ya entregué las credenciales</BtnSecondary></Card>}
     <Card style={cardStyle}>
       <h3 style={{fontSize:"1rem",marginBottom:8}}>Sesiones domiciliarias registradas</h3>
-      {loadingHistory?<p>Cargando historial...</p>:!sessions.length?<p style={{color:COLORS.textMuted,fontSize:".85rem"}}>Todavía no hay sesiones domiciliarias.</p>:<div style={{overflowX:"auto"}}><table style={{width:"100%",borderCollapse:"collapse",fontSize:".8rem"}}><thead><tr>{["Fecha","Tiempo","Ejercicios","Indicador de tareas","Estado"].map(h=><th key={h} style={{textAlign:"left",padding:10,borderBottom:`1px solid ${COLORS.border}`}}>{h}</th>)}</tr></thead><tbody>{sessions.map(s=><tr key={s.id}><td style={{padding:10}}>{new Date(s.date).toLocaleDateString("es-CO")}</td><td style={{padding:10}}>{fmt(s.secs||0)}</td><td style={{padding:10}}>{s.exerciseCount||0}</td><td style={{padding:10}}>{typeof s.taskIndicator==="number"?`${s.taskIndicator}%`:"Revisión"}</td><td style={{padding:10}}>{s.status||"Registrada"}</td></tr>)}</tbody></table></div>}
-      {sessions.length>0&&<details style={{marginTop:14}}><summary style={{cursor:"pointer",fontWeight:700,fontSize:".84rem"}}>Ver detalle de ejercicios</summary>{sessions.slice(0,12).map(s=><div key={s.id} style={{padding:12,borderBottom:`1px solid ${COLORS.border}`,fontSize:".76rem"}}><strong>{new Date(s.date).toLocaleString("es-CO")}</strong>{s.patientNote&&<p><strong>Nota del paciente:</strong> {s.patientNote}</p>}<p>{(s.results||[]).map(r=>`${r.exId||"Ejercicio"} · ${nfHomeDomainName(r.domId)} · nivel ${r.adaptiveLevel||"—"}`).join(" | ")}</p></div>)}</details>}
+      {loadingHistory?<p>Cargando historial...</p>:!sessions.length?<p style={{color:COLORS.textMuted,fontSize:"max(.85rem, var(--nf-readable-size, 0px))"}}>Todavía no hay sesiones domiciliarias.</p>:<div style={{overflowX:"auto"}}><table style={{width:"100%",borderCollapse:"collapse",fontSize:"max(.8rem, var(--nf-readable-size, 0px))"}}><thead><tr>{["Fecha","Tiempo","Ejercicios","Indicador de tareas","Estado"].map(h=><th key={h} style={{textAlign:"left",padding:10,borderBottom:`1px solid ${COLORS.border}`}}>{h}</th>)}</tr></thead><tbody>{sessions.map(s=><tr key={s.id}><td style={{padding:10}}>{new Date(s.date).toLocaleDateString("es-CO")}</td><td style={{padding:10}}>{fmt(s.secs||0)}</td><td style={{padding:10}}>{s.exerciseCount||0}</td><td style={{padding:10}}>{typeof s.taskIndicator==="number"?`${s.taskIndicator}%`:"Revisión"}</td><td style={{padding:10}}>{s.status||"Registrada"}</td></tr>)}</tbody></table></div>}
+      {sessions.length>0&&<details style={{marginTop:14}}><summary style={{cursor:"pointer",fontWeight:700,fontSize:"max(.84rem, var(--nf-readable-size, 0px))"}}>Ver detalle de ejercicios</summary>{sessions.slice(0,12).map(s=><div key={s.id} style={{padding:12,borderBottom:`1px solid ${COLORS.border}`,fontSize:"max(.76rem, var(--nf-readable-size, 0px))"}}><strong>{new Date(s.date).toLocaleString("es-CO")}</strong>{s.patientNote&&<p><strong>Nota del paciente:</strong> {s.patientNote}</p>}<p>{(s.results||[]).map(r=>`${r.exId||"Ejercicio"} · ${nfHomeDomainName(r.domId)} · nivel ${r.adaptiveLevel||"—"}`).join(" | ")}</p></div>)}</details>}
     </Card>
   </div>;
 }
@@ -21254,17 +21272,17 @@ function NFPortalPatient({user,screen}) {
     {(screen==="inicio"||screen==="mi-sesion")&&<Card style={{background:"linear-gradient(125deg,#f7f3ff,#f0f8ff,#eefaf6)"}}>
       <h3 style={{marginBottom:8}}>Tu entrenamiento de hoy</h3><p style={{color:COLORS.textSecond,marginBottom:16}}>Meta orientativa: <strong>{profile.minutes} minutos</strong> · {profile.daysPerWeek} días por semana · {prescription.length} actividades disponibles</p>
       <div style={{height:10,background:"#e0e8ef",borderRadius:20,overflow:"hidden",marginBottom:10}}><div style={{height:"100%",width:doneToday.length?"100%":"0%",background:COLORS.accent}}/></div>
-      <p style={{color:COLORS.textSecond,fontSize:".78rem"}}>{doneToday.length?"¡Completaste tu sesión de hoy!":"Tu sesión de hoy está pendiente. Haz pausas cuando lo necesites."}</p>
-      {draft?.results?.length>0&&!doneToday.length&&<p style={{fontSize:".8rem",color:COLORS.success,marginTop:10}}>Encontramos {draft.results.length} actividad(es) guardada(s) para continuar esta sesión.</p>}
-      {!doneToday.length&&<div style={{marginTop:17}}><label style={{display:"block",fontWeight:700,fontSize:".8rem",marginBottom:6}}>¿Algo que quieras contarle a tu psicóloga? (opcional)</label><textarea value={dailyNote} onChange={e=>setDailyNote(e.target.value)} maxLength={600} rows={2} placeholder="Ej.: Hoy me costó concentrarme por el ruido." style={{width:"100%",padding:11,border:`1px solid ${COLORS.border}`,borderRadius:10,marginBottom:12}}/><BtnPrimary disabled={!canRun||saving} onClick={startSession}>{canRun?(draft?.results?.length?"Retomar entrenamiento":"Iniciar entrenamiento"):"Sin actividades autorizadas"}</BtnPrimary></div>}
+      <p style={{color:COLORS.textSecond,fontSize:"max(.78rem, var(--nf-readable-size, 0px))"}}>{doneToday.length?"¡Completaste tu sesión de hoy!":"Tu sesión de hoy está pendiente. Haz pausas cuando lo necesites."}</p>
+      {draft?.results?.length>0&&!doneToday.length&&<p style={{fontSize:"max(.8rem, var(--nf-readable-size, 0px))",color:COLORS.success,marginTop:10}}>Encontramos {draft.results.length} actividad(es) guardada(s) para continuar esta sesión.</p>}
+      {!doneToday.length&&<div style={{marginTop:17}}><label style={{display:"block",fontWeight:700,fontSize:"max(.8rem, var(--nf-readable-size, 0px))",marginBottom:6}}>¿Algo que quieras contarle a tu psicóloga? (opcional)</label><textarea value={dailyNote} onChange={e=>setDailyNote(e.target.value)} maxLength={600} rows={2} placeholder="Ej.: Hoy me costó concentrarme por el ruido." style={{width:"100%",padding:11,border:`1px solid ${COLORS.border}`,borderRadius:10,marginBottom:12}}/><BtnPrimary disabled={!canRun||saving} onClick={startSession}>{canRun?(draft?.results?.length?"Retomar entrenamiento":"Iniciar entrenamiento"):"Sin actividades autorizadas"}</BtnPrimary></div>}
     </Card>}
     {(screen==="inicio"||screen==="mi-progreso")&&<div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(170px,1fr))",gap:12}}>
-      <Card><p style={{color:COLORS.textMuted,fontSize:".78rem"}}>Días activos · última semana</p><h2>{past7}</h2></Card>
-      <Card><p style={{color:COLORS.textMuted,fontSize:".78rem"}}>Sesiones completadas</p><h2>{sessions.length}</h2></Card>
-      <Card><p style={{color:COLORS.textMuted,fontSize:".78rem"}}>Última sesión</p><h2>{last?fmt(last.secs||0):"—"}</h2></Card>
+      <Card><p style={{color:COLORS.textMuted,fontSize:"max(.78rem, var(--nf-readable-size, 0px))"}}>Días activos · última semana</p><h2>{past7}</h2></Card>
+      <Card><p style={{color:COLORS.textMuted,fontSize:"max(.78rem, var(--nf-readable-size, 0px))"}}>Sesiones completadas</p><h2>{sessions.length}</h2></Card>
+      <Card><p style={{color:COLORS.textMuted,fontSize:"max(.78rem, var(--nf-readable-size, 0px))"}}>Última sesión</p><h2>{last?fmt(last.secs||0):"—"}</h2></Card>
     </div>}
-    {(screen==="inicio"||screen==="mi-progreso")&&<Card><h3 style={{marginBottom:9}}>Mi meta y recomendaciones cotidianas</h3><p style={{fontSize:".86rem",color:COLORS.textSecond,marginBottom:12}}>{profile.goal}</p>{(profile.recommendations||[]).map((r,i)=><div key={i} style={{borderTop:`1px solid ${COLORS.border}`,padding:"11px 0",fontSize:".84rem"}}><NFLineIcon name="check" size={16}/> {r}</div>)}{profile.publicNotes&&<p style={{marginTop:12,padding:12,background:COLORS.primarySoft,borderRadius:10,fontSize:".82rem"}}><strong>Mensaje de tu profesional:</strong> {profile.publicNotes}</p>}</Card>}
-    {(screen==="inicio"||screen==="historial"||screen==="mi-progreso")&&<Card><h3 style={{marginBottom:12}}>Historial de entrenamiento</h3>{!sessions.length?<p style={{color:COLORS.textMuted,fontSize:".84rem"}}>Todavía no hay entrenamientos registrados.</p>:sessions.slice(0,30).map(s=><div key={s.id||s.date} style={{display:"flex",justifyContent:"space-between",gap:12,borderTop:`1px solid ${COLORS.border}`,padding:"11px 0",fontSize:".82rem"}}><span>{new Date(s.date).toLocaleDateString("es-CO")}</span><span>{fmt(s.secs||0)}</span><span>{s.exerciseCount} actividades</span></div>)}<p style={{fontSize:".72rem",color:COLORS.textMuted,marginTop:14}}>Los indicadores reflejan el desempeño en ejercicios y no equivalen a un diagnóstico o a puntuaciones neuropsicológicas normativas.</p></Card>}
+    {(screen==="inicio"||screen==="mi-progreso")&&<Card><h3 style={{marginBottom:9}}>Mi meta y recomendaciones cotidianas</h3><p style={{fontSize:"max(.86rem, var(--nf-readable-size, 0px))",color:COLORS.textSecond,marginBottom:12}}>{profile.goal}</p>{(profile.recommendations||[]).map((r,i)=><div key={i} style={{borderTop:`1px solid ${COLORS.border}`,padding:"11px 0",fontSize:"max(.84rem, var(--nf-readable-size, 0px))"}}><NFLineIcon name="check" size={16}/> {r}</div>)}{profile.publicNotes&&<p style={{marginTop:12,padding:12,background:COLORS.primarySoft,borderRadius:10,fontSize:"max(.82rem, var(--nf-readable-size, 0px))"}}><strong>Mensaje de tu profesional:</strong> {profile.publicNotes}</p>}</Card>}
+    {(screen==="inicio"||screen==="historial"||screen==="mi-progreso")&&<Card><h3 style={{marginBottom:12}}>Historial de entrenamiento</h3>{!sessions.length?<p style={{color:COLORS.textMuted,fontSize:"max(.84rem, var(--nf-readable-size, 0px))"}}>Todavía no hay entrenamientos registrados.</p>:sessions.slice(0,30).map(s=><div key={s.id||s.date} style={{display:"flex",justifyContent:"space-between",gap:12,borderTop:`1px solid ${COLORS.border}`,padding:"11px 0",fontSize:"max(.82rem, var(--nf-readable-size, 0px))"}}><span>{new Date(s.date).toLocaleDateString("es-CO")}</span><span>{fmt(s.secs||0)}</span><span>{s.exerciseCount} actividades</span></div>)}<p style={{fontSize:"max(.72rem, var(--nf-readable-size, 0px))",color:COLORS.textMuted,marginTop:14}}>Los indicadores reflejan el desempeño en ejercicios y no equivalen a un diagnóstico o a puntuaciones neuropsicológicas normativas.</p></Card>}
   </div>;
 }
 
