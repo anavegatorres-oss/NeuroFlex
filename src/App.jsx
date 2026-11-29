@@ -333,6 +333,15 @@ const baseStyles = `
 .nf-verbal-recognition__actions{display:flex;justify-content:center;margin-top:24px}
 @container (max-width:740px){.nf-verbal-recognition__grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @container (max-width:440px){.nf-verbal-recognition__grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.nf-verbal-recognition__word{min-height:52px}}
+.nf-protected-stimulus-zone,
+.nf-eval-activity{min-width:0;text-align:center}
+.nf-protected-stimulus-zone > :is(p,h3),
+.nf-protected-stimulus-zone > div:first-child > :is(p,h3):first-child,
+.nf-eval-activity > :is(p,h3),
+.nf-guided-practice .nf-practice-prompt,
+.nf-centered-instruction{max-width:56ch;margin-inline:auto;text-align:center}
+.nf-eval-instruction > p{justify-content:center;text-align:center}
+.nf-eval-instruction > p > svg{flex-shrink:0}
 .nf-question-audio{display:flex;justify-content:center;margin:12px 0 16px}
 .nf-question-text{max-width:56ch;margin:0 auto;text-align:center;font-size:max(1.1rem,var(--nf-activity-text, 1rem));font-weight:750;line-height:1.45}
 .nf-text-options{margin-top:18px;gap:14px}
@@ -349,8 +358,8 @@ const baseStyles = `
 .nf-eval-domain-head__icon,.nf-exercise-domain-icon{border-radius:12px;background:linear-gradient(145deg,#EAF6F4,#F2F0F8);display:flex;align-items:center;justify-content:center;flex-shrink:0}
 .nf-eval-domain-head__icon{width:43px;height:43px}
 .nf-eval-instruction,.nf-exercise-instruction{background:#F7FAF9;border:1px solid #DCE5E3;border-radius:12px;padding:13px 15px;margin-bottom:18px}
-.nf-short-exercise-instruction{text-align:center}
-.nf-short-exercise-instruction .nf-exercise-instruction__label{justify-content:center}
+.nf-session-instruction-centered{text-align:center}
+.nf-session-instruction-centered .nf-exercise-instruction__label{justify-content:center}
 .nf-exercise-instruction__label{display:flex;align-items:center;gap:6px;color:#287F83;font-size:max(.67rem, var(--nf-readable-size, 0px));font-weight:800;letter-spacing:.05em;text-transform:uppercase;margin-bottom:6px}
 .nf-demo-card{border:1px solid #DCE5E3!important;box-shadow:0 10px 30px rgba(36,59,83,.06)!important}
 .nf-demo-head{text-align:center;margin-bottom:22px}
@@ -692,23 +701,6 @@ body{background:
 .nf-session-workspace .nf-v2-session-domain{margin-bottom:8px;padding-bottom:6px}
 .nf-session-workspace .nf-v2-session-instruction{margin-bottom:8px;padding:8px 12px!important}
 .nf-session-workspace .nf-training-stimulus{min-height:min(var(--nf-stimulus-min-height),36dvh,240px)!important;margin:10px 0 12px!important;padding:12px!important}
-@media(min-width:1000px){
-  .nf-session-workspace .nf-v2-session-card{
-    display:grid;
-    grid-template-columns:minmax(220px,27%) minmax(0,1fr);
-    grid-template-rows:auto auto 1fr;
-    align-items:start;
-    column-gap:20px;
-  }
-  .nf-session-workspace .nf-v2-session-card > .nf-protected-stimulus-zone{
-    grid-column:2;
-    grid-row:1 / 4;
-    border-top:0;
-    border-left:1px solid #E0E8F2;
-    min-width:0;
-    padding:0 0 0 16px!important;
-  }
-}
 .nf-animal-grid{
   width:100%;
   display:grid;
@@ -6983,7 +6975,7 @@ function F61EvaluationPreparation({ taskId, paciente, onReady }) {
         <div className="nf-task-ready-mark"><NFIcon name="volume" size={25}/></div>
         <div className="nf-eval-eyebrow">Antes de comenzar</div>
         <h3 style={{margin:"6px 0 12px",fontSize:mayor?"1.35rem":"1.12rem"}}>Escucha la instrucción</h3>
-        <div style={{padding:mayor?20:16,borderRadius:12,background:COLORS.bg,lineHeight:1.7,fontSize:mayor?"1.05rem":"var(--nf-activity-text, .88rem)",textAlign:"left"}}>{cfg.instruction}</div>
+        <div style={{padding:mayor?20:16,borderRadius:12,background:COLORS.bg,lineHeight:1.7,fontSize:mayor?"1.05rem":"var(--nf-activity-text, .88rem)",textAlign:"center"}}>{cfg.instruction}</div>
         <button type="button" onClick={()=>speakInstruction(cfg.instruction)} style={{margin:"12px 0 18px",border:`1px solid ${COLORS.border}`,background:"#fff",color:COLORS.primary,borderRadius:10,padding:"9px 13px",fontWeight:700,display:"inline-flex",alignItems:"center",gap:7}}><NFIcon name="volume" size={17}/>Escuchar de nuevo</button>
         <div style={{padding:mayor?18:14,borderRadius:12,border:`1px solid ${COLORS.border}`,textAlign:"left",marginBottom:18}}><div style={{fontSize:"var(--nf-activity-meta, .68rem)",fontWeight:800,color:"var(--nf-activity-muted, "+COLORS.textMuted+")",marginBottom:5}}>EJEMPLO</div><div style={{lineHeight:1.65,fontSize:mayor?"1rem":"var(--nf-activity-text, .83rem)"}}>{cfg.example}</div></div>
         <BtnPrimary onClick={()=>{try{window.speechSynthesis?.cancel()}catch(e){};setStage("practice")}} style={{width:"100%"}}>Hacer práctica</BtnPrimary>
@@ -9452,7 +9444,8 @@ function NFScreeningChoiceBlock({ title, instruction, items, paciente, onDone })
         color:COLORS.textSecond,
         fontSize:mayor?"var(--nf-activity-text, .96rem)":"var(--nf-activity-text, .8rem)",
         lineHeight:1.6,
-        marginBottom:22
+        marginBottom:22,
+        textAlign:"center"
       }}>
         <strong style={{color:COLORS.primary}}>Instrucción:</strong> {item.rule || instruction}
       </div>
@@ -13335,22 +13328,15 @@ function FamiliarizacionEvaluacion({ paciente, onComplete, onCancel }) {
               Familiarización · No puntuable
             </div>
             <h2 style={{ margin:"5px 0 6px",fontSize:mayor?"1.45rem":"1.25rem" }}>{current.title}</h2>
-            {current.id !== "select" && (
-              <p style={{ margin:0,color:"#405574",lineHeight:1.6,fontSize:mayor?"1.05rem":"var(--nf-activity-text, .95rem)" }}>
-                {current.instruction}
-              </p>
-            )}
           </div>
           <div style={{ fontSize:"var(--nf-activity-text, .76rem)",color:"#405574",whiteSpace:"nowrap" }}>{step+1}/{steps.length}</div>
         </div>
 
         <ProgressBar value={Math.round(((step + 1) / steps.length) * 100)} color={COLORS.primary} />
 
-        {current.id === "select" && (
-          <p style={{fontSize:"1.2rem",fontWeight:700,textAlign:"center",margin:"16px 0 0"}}>
-            {current.instruction}
-          </p>
-        )}
+        <p className="nf-centered-instruction" style={{fontSize:mayor?"1.25rem":"1.15rem",fontWeight:700,marginTop:16}}>
+          {current.instruction}
+        </p>
 
         {(current.id === "listen" || current.id === "respondConfirm") && (
           <div className="nf-familiarization-audio">
@@ -13875,7 +13861,9 @@ function ContenidoEvaluacionAdulto({ paciente, onFinish, onCancel, onSaveDraft }
         </div>
 
         {/* Exercise */}
-        {ExComp && <ExComp onDone={handleExDone} paciente={paciente} />}
+        <div className="nf-eval-activity">
+          {ExComp && <ExComp onDone={handleExDone} paciente={paciente} />}
+        </div>
       </Card>
     </div>
   );
@@ -20952,7 +20940,7 @@ function ContenidoSesionActiva({ paciente, config, sesionNum, onFinalizar, onCan
           </div>
         </div>
 
-        <div className={`nf-exercise-instruction nf-v2-session-instruction ${(curItem?.ex?.instruccion?.length ?? 0) <= 120 ? "nf-short-exercise-instruction" : ""}`} style={{ padding: mayor ? "18px 20px" : "14px 16px" }}>
+        <div className="nf-exercise-instruction nf-v2-session-instruction nf-session-instruction-centered" style={{ padding: mayor ? "18px 20px" : "14px 16px" }}>
           <div className="nf-exercise-instruction__label"><NFLineIcon name="plan" size={15}/>Instrucción</div>
           <p style={{ margin: 0, fontSize: mayor ? "1.08rem" : "var(--nf-activity-text, .9rem)", color: COLORS.textPrimary, lineHeight: 1.65, fontWeight: 500 }}>
             {curItem?.ex?.instruccion}
