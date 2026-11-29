@@ -117,15 +117,21 @@ function ResponseChart({ tallies, recordedRows }) {
 function TaskResponseChart({ responses }) {
   const tasks = responses.filter(({ taskLabel }) => taskLabel).map(response => {
     const counts = responseCounts(response);
-    return { label:response.taskLabel, counts, total:counts.reduce((sum, value) => sum + (value ?? 0), 0) };
-  }).filter(({ total }) => total > 0);
-  if (!tasks.length) return null;
+    const correct = counts[0];
+    const errors = counts.slice(1).reduce((sum, value) => sum + (value ?? 0), 0);
+    return { label:response.taskLabel, counts, total:(correct ?? 0) + errors, correct, errors };
+  });
+  // A missing hit count prevents a meaningful comparison of response proportions.
+  const ranked = tasks.filter(({ correct, errors }) => correct !== null && errors > 0)
+    .sort((a, b) => b.errors / b.total - a.errors / a.total || b.errors - a.errors);
+  const highlighted = ranked.slice(0, 4);
+  if (!highlighted.length) return null;
 
   return <section className="nf-report-chart nf-report-task-chart">
     <h3>Respuestas por tarea</h3>
-    <p className="nf-report-chart-note">Cada barra representa los eventos registrados en esa tarea. Un guion indica que la métrica no se registró.</p>
+    <p className="nf-report-chart-note">Se destacan hasta cuatro tareas con mayor proporción de errores, omisiones, comisiones o falsas alarmas entre los eventos registrados. El guion indica una métrica sin registro.</p>
     <ul className="nf-report-task-list">
-      {tasks.map(({ label, counts, total }, index) => <li key={index} className="nf-report-task-row">
+      {highlighted.map(({ label, counts, total }, index) => <li key={index} className="nf-report-task-row">
         <div className="nf-report-task-title"><strong>{label}</strong><span>{percent.format(total)} eventos</span></div>
         <div className="nf-report-task-bar" aria-hidden="true">
           {counts.map((value, i) => value > 0 && <span key={i} style={{ width:`${100 * value / total}%`, backgroundColor:outcomes[i][1] }}/>)}
