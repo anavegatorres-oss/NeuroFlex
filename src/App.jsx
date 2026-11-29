@@ -741,7 +741,7 @@ body{background:
 .nf-practice-options--short button{text-align:center!important}
 .nf-guided-practice .nf-task-ready-mark{width:38px;height:38px;margin-bottom:6px}
 .nf-guided-practice .nf-practice-options button:disabled{opacity:1;color:#263851}
-.nf-practice-continue{position:sticky;bottom:0;z-index:1;background:#fff;padding:10px 0 4px}
+.nf-practice-continue{position:sticky;bottom:0;z-index:1;background:#fff;padding:10px 0 4px;scroll-margin-block:12px}
 .nf-practice-options button{min-height:50px;font-size:clamp(1.06rem,2vw,1.25rem)!important}
 .nf-orientation-menu{background:#fff;border:1px solid #B5C8DD;border-radius:10px}
 .nf-dropdown-disabled{width:100%;min-height:48px;color:#405574}
@@ -6957,6 +6957,21 @@ const F61_EVALUATION_PREP = {
   }
 };
 
+function NFPracticeContinue({children,onClick}) {
+  const action=useRef(null);
+
+  useEffect(()=>{
+    const frame=requestAnimationFrame(()=>{
+      action.current?.scrollIntoView({block:"nearest",inline:"nearest",behavior:"instant"});
+    });
+    return ()=>cancelAnimationFrame(frame);
+  },[]);
+
+  return <div ref={action} className="nf-practice-continue">
+    <BtnPrimary onClick={onClick} style={{width:"100%"}}>{children}</BtnPrimary>
+  </div>;
+}
+
 function F61EvaluationPreparation({ taskId, paciente, onReady }) {
   const cfg=F61_EVALUATION_PREP[taskId];
   const mayor=esModoMayor(paciente);
@@ -6991,7 +7006,7 @@ function F61EvaluationPreparation({ taskId, paciente, onReady }) {
         <p className="nf-practice-prompt">{practice.prompt}</p>
         <div className={practice.options.every(opt=>opt.length<=12)?"nf-practice-options nf-practice-options--short":"nf-practice-options"}>{practice.options.map(opt=><button key={opt} disabled={selected!==null} onClick={()=>setSelected(opt)} style={{padding:mayor?16:13,borderRadius:11,border:`2px solid ${selected===null?COLORS.border:opt===practice.answer?COLORS.success:selected===opt?COLORS.warning:COLORS.border}`,background:selected!==null&&opt===practice.answer?COLORS.success+"10":"#fff",fontWeight:700,textAlign:"left"}}>{opt}</button>)}</div>
         {selected!==null&&<div style={{marginTop:14,padding:13,borderRadius:10,background:(correct?COLORS.success:COLORS.warning)+"10",lineHeight:1.55,fontSize:mayor?"var(--nf-activity-text, .98rem)":"var(--nf-activity-text, .8rem)"}}>{correct?practice.correct:practice.wrong}</div>}
-        {selected!==null&&<div className="nf-practice-continue"><BtnPrimary onClick={()=>setStage("ready")} style={{width:"100%"}}>Continuar</BtnPrimary></div>}
+        {selected!==null&&<NFPracticeContinue onClick={()=>setStage("ready")}>Continuar</NFPracticeContinue>}
       </div>}
 
       {stage==="ready"&&<div style={{textAlign:"center"}}>
@@ -19941,7 +19956,7 @@ function GuidedPracticeScreen({ exId, mayor, onComplete }) {
         </div>
 
         <p className="nf-practice-prompt">{p.prompt}</p>
-        <div className="nf-practice-options">
+        <div className={p.options.every(opt=>opt.length<=12)?"nf-practice-options nf-practice-options--short":"nf-practice-options"}>
           {p.options.map(opt => (
             <button key={opt} onClick={() => setSelected(opt)} disabled={selected !== null} style={{
               padding: mayor ? "15px 16px" : "11px 14px",
@@ -19964,9 +19979,7 @@ function GuidedPracticeScreen({ exId, mayor, onComplete }) {
         )}
 
         {selected !== null && (
-          <BtnPrimary onClick={onComplete} style={{ width: "100%", marginTop: 16, padding: mayor ? 16 : 12 }}>
-            Comenzar ejercicio →
-          </BtnPrimary>
+          <NFPracticeContinue onClick={onComplete}>Comenzar ejercicio →</NFPracticeContinue>
         )}
       </Card>
     </div>
