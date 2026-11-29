@@ -1653,7 +1653,8 @@ const SIDEBAR_ITEMS = {
 };
 
 function Sidebar({ role, activeScreen, onNav, user, onLogout, mobileOpen = false, onClose = () => {} }) {
-  const items = SIDEBAR_ITEMS[role] || [];
+  const items = (SIDEBAR_ITEMS[role] || []).filter(item=>
+    !(role === "profesional" && activeScreen === "dashboard" && item.id === "dashboard"));
   return (
     <div className={`nf-v2-sidebar ${mobileOpen ? "is-mobile-open" : ""}`} style={{ width: 264, minHeight: "100vh", background: COLORS.sidebar, borderRight: `1px solid ${COLORS.border}`, display: "flex", flexDirection: "column", position: "fixed", left: 0, top: 0, zIndex: 100 }}>
       {/* Identidad NeuroFlex */}
@@ -15876,53 +15877,43 @@ function getPatientProgressDelta(paciente) {
   return quant[quant.length - 1] - quant[0];
 }
 
-function DashboardProfesional({ user }) {
+function DashboardProfesional({ user, onOpen }) {
   const [pacientes, setPacientes] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [loadError,setLoadError] = useState(false);
 
   useEffect(() => {
     (async () => {
       try {
         const snap = await getDocs(query(collection(firestore, "pacientes"), where("profesionalId", "==", user.uid)));
         setPacientes(snap.docs.map(d => ({ id: d.id, ...d.data() })));
-      } catch(e) {}
+      } catch(e) { setLoadError(true); }
       setLoading(false);
     })();
   }, []);
 
-  // Estadísticas clínicas/descriptivas auditadas.
-  const total = pacientes.length;
-  const activos = pacientes.filter(p => p.activo).length;
-  const pacientesConEvalValida = pacientes.filter(p => !!getActiveEvaluation(p));
-  const conEval = pacientesConEvalValida.length;
-  const evaluacionesSinLineaBase = pacientes.filter(
-    p => getEvaluationHistory(p).length > 0 && !getActiveEvaluation(p)
-  ).length;
-  const totalSesiones = pacientes.reduce((a, p) => a + (p.sesiones?.length || 0), 0);
-
-  // "Progreso" significa cambio entre primera y última sesión cuantificable,
-  // no promedio de porcentajes de desempeño.
-  const deltasProgreso = pacientes
-    .map(getPatientProgressDelta)
-    .filter(v => typeof v === "number" && !Number.isNaN(v));
-  const progresoPromedio = deltasProgreso.length
-    ? Math.round(deltasProgreso.reduce((a,b)=>a+b,0) / deltasProgreso.length)
-    : null;
-
-  // Top 5 pacientes más activos
-  const masActivos = [...pacientes]
-    .sort((a, b) => (b.sesiones?.length || 0) - (a.sesiones?.length || 0))
-    .slice(0, 5);
-
-  // Pacientes que más mejoraron: primera vs última sesión cuantificable.
-  const masProgreso = [...pacientes]
-    .map(p => {
-      const mejora = getPatientProgressDelta(p);
-      return typeof mejora === "number" ? { ...p, mejora } : null;
-    })
-    .filter(Boolean)
-    .sort((a, b) => b.mejora - a.mejora)
-    .slice(0, 5);
+  const pendingGroups = [
+    {title:"Avances por retomar",icon:"history",color:COLORS.warning,items:[]},
+    {title:"Evaluación pendiente",icon:"report",color:COLORS.primary,items:[]},
+    {title:"Programa por preparar",icon:"plan",color:COLORS.cognitive,items:[]},
+    {title:"Próxima sesión disponible",icon:"calendar",color:COLORS.accent,items:[]},
+  ];
+  const activePatients = pacientes.filter(patient=>patient.activo!==false);
+  activePatients.forEach(patient=>{
+    const baseline = getActiveEvaluation(patient);
+    const program = patient.sessionProgram;
+    const add = (group,tab,action)=>pendingGroups[group].items.push({patient,tab,action});
+    if (patient.evaluationDraft?.assessmentMode==="full") add(0,"retomar-evaluacion","Retomar evaluación");
+    else if (patient.supervisedSessionDraft) add(0,"sesiones","Retomar sesión");
+    else if (!baseline) add(1,"perfil-cognitivo","Abrir evaluación");
+    else if (program?.baselineId !== nfProgramBaselineId(patient)) add(2,"intervencion","Preparar programa");
+    else {
+      const completed = new Set((patient.sesiones || []).filter(session=>
+        session.programSession?.programId===program.id).map(session=>session.programSession.number));
+      const next = program.sessions?.find(session=>!completed.has(session.number));
+      if (next) add(3,"sesiones",`Revisar sesión ${next.number}`);
+    }
+  });
 
   // Últimas sesiones (actividad reciente)
   const actividadReciente = pacientes
@@ -15932,85 +15923,27 @@ function DashboardProfesional({ user }) {
 
   if (loading) return <div style={{ textAlign: "center", padding: 60, color: COLORS.textMuted }}>Cargando...</div>;
 
-  const professionalFirstName=(user?.nombre || user?.displayName || "").split(" ")[0] || "";
+  if (loadError) return <Card><p role="alert">No se pudo cargar el panel clínico.</p>
+    <BtnSecondary onClick={()=>window.location.reload()}>Reintentar</BtnSecondary></Card>;
+
   return (
     <>
-      <Card className="nf-v2-dashboard-hero">
-        <div className="nf-v2-dashboard-hero__content">
-          <div className="nf-v2-dashboard-hero__mark"><NeuroFlexMark size={72}/></div>
-          <div>
-            <div className="nf-v2-dashboard-kicker">Resumen clínico</div>
-            <h2>{professionalFirstName ? `Hola, ${professionalFirstName}` : "Panel profesional"}</h2>
-            <p>Una vista rápida de pacientes, evaluaciones, sesiones y evolución terapéutica.</p>
-          </div>
-        </div>
-      </Card>
-      {/* Stats principales */}
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(125px, 1fr))", gap: 16, marginBottom: 24 }}>
-        <StatCard icon="users" label="Pacientes" value={total} sub={`${activos} activos`} color={COLORS.primary} />
-        <StatCard icon="calendar" label="Sesiones totales" value={totalSesiones} color={COLORS.accent} />
-        <StatCard
-          icon="trend"
-          label="Progreso promedio"
-          value={typeof progresoPromedio === "number" ? `${progresoPromedio > 0 ? "+" : ""}${progresoPromedio} pts` : "—"}
-          sub={typeof progresoPromedio === "number"
-            ? `Cambio descriptivo · ${deltasProgreso.length} paciente(s)`
-            : "Requiere ≥2 sesiones cuantificables"}
-          color={typeof progresoPromedio === "number"
-            ? (progresoPromedio > 0 ? COLORS.success : progresoPromedio < 0 ? COLORS.error : COLORS.textMuted)
-            : COLORS.textMuted}
-        />
-        <StatCard
-          icon="report"
-          label="Con evaluación válida"
-          value={conEval}
-          sub={evaluacionesSinLineaBase > 0
-            ? `${evaluacionesSinLineaBase} sin línea base válida`
-            : `de ${total} pacientes`}
-          color={COLORS.info}
-        />
+      <div style={{marginBottom:18}}>
+        <h2>Pendientes clínicos</h2>
+        <p style={{color:COLORS.textMuted}}>{activePatients.length} pacientes activos</p>
       </div>
-
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: 20, marginBottom: 20 }}>
-        {/* Pacientes más activos */}
-        <Card>
-          <div className="nf-dashboard-section-title"><span className="nf-dashboard-title-icon"><NFIcon name="users" size={18} color={COLORS.primary}/></span><div><p>Pacientes más activos</p><span>Seguimiento por número de sesiones</span></div></div>
-          {masActivos.length === 0 ? (
-            <p style={{ color: COLORS.textMuted, fontSize: "max(.85rem, var(--nf-readable-size, 0px))" }}>Sin sesiones registradas aún.</p>
-          ) : masActivos.map((p, i) => (
-            <div key={p.id} style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "10px 0", borderBottom: `1px solid ${COLORS.border}` }}>
-              <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-                <span style={{ fontWeight: 900, color: COLORS.textMuted, fontSize: "max(.85rem, var(--nf-readable-size, 0px))", width: 16 }}>{i + 1}</span>
-                <Avatar name={p.nombre} size={32} />
-                <div>
-                  <p style={{ margin: 0, fontWeight: 600, fontSize: "max(.85rem, var(--nf-readable-size, 0px))" }}>{p.nombre}</p>
-                  <p style={{ margin: 0, fontSize: "max(.72rem, var(--nf-readable-size, 0px))", color: COLORS.textMuted }}>{p.edad} años</p>
-                </div>
-              </div>
-              <Badge label={`${p.sesiones?.length || 0} sesiones`} color={COLORS.primary} />
-            </div>
-          ))}
-        </Card>
-
-        {/* Pacientes que más mejoraron */}
-        <Card>
-          <div className="nf-dashboard-section-title"><span className="nf-dashboard-title-icon"><NFIcon name="trend" size={18} color={COLORS.primary}/></span><div><p>Mayor progreso</p><span>Cambio entre sesiones cuantificables</span></div></div>
-          {masProgreso.length === 0 ? (
-            <p style={{ color: COLORS.textMuted, fontSize: "max(.85rem, var(--nf-readable-size, 0px))" }}>Se necesitan al menos 2 sesiones por paciente.</p>
-          ) : masProgreso.map((p, i) => (
-            <div key={p.id} style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "10px 0", borderBottom: `1px solid ${COLORS.border}` }}>
-              <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-                <span style={{ fontWeight: 900, color: COLORS.textMuted, fontSize: "max(.85rem, var(--nf-readable-size, 0px))", width: 16 }}>{i + 1}</span>
-                <Avatar name={p.nombre} size={32} />
-                <p style={{ margin: 0, fontWeight: 600, fontSize: "max(.85rem, var(--nf-readable-size, 0px))" }}>{p.nombre}</p>
-              </div>
-              <Badge
-                label={`${p.mejora > 0 ? "+" : ""}${p.mejora} pts`}
-                color={p.mejora > 0 ? COLORS.success : p.mejora < 0 ? COLORS.error : COLORS.textMuted}
-              />
-            </div>
-          ))}
-        </Card>
+      <div className="nf-program-grid" style={{marginBottom:22}}>
+        {pendingGroups.map(group=><Card key={group.title} style={{padding:17}}>
+          <div className="nf-dashboard-section-title">
+            <span className="nf-dashboard-title-icon"><NFLineIcon name={group.icon} size={18}/></span>
+            <div><h3 style={{fontSize:"1rem"}}>{group.title}</h3><strong style={{color:group.color}}>{group.items.length}</strong></div>
+          </div>
+          {group.items.length ? group.items.map(({patient,tab,action})=><div key={patient.id}
+            style={{padding:"10px 0",borderTop:`1px solid ${COLORS.border}`}}>
+            <p style={{fontWeight:700,marginBottom:4}}>{patient.nombre}</p>
+            <BtnSecondary onClick={()=>onOpen(patient,tab)}>{action}</BtnSecondary>
+          </div>) : <p style={{color:COLORS.textMuted}}>Sin pendientes.</p>}
+        </Card>)}
       </div>
 
       {/* Actividad reciente */}
@@ -16053,44 +15986,6 @@ function DashboardProfesional({ user }) {
         ))}
       </Card>
 
-      {/* Rendimiento por dominio: solo líneas base válidas */}
-      <Card>
-        <div className="nf-dashboard-section-title" style={{marginBottom:6}}><span className="nf-dashboard-title-icon"><NFIcon name="brain" size={18} color={COLORS.cognitive}/></span><div><p>Rendimiento promedio por dominio cognitivo</p><span>Resumen descriptivo de líneas base válidas</span></div></div>
-        <p style={{ fontSize: "max(.75rem, var(--nf-readable-size, 0px))", color: COLORS.textMuted, marginBottom: 16, lineHeight: 1.5 }}>
-          Basado únicamente en líneas base válidas ({conEval} paciente(s)). Un 0% representa un resultado cuantificable real; la ausencia de datos o la valoración profesional se muestran por separado.
-        </p>
-
-        {Object.keys(DOMINIOS_ADULTO).map(id => {
-          const dom = DOMINIOS_ADULTO[id];
-          const agg = getDashboardDomainAggregate(pacientes, id);
-
-          if (agg.type === "numeric") {
-            return (
-              <div key={id} style={{ marginBottom: 12 }}>
-                <div style={{ display: "flex", justifyContent: "space-between", gap:10, marginBottom: 4 }}>
-                  <span style={{ fontSize: "max(.82rem, var(--nf-readable-size, 0px))", fontWeight: 600, display:"inline-flex", alignItems:"center", gap:8, color:COLORS.textPrimary }}><span className="nf-domain-mini-icon"><NFLineIcon name={dom.icon || "default"} size={16}/></span>{dom.label}</span>
-                  <span style={{ fontWeight: 700, color: gradeColor(agg.value), fontSize: "max(.82rem, var(--nf-readable-size, 0px))" }}>
-                    {agg.value}% <span style={{ color:COLORS.textMuted,fontWeight:500,fontSize:"max(.65rem, var(--nf-readable-size, 0px))" }}>n={agg.n}</span>
-                  </span>
-                </div>
-                <ProgressBar value={agg.value} color={gradeColor(agg.value)} height={8} />
-              </div>
-            );
-          }
-
-          return (
-            <div key={id} style={{ marginBottom: 10, padding:"8px 10px", borderRadius:9, background:COLORS.bg, display:"flex",justifyContent:"space-between",gap:10,alignItems:"center" }}>
-              <span style={{ fontSize: "max(.82rem, var(--nf-readable-size, 0px))", fontWeight: 600, display:"inline-flex", alignItems:"center", gap:8, color:COLORS.textPrimary }}><span className="nf-domain-mini-icon"><NFLineIcon name={dom.icon || "default"} size={16}/></span>{dom.label}</span>
-              <span style={{
-                fontSize:"max(.7rem, var(--nf-readable-size, 0px))",fontWeight:700,
-                color:agg.type==="review" ? COLORS.accent : COLORS.textMuted
-              }}>
-                {agg.type === "review" ? "Valoración profesional" : "Sin datos"}
-              </span>
-            </div>
-          );
-        })}
-      </Card>
     </>
   );
 }
@@ -16799,8 +16694,8 @@ function PerfilPaciente({ paciente: pacienteInit, onVolver, profesionalUid, onIn
   const [paciente, setPaciente] = useState(pacienteInit);
   useEffect(() => { setPaciente(pacienteInit); }, [pacienteInit]);
   const setPac = (p) => { setPaciente(p); onPacienteUpdate?.(p); };
-  const [tab, setTab] = useState(initialTab);
-  const [showEval, setShowEval] = useState(false);
+  const [tab, setTab] = useState(initialTab==="retomar-evaluacion" ? "perfil-cognitivo" : initialTab);
+  const [showEval, setShowEval] = useState(initialTab==="retomar-evaluacion" && pacienteInit.evaluationDraft?.assessmentMode==="full");
   const savingEvaluation = useRef(false);
   const [reportSessionNumber, setReportSessionNumber] = useState(null);
   const TABS = [
@@ -21840,11 +21735,12 @@ export default function App() {
 
     // Profesional
     if (role === "profesional") {
-      if (screen === "dashboard") return <DashboardProfesional user={currentUser} />;
+      if (screen === "dashboard") return <DashboardProfesional user={currentUser} onOpen={(patient,tab)=>{setSelectedPaciente({...patient,dashboardTab:tab});setScreen("pacientes");}} />;
       if (screen === "pacientes") {
         if (selectedPaciente) return (
           <PerfilPacienteWrapper
             paciente={selectedPaciente}
+            initialTab={selectedPaciente.dashboardTab || "info"}
             onVolver={() => setSelectedPaciente(null)}
             profesionalUid={currentUser.uid}
           />
