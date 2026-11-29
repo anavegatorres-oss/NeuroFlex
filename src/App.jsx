@@ -731,13 +731,18 @@ body{background:
 .nf-orientation-inputs{display:grid;gap:8px}
 .nf-guided-practice{width:min(100%,900px);margin-inline:auto}
 .nf-guided-practice .nf-practice-prompt{
-  margin:clamp(18px,4dvh,42px) 0 clamp(14px,3dvh,28px);
+  margin:14px auto 16px;
   font-size:clamp(1.2rem,2.6vw,1.55rem);
   font-weight:750;
   line-height:1.45;
 }
-.nf-practice-options{display:grid;gap:clamp(12px,2.8dvh,26px)}
-.nf-practice-options button{min-height:clamp(54px,9dvh,96px);font-size:clamp(1.06rem,2vw,1.25rem)!important}
+.nf-practice-options{display:grid;gap:10px}
+.nf-practice-options--short{grid-template-columns:repeat(auto-fit,minmax(min(100%, 100px),1fr))}
+.nf-practice-options--short button{text-align:center!important}
+.nf-guided-practice .nf-task-ready-mark{width:38px;height:38px;margin-bottom:6px}
+.nf-guided-practice .nf-practice-options button:disabled{opacity:1;color:#263851}
+.nf-practice-continue{position:sticky;bottom:0;z-index:1;background:#fff;padding:10px 0 4px}
+.nf-practice-options button{min-height:50px;font-size:clamp(1.06rem,2vw,1.25rem)!important}
 .nf-orientation-menu{background:#fff;border:1px solid #B5C8DD;border-radius:10px}
 .nf-dropdown-disabled{width:100%;min-height:48px;color:#405574}
 .nf-orientation-menu summary{padding:12px;color:#253B55;font-size:1.08rem;font-weight:650;cursor:pointer}
@@ -6984,9 +6989,9 @@ function F61EvaluationPreparation({ taskId, paciente, onReady }) {
       {stage==="practice"&&<div className="nf-guided-practice">
         <div style={{textAlign:"center",marginBottom:16}}><div className="nf-task-ready-mark"><NFLineIcon name="plan" size={25}/></div><h3 style={{margin:"4px 0"}}>Práctica guiada</h3><p style={{margin:0,color:"var(--nf-activity-muted, "+COLORS.textMuted+")",fontSize:"var(--nf-activity-text, .76rem)"}}>Esta práctica no afecta el resultado de la evaluación.</p></div>
         <p className="nf-practice-prompt">{practice.prompt}</p>
-        <div className="nf-practice-options">{practice.options.map(opt=><button key={opt} disabled={selected!==null} onClick={()=>setSelected(opt)} style={{padding:mayor?16:13,borderRadius:11,border:`2px solid ${selected===null?COLORS.border:opt===practice.answer?COLORS.success:selected===opt?COLORS.warning:COLORS.border}`,background:selected!==null&&opt===practice.answer?COLORS.success+"10":"#fff",fontWeight:700,textAlign:"left"}}>{opt}</button>)}</div>
+        <div className={practice.options.every(opt=>opt.length<=12)?"nf-practice-options nf-practice-options--short":"nf-practice-options"}>{practice.options.map(opt=><button key={opt} disabled={selected!==null} onClick={()=>setSelected(opt)} style={{padding:mayor?16:13,borderRadius:11,border:`2px solid ${selected===null?COLORS.border:opt===practice.answer?COLORS.success:selected===opt?COLORS.warning:COLORS.border}`,background:selected!==null&&opt===practice.answer?COLORS.success+"10":"#fff",fontWeight:700,textAlign:"left"}}>{opt}</button>)}</div>
         {selected!==null&&<div style={{marginTop:14,padding:13,borderRadius:10,background:(correct?COLORS.success:COLORS.warning)+"10",lineHeight:1.55,fontSize:mayor?"var(--nf-activity-text, .98rem)":"var(--nf-activity-text, .8rem)"}}>{correct?practice.correct:practice.wrong}</div>}
-        {selected!==null&&<BtnPrimary onClick={()=>setStage("ready")} style={{width:"100%",marginTop:16}}>Continuar</BtnPrimary>}
+        {selected!==null&&<div className="nf-practice-continue"><BtnPrimary onClick={()=>setStage("ready")} style={{width:"100%"}}>Continuar</BtnPrimary></div>}
       </div>}
 
       {stage==="ready"&&<div style={{textAlign:"center"}}>
