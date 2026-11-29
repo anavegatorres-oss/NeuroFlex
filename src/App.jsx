@@ -67,11 +67,24 @@ const FONTS = {
 const baseStyles = `
 .nf-worklist{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:18px;align-items:start;text-transform:none}
 .nf-worklist h2{font-size:1.18rem}
-.nf-agenda-week{display:grid;grid-template-columns:repeat(7,minmax(108px,1fr));gap:5px;min-width:790px}
-.nf-agenda-day{background:#F5F7FC;border-radius:9px;min-height:148px;padding:8px;overflow-wrap:anywhere}
-.nf-agenda-day button{display:block;width:100%;text-align:left;background:#E6F5F2;color:#21594F;border:0;border-inline-start:3px solid #39958A;border-radius:6px;padding:6px;margin-top:6px}
-.nf-agenda-day button[data-evaluation=true]{background:#F1EAF9;color:#593D80;border-color:#9672BC}
-.nf-agenda-day button[aria-pressed=true]{outline:2px solid currentColor;outline-offset:-1px}
+.nf-agenda-scroll{overflow-x:auto}
+.nf-agenda-week{width:100%;border-spacing:0;table-layout:fixed;border:1px solid #D9E2F1;border-radius:10px;overflow:hidden;font-size:.84rem}
+.nf-agenda-week th,.nf-agenda-week td{border-bottom:1px solid #DFE6F2;border-inline-end:1px solid #DFE6F2;padding:5px;vertical-align:top}
+.nf-agenda-week thead th{background:#EEEDF9;color:#252951;text-align:center;padding:8px 2px}
+.nf-agenda-week thead th:first-child{width:3.2rem}
+.nf-agenda-week tbody th{color:#536883;font-weight:600;text-align:right}
+.nf-agenda-week td{height:36px}
+.nf-agenda-week tr>*:last-child{border-inline-end:0}
+.nf-agenda-week tbody tr:last-child>*{border-bottom:0}
+.nf-agenda-event{display:block;width:100%;text-align:left;background:#DFF4EF;color:#185A52;border:0;border-inline-start:3px solid #39958A;border-radius:6px;padding:5px;overflow-wrap:anywhere;line-height:1.23}
+.nf-agenda-event+button{margin-top:4px}
+.nf-agenda-event[data-evaluation=true]{background:#F0E8FC;color:#593D80;border-color:#9672BC}
+.nf-agenda-event[aria-pressed=true]{outline:2px solid currentColor;outline-offset:-1px}
+.nf-agenda-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.nf-agenda-upcoming{padding:10px;border:1px solid #DFE6F2;border-inline-start:3px solid #39958A;border-radius:9px;margin-top:9px;background:#F8FBFD;flex-wrap:wrap}
+.nf-agenda-upcoming[data-selected=true]{background:#E8F7F4;border-color:#ABDAD4;border-inline-start-color:#39958A}
+.nf-agenda-fold summary{cursor:pointer;font-weight:750;color:#233D59;padding:8px 0}
+@media(max-width:620px){.nf-agenda-week{min-width:525px}}
 .nf-agenda-controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:12px 0}
 .nf-agenda-save{justify-self:start;background:#287F83;color:#fff;border:0;border-radius:9px;padding:9px 14px;font-weight:700}
 .nf-agenda-editor label{display:grid;gap:4px}
@@ -11042,7 +11055,7 @@ function AssessmentV2RecommendationsPanel({ evalData }) {
       Las recomendaciones se generan a partir de calidad de evidencia, repetición de patrones y errores observables. Las cifras internas se muestran como descripción, no como puntos de corte clínicos. La decisión final sigue siendo profesional.
     </p>
     {actionable.length?<div style={{display:"grid",gap:8}}>{actionable.map(renderRec)}</div>:<div style={{fontSize:"max(.76rem, var(--nf-readable-size, 0px))",color:COLORS.textMuted,padding:12,background:COLORS.bg,borderRadius:9}}>No se generaron prioridades automáticas altas o medias. Revisar el perfil antes de definir objetivos.</div>}
-    {maintenance.length>0 && <details style={{marginTop:12}}>
+    {maintenance.length>0 && <details className="nf-agenda-fold" style={{marginTop:12}}>
       <summary style={{cursor:"pointer",fontSize:"max(.75rem, var(--nf-readable-size, 0px))",fontWeight:700,color:COLORS.textSecond}}>Ver áreas sugeridas para mantenimiento ({maintenance.length})</summary>
       <div style={{display:"grid",gap:8,marginTop:8}}>{maintenance.map(renderRec)}</div>
     </details>}
@@ -15894,7 +15907,7 @@ function getPatientProgressDelta(paciente) {
   return quant[quant.length - 1] - quant[0];
 }
 
-const NF_AGENDA_DAYS = ["Lun","Mar","Mié","Jue","Vie","Sáb","Dom"];
+const NF_AGENDA_DAYS = ["Lun","Mar","Mié","Jue","Vie","Sáb"];
 function nfAgendaDate(date=new Date()) {
   return date.toLocaleDateString("sv-SE",{timeZone:"America/Bogota"});
 }
@@ -15911,7 +15924,8 @@ function nfAgendaAppointments(patients,start,length) {
     patients.flatMap(patient=>{
       const schedule=patient.clinicalSchedule;
       if (!schedule?.start || date<schedule.start || (schedule.end && date>schedule.end)) return [];
-      const time=schedule.times?.[nfAgendaWeekday(date)];
+      const weekday=nfAgendaWeekday(date);
+      const time=weekday<NF_AGENDA_DAYS.length ? schedule.times?.[weekday] : null;
       return time ? [{id:`${patient.id}:${date}`,date,time,patient}] : [];
     }).sort((a,b)=>a.time.localeCompare(b.time))
   );
@@ -15921,7 +15935,7 @@ function NFAgendaEditor({patients,onSave,user}) {
   const [id,setId]=useState("");
   const [start,setStart]=useState(nfAgendaDate);
   const [end,setEnd]=useState("");
-  const [times,setTimes]=useState(Array(7).fill(""));
+  const [times,setTimes]=useState(Array(NF_AGENDA_DAYS.length).fill(""));
   const [busy,setBusy]=useState(false);
   const [notice,setNotice]=useState("");
   const choose=patientId=>{
@@ -15929,7 +15943,7 @@ function NFAgendaEditor({patients,onSave,user}) {
     setId(patientId);
     setStart(current?.start || nfAgendaDate());
     setEnd(current?.end || "");
-    setTimes(Array.from({length:7},(_,index)=>current?.times?.[index] || ""));
+    setTimes(NF_AGENDA_DAYS.map((_,index)=>current?.times?.[index] || ""));
     setNotice("");
   };
   const save=async event=>{
@@ -15953,8 +15967,7 @@ function NFAgendaEditor({patients,onSave,user}) {
     } finally {setBusy(false);}
   };
 
-  return <details className="nf-agenda-editor" style={{margin:"14px 0"}}>
-    <summary>Editar horario de un paciente</summary>
+  return <div className="nf-agenda-editor" style={{margin:"14px 0"}}>
     <form onSubmit={save} style={{display:"grid",gap:12,marginTop:10}}>
       <label>Paciente<select required value={id} disabled={busy} onChange={event=>choose(event.target.value)}>
         <option value="">Seleccionar paciente</option>
@@ -15973,12 +15986,13 @@ function NFAgendaEditor({patients,onSave,user}) {
       </>}
       {notice && <p role="status">{notice}</p>}
     </form>
-  </details>;
+  </div>;
 }
 
 function DashboardProfesional({ user, onOpen }) {
   const [pacientes, setPacientes] = useState([]);
   const [status,setStatus] = useState("loading");
+  const [editingSchedule,setEditingSchedule]=useState(false);
   const [weekOffset,setWeekOffset] = useState(0);
   const [selectedAppointment,setSelectedAppointment] = useState(null);
   const [now,setNow] = useState(()=>new Date());
@@ -16060,7 +16074,11 @@ function DashboardProfesional({ user, onOpen }) {
   const today=nfAgendaDate(now);
   const weekStart=nfAgendaShift(today,weekOffset*7-nfAgendaWeekday(today));
   const weekDays=NF_AGENDA_DAYS.map((_,index)=>nfAgendaShift(weekStart,index));
-  const week=nfAgendaAppointments(activePatients,weekStart,7);
+  const week=nfAgendaAppointments(activePatients,weekStart,NF_AGENDA_DAYS.length);
+  const eventHour=item=>Number(item.time.split(":")[0]);
+  const firstHour=Math.min(8,...week.map(eventHour));
+  const lastHour=Math.max(17,...week.map(eventHour));
+  const hours=Array.from({length:lastHour-firstHour+1},(_,index)=>index+firstHour);
   const upcoming=nfAgendaAppointments(activePatients,today,28).filter(item=>
     new Date(`${item.date}T${item.time}:00-05:00`).getTime()+25*60000>=now.getTime());
   const pending=pendingGroups.flatMap(group=>group.items);
@@ -16075,28 +16093,39 @@ function DashboardProfesional({ user, onOpen }) {
   return (
     <div className="nf-worklist">
       <Card style={{padding:20,minWidth:0}}>
-        <h2>Agenda clínica</h2>
+        <div className="nf-agenda-heading">
+          <h2>Agenda clínica</h2>
+          <BtnPrimary aria-expanded={editingSchedule} onClick={()=>setEditingSchedule(value=>!value)}>
+            {editingSchedule?"Cerrar editor":"+ Agendar paciente"}
+          </BtnPrimary>
+        </div>
         <div className="nf-agenda-controls">
           <BtnSecondary aria-label="Semana anterior" onClick={()=>{setWeekOffset(value=>value-1);setSelectedAppointment(null);}}>←</BtnSecondary>
-          <strong>{shortDate(weekStart)} – {shortDate(weekDays[6])}</strong>
+          <strong>{shortDate(weekStart)} – {shortDate(weekDays[weekDays.length-1])}</strong>
           <BtnSecondary aria-label="Semana siguiente" onClick={()=>{setWeekOffset(value=>value+1);setSelectedAppointment(null);}}>→</BtnSecondary>
           <BtnSecondary onClick={()=>{setWeekOffset(0);setSelectedAppointment(null);}}>Hoy</BtnSecondary>
         </div>
-        <NFAgendaEditor user={user} patients={activePatients} onSave={(id,clinicalSchedule)=>{
+        {editingSchedule && <NFAgendaEditor user={user} patients={activePatients} onSave={(id,clinicalSchedule)=>{
           setNow(new Date());
           setPacientes(current=>current.map(patient=>patient.id===id?{...patient,clinicalSchedule}:patient));
-        }}/>
-        <div style={{overflowX:"auto"}}>
-          <div className="nf-agenda-week">
-            {weekDays.map((date,index)=><div className="nf-agenda-day" key={date}>
-              <strong>{NF_AGENDA_DAYS[index]} {Number(date.slice(-2))}</strong>
-              {week.filter(item=>item.date===date).map(item=><button key={item.id} type="button"
-                aria-pressed={item.id===selectedAppointment} data-evaluation={!getActiveEvaluation(item.patient)}
-                onClick={()=>setSelectedAppointment(current=>current===item.id?null:item.id)}>
-                <strong>{item.time}</strong><br/>{item.patient.nombre}
-              </button>)}
-            </div>)}
-          </div>
+        }}/>}
+        <div className="nf-agenda-scroll">
+          <table className="nf-agenda-week" aria-label="Agenda semanal de lunes a sábado">
+            <thead><tr><th scope="col">Hora</th>{weekDays.map((date,index)=><th key={date} scope="col">
+              {NF_AGENDA_DAYS[index]} {Number(date.slice(-2))}
+            </th>)}</tr></thead>
+            <tbody>{hours.map(hour=><tr key={hour}>
+              <th scope="row">{hour}:00</th>
+              {weekDays.map(date=><td key={date}>
+                {week.filter(item=>item.date===date && eventHour(item)===hour).map(item=><button
+                  className="nf-agenda-event" key={item.id} type="button"
+                  aria-pressed={item.id===selectedAppointment} data-evaluation={!getActiveEvaluation(item.patient)}
+                  onClick={()=>setSelectedAppointment(current=>current===item.id?null:item.id)}>
+                  <strong>{item.time} · {item.patient.nombre}</strong><br/>{actionFor(item).action}
+                </button>)}
+              </td>)}
+            </tr>)}</tbody>
+          </table>
         </div>
       </Card>
       <div style={{minWidth:0}}>
@@ -16104,11 +16133,14 @@ function DashboardProfesional({ user, onOpen }) {
         <h2>Próximas citas</h2>
         {nextAppointments.length ? nextAppointments.map(item=>{
           const action=actionFor(item);
-          return <div key={item.id} className="nf-worklist-row">
+          return <div key={item.id} className="nf-worklist-row nf-agenda-upcoming" data-selected={item.id===selectedAppointment}>
             <div><small>{shortDate(item.date)} · {item.time}</small><strong>{item.patient.nombre}</strong></div>
             <BtnSecondary onClick={()=>onOpen(item.patient,action.tab)}>{action.action}</BtnSecondary>
           </div>;
-        }) : <p>Sin citas en los próximos 28 días.</p>}
+        }) : <div style={{padding:"16px 0",textAlign:"center"}}>
+          <p style={{marginBottom:10}}>Todavía no hay citas programadas.</p>
+          {!editingSchedule && <BtnSecondary onClick={()=>setEditingSchedule(true)}>+ Agendar paciente</BtnSecondary>}
+        </div>}
         {!!unscheduled.length && <details style={{marginTop:12}}>
           <summary>Pendientes sin cita · {unscheduled.length}</summary>
           {unscheduled.map(({patient,action,tab})=><div key={patient.id} className="nf-worklist-row">
@@ -16118,7 +16150,7 @@ function DashboardProfesional({ user, onOpen }) {
       </Card>
       {/* Actividad reciente */}
       <Card style={{ marginBottom: 20 }}>
-        <div className="nf-dashboard-section-title"><span className="nf-dashboard-title-icon"><NFIcon name="history" size={18} color={COLORS.primary}/></span><div><p>Actividad reciente</p><span>Últimas sesiones registradas</span></div></div>
+        <details className="nf-agenda-fold"><summary>Actividad reciente</summary>
         {actividadReciente.length === 0 ? (
           <div style={{ textAlign: "center", padding: "24px 0" }}>
             <p style={{ color: COLORS.textMuted }}>No hay sesiones registradas aún.</p>
@@ -16154,6 +16186,7 @@ function DashboardProfesional({ user, onOpen }) {
             </div>
           </div>
         ))}
+        </details>
       </Card>
 
       </div>
