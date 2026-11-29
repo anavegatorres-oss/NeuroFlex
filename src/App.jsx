@@ -347,7 +347,10 @@ const baseStyles = `
 .nf-eval-instruction > p{justify-content:center;text-align:center}
 .nf-eval-instruction > p > svg{flex-shrink:0}
 .nf-question-audio{display:flex;justify-content:center;margin:12px 0 16px}
-.nf-question-text{max-width:56ch;margin:0 auto;text-align:center;font-size:max(1.1rem,var(--nf-activity-text, 1rem));font-weight:750;line-height:1.45}
+.nf-fluency-prompt.nf-question-text{margin-block:16px 20px}
+.nf-evaluation-focus .nf-v2-eval-head h2{font-size:clamp(1rem,2vw,1.3rem)!important}
+.nf-evaluation-focus .nf-v2-domain-pill{font-size:.75rem!important}
+.nf-question-text{max-width:56ch;margin:0 auto;text-align:center;font-size:clamp(1.2rem,2.4vw,1.65rem);font-weight:800;line-height:1.45}
 .nf-text-options{margin-top:18px;gap:14px}
 .nf-text-options > button{min-height:56px;font-size:var(--nf-activity-text, 1rem);line-height:1.35;overflow-wrap:anywhere}
 .nf-protected-stimulus-zone:before,.nf-protected-stimulus-zone:after{display:none!important;content:none!important}
@@ -1452,20 +1455,27 @@ const NF_STIMULUS_OBJECTS = {
   magnet:"Imán",accordion:"Acordeón",sun:"Sol"
 };
 
+const NF_PHOTOGRAPHIC_OBJECTS = new Set([
+  "apple","ball","balloon","book","cactus","clock","flower","fish","gift","house","lemon","magnet","moon","phone","scissors","sun","thermometer","violin",
+]);
 const NF_OBJECT_PNGS = {
+  bell: "/neuroflex-assets/stimuli/objects/campana.png",
+  compass: "/neuroflex-assets/stimuli/objects/brujula.png",
+  ladder: "/neuroflex-assets/stimuli/objects/escalera.png",
+  magnet: "/neuroflex-assets/stimuli/objects/magnet.png",
   leaf: "/neuroflex-assets/stimuli/objects/hoja.png",
   umbrella: "/neuroflex-assets/stimuli/objects/umbrella.png",
   key: "/neuroflex-assets/stimuli/objects/key.png",
   anchor: "/neuroflex-assets/stimuli/objects/anchor.png",
 };
 
-function NFObjectPng({src, size, label}) {
+function NFObjectPng({src, size, label, clipPath}) {
   return <img src={src} alt={label} width={size} height={size} draggable={false}
-    style={{display:"block",objectFit:"contain",margin:"0 auto"}}/>;
+    style={{display:"block",objectFit:"contain",margin:"0 auto",clipPath}}/>;
 }
 
-function NFStimulusObject({kind,size=58,stroke="#12265A",accent="#2A9D8F",label=null}) {
-  const png=NF_OBJECT_PNGS[kind];
+function NFStimulusObject({kind,size=58,stroke="#12265A",accent="#2A9D8F",label=null,photographic=false}) {
+  const png=NF_OBJECT_PNGS[kind] || (photographic && NF_PHOTOGRAPHIC_OBJECTS.has(kind) ? `/neuroflex-assets/stimuli/${kind==="fish"?"animals":"objects"}/${kind}.png` : null);
   if(png) return <NFObjectPng src={png} size={size} label={label||NF_STIMULUS_OBJECTS[kind]}/>;
   const c={fill:"none",stroke,strokeWidth:2.15,strokeLinecap:"round",strokeLinejoin:"round"};
   const a={...c,stroke:accent};
@@ -1542,7 +1552,12 @@ function NFColoredRuleStimulus({shape="circle",color="#2D4E8A",size=112}) {
   return <NFStimulusShape id={id} size={size} stroke="#233044" fillColor={color}/>;
 }
 
-function NFPartialObject({kind,size=120,mask="right"}) {
+function NFPartialObject({kind,size=120,mask="right",photographic=false}) {
+  if(photographic){
+    const insets={right:"0 36% 0 0",left:"0 0 0 34%",top:"35% 0 0 0",bottom:"0 0 36% 0"};
+    const src=NF_OBJECT_PNGS[kind] || `/neuroflex-assets/stimuli/objects/${kind}.png`;
+    return <NFObjectPng src={src} size={size} label="Figura incompleta" clipPath={`inset(${insets[mask]})`}/>;
+  }
   const masks={
     right:{right:0,top:"20%",width:"28%",height:"56%"},
     left:{left:0,top:"24%",width:"26%",height:"54%"},
@@ -2113,7 +2128,7 @@ const ASSESSMENT_TASKS_V2 = {
     limitations: ["Necesita integrarse longitudinalmente dentro de la batería."],
   },
   "NF-E12": {
-    id: "NF-E12", name: "¿Qué es?", version: "2.2",
+    id: "NF-E12", name: "¿Qué es?", version: "2.3",
     primaryDomain: "lenguaje", secondaryDomains: ["gnosias"],
     processes: ["denominacion","acceso_lexico"],
     conceptualReferences: ["Boston Naming / paradigmas de denominación"],
@@ -2253,7 +2268,7 @@ const ASSESSMENT_TASKS_V2 = {
     limitations: ["La interacción táctil no equivale a construcción manipulativa física."],
   },
   "NF-E22": {
-    id: "NF-E22", name: "Figura incompleta", version: "2.0",
+    id: "NF-E22", name: "Figura incompleta", version: "2.2",
     primaryDomain: "gnosias", secondaryDomains: ["visuoespacial"],
     processes: ["cierre_visual","reconocimiento_visual"],
     conceptualReferences: ["Paradigmas de cierre visual / reconocimiento perceptual"],
@@ -2267,7 +2282,7 @@ const ASSESSMENT_TASKS_V2 = {
     limitations: ["No diagnostica agnosia; el rendimiento puede depender de agudeza visual y tamaño de pantalla."],
   },
   "NF-E23": {
-    id: "NF-E23", name: "Figura y fondo", version: "2.0",
+    id: "NF-E23", name: "Figura y fondo", version: "2.2",
     primaryDomain: "gnosias", secondaryDomains: ["atencion","velocidad_proc"],
     processes: ["figura_fondo","discriminacion_visual","selectiva"],
     conceptualReferences: ["Figura-fondo / búsqueda visual"],
@@ -2295,7 +2310,7 @@ const ASSESSMENT_TASKS_V2 = {
     limitations: ["No demuestra por sí sola desempeño real en actividades de la vida diaria."],
   },
   "NF-E25": {
-    id: "NF-E25", name: "Compra inteligente", version: "2.0",
+    id: "NF-E25", name: "Compra inteligente", version: "2.2",
     primaryDomain: "cognicion_funcional", secondaryDomains: ["razonamiento","atencion","planificacion"],
     processes: ["calculo_funcional","planificacion_cotidiana","resolucion_problemas"],
     conceptualReferences: ["Paradigmas de cognición funcional / manejo de compras"],
@@ -2309,7 +2324,7 @@ const ASSESSMENT_TASKS_V2 = {
     limitations: ["Los precios son ficticios y la tarea no equivale a independencia financiera cotidiana."],
   },
   "NF-E26": {
-    id: "NF-E26", name: "Sigue las instrucciones", version: "2.0",
+    id: "NF-E26", name: "Sigue las instrucciones", version: "2.1",
     primaryDomain: "cognicion_funcional", secondaryDomains: ["lenguaje","memoria_trabajo","atencion"],
     processes: ["seguimiento_instrucciones","secuenciacion","comprension","mantenimiento"],
     conceptualReferences: ["Paradigmas de seguimiento de instrucciones multietapa"],
@@ -2410,7 +2425,7 @@ const ASSESSMENT_TASKS_V2 = {
     limitations:["No diagnostica apraxia; requiere observación clínica presencial o por video y consideración de limitaciones motoras/sensoriales."],
   },
   "NF-E34": {
-    id:"NF-E34", name:"Aprendizaje visual progresivo", version:"1.0",
+    id:"NF-E34", name:"Aprendizaje visual progresivo", version:"1.2",
     primaryDomain:"memoria_visual", secondaryDomains:["visuoespacial","atencion"],
     processes:["codificacion","aprendizaje","organizacion","evocacion","reconocimiento"],
     conceptualReferences:["Paradigmas de aprendizaje visual repetido"],
@@ -7891,36 +7906,8 @@ function EvaluationV2Phase35Block({ paciente, onExit }) {
 
 
 // ─── FASE 36 · NF-E12–NF-E17 · LENGUAJE Y RAZONAMIENTO ─────────────────────
-function NFNamingObject({ kind, size = 150 }) {
-  const png=NF_OBJECT_PNGS[kind];
-  if(png) return <NFObjectPng src={png} size={size} label="Objeto para denominar"/>;
-  const stroke=COLORS.primary;
-  const common={fill:"none",stroke,strokeWidth:5,strokeLinecap:"round",strokeLinejoin:"round"};
-  const style={display:"block",width:size,height:size,margin:"0 auto"};
-
-  if(kind==="bell") return <svg viewBox="0 0 160 160" style={style} role="img" aria-label="Objeto para denominar">
-    <path d="M48 104 H112 Q104 92 104 66 Q104 40 80 40 Q56 40 56 66 Q56 92 48 104 Z" {...common}/>
-    <path d="M67 112 Q80 130 93 112" {...common}/>
-    <path d="M75 35 Q80 25 85 35" {...common}/>
-  </svg>;
-
-  if(kind==="compass") return <svg viewBox="0 0 160 160" style={style} role="img" aria-label="Objeto para denominar">
-    <circle cx="80" cy="80" r="52" {...common}/>
-    <path d="M80 38 L97 91 L80 122 L63 69 Z" {...common}/>
-    <circle cx="80" cy="80" r="5" fill={stroke}/>
-  </svg>;
-
-  if(kind==="ladder") return <svg viewBox="0 0 160 160" style={style} role="img" aria-label="Objeto para denominar">
-    <path d="M48 25 L38 136 M112 25 L122 136" {...common}/>
-    {[48,68,88,108,128].map(y=><path key={y} d={`M46 ${y} H114`} {...common}/>)}
-  </svg>;
-
-  return <svg viewBox="0 0 160 160" style={style} role="img" aria-label="Objeto para denominar">
-    <path d="M40 38 V92 Q40 132 80 132 Q120 132 120 92 V38" {...common} strokeWidth="12"/>
-    <path d="M40 38 H64 V64 H40 Z M96 38 H120 V64 H96 Z" fill={COLORS.primary+"18"} stroke={stroke} strokeWidth="5"/>
-    <text x="52" y="57" textAnchor="middle" fontSize="15" fontWeight="800" fill={stroke} stroke="none">N</text>
-    <text x="108" y="57" textAnchor="middle" fontSize="15" fontWeight="800" fill={stroke} stroke="none">S</text>
-  </svg>;
+function NFNamingObject({kind,size=150}) {
+  return <NFObjectPng src={NF_OBJECT_PNGS[kind]} size={size} label="Objeto para denominar"/>;
 }
 
 function NFE12Naming({ paciente, onDone }) {
@@ -7959,9 +7946,9 @@ function NFE12Naming({ paciente, onDone }) {
         meanResponseMs:meanNum(rs.map(r=>r.rt)),
         medianResponseMs:medianNum(rs.map(r=>r.rt)),
         responseVariabilityMs:sdNum(rs.map(r=>r.rt)),
-        taskVersionAdministered:"NF-E12-2.2"
+        taskVersionAdministered:"NF-E12-2.3"
       },{
-        notes:"Versión 2.2 con ocho estímulos NeuroFlex en PNG y SVG. La apariencia no depende de emojis o pictogramas del sistema operativo. Las respuestas se comparan con términos aceptados predefinidos y la interpretación sigue siendo descriptiva."
+        notes:"Versión 2.3 con ocho estímulos NeuroFlex en PNG. La apariencia no depende de emojis o pictogramas del sistema operativo. Las respuestas se comparan con términos aceptados predefinidos y la interpretación sigue siendo descriptiva."
       }));
       return;
     }
@@ -7970,7 +7957,7 @@ function NFE12Naming({ paciente, onDone }) {
     started.current=Date.now();
   };
 
-  return <AssessmentTaskShell taskId="NF-E12" paciente={paciente} note="Versión 2.2 con estímulos visuales NeuroFlex. No utiliza láminas del Boston Naming Test ni pictogramas dependientes del dispositivo.">
+  return <AssessmentTaskShell taskId="NF-E12" paciente={paciente} note="Versión 2.3 con estímulos visuales NeuroFlex. No utiliza láminas del Boston Naming Test ni pictogramas dependientes del dispositivo.">
     <div style={{textAlign:"center"}}>
       <p className="nf-question-text">Escribe el nombre del objeto.</p>
       <div style={{
@@ -8112,8 +8099,8 @@ function NFE14Fluency({ paciente, onDone }) {
   return <AssessmentTaskShell taskId="NF-E14" paciente={paciente} note="Versión 2.0: cada condición dura 60 segundos. La app cuenta producciones y repeticiones; la pertinencia semántica/fonológica y el posible sesgo por escritura requieren revisión profesional.">
     {phase==="semantic_ready"&&<div style={{textAlign:"center"}}>
       <Badge label="FLUIDEZ SEMÁNTICA · 60 s" color={COLORS.primary}/>
-      <p style={{fontWeight:700,lineHeight:1.6}}>Durante 60 segundos escribe tantos <strong>animales</strong> como puedas. Separa cada palabra con un espacio.</p>
-      <BtnPrimary onClick={()=>startTimed("semantic_active")} style={{width:"100%",marginTop:10}}>Comenzar 60 segundos</BtnPrimary>
+      <p className="nf-question-text nf-fluency-prompt">Durante 60 segundos escribe tantos <strong>animales</strong> como puedas. Separa cada palabra con un espacio.</p>
+      <BtnPrimary onClick={()=>startTimed("semantic_active")} style={{width:"min(100%, 420px)"}}>Comenzar 60 segundos</BtnPrimary>
     </div>}
 
     {phase==="semantic_active"&&<div>
@@ -8121,15 +8108,15 @@ function NFE14Fluency({ paciente, onDone }) {
         <Badge label="FLUIDEZ SEMÁNTICA" color={COLORS.primary}/>
         <strong style={{fontSize:mayor?"1.25rem":"1rem",color:secondsLeft<=10?COLORS.warning:COLORS.textPrimary}}>{secondsLeft} s</strong>
       </div>
-      <p style={{fontWeight:700,lineHeight:1.6}}>Animales:</p>
+      <p className="nf-question-text nf-fluency-prompt">Animales:</p>
       <textarea autoFocus value={semantic} onChange={e=>setSemantic(e.target.value)} rows={mayor?7:6} style={{width:"100%",boxSizing:"border-box",padding:12,borderRadius:10,border:`1px solid ${COLORS.border}`,fontFamily:"inherit",fontSize:mayor?"1rem":"var(--nf-activity-text, .88rem)"}}/>
       <p style={{fontSize:"var(--nf-activity-meta, .7rem)",color:"var(--nf-activity-muted, "+COLORS.textMuted+")"}}>La condición cambiará automáticamente cuando termine el tiempo.</p>
     </div>}
 
     {phase==="phonemic_ready"&&<div style={{textAlign:"center"}}>
       <Badge label="FLUIDEZ FONOLÓGICA · 60 s" color={COLORS.info}/>
-      <p style={{fontWeight:700,lineHeight:1.6}}>Ahora tendrás otros 60 segundos para escribir palabras que comiencen por <strong>M</strong>. Evita nombres propios.</p>
-      <BtnPrimary onClick={()=>startTimed("phonemic_active")} style={{width:"100%",marginTop:10}}>Comenzar segunda condición</BtnPrimary>
+      <p className="nf-question-text nf-fluency-prompt">Ahora tendrás otros 60 segundos para escribir palabras que comiencen por <strong>M</strong>. Evita nombres propios.</p>
+      <BtnPrimary onClick={()=>startTimed("phonemic_active")} style={{width:"min(100%, 420px)"}}>Comenzar segunda condición</BtnPrimary>
     </div>}
 
     {phase==="phonemic_active"&&<div>
@@ -8137,7 +8124,7 @@ function NFE14Fluency({ paciente, onDone }) {
         <Badge label="FLUIDEZ FONOLÓGICA" color={COLORS.info}/>
         <strong style={{fontSize:mayor?"1.25rem":"1rem",color:secondsLeft<=10?COLORS.warning:COLORS.textPrimary}}>{secondsLeft} s</strong>
       </div>
-      <p style={{fontWeight:700,lineHeight:1.6}}>Palabras con M:</p>
+      <p className="nf-question-text nf-fluency-prompt">Palabras con M:</p>
       <textarea autoFocus value={phonemic} onChange={e=>setPhonemic(e.target.value)} rows={mayor?7:6} style={{width:"100%",boxSizing:"border-box",padding:12,borderRadius:10,border:`1px solid ${COLORS.border}`,fontFamily:"inherit",fontSize:mayor?"1rem":"var(--nf-activity-text, .88rem)"}}/>
       <p style={{fontSize:"var(--nf-activity-meta, .7rem)",color:"var(--nf-activity-muted, "+COLORS.textMuted+")"}}>La tarea finalizará automáticamente al terminar el tiempo.</p>
     </div>}
@@ -8465,12 +8452,12 @@ function NFE21Construction(props) {
 function NFE22VisualClosure({ paciente, onDone }) {
   const mayor=esModoMayor(paciente);
   const items=[
-    {kind:"house",mask:"right",opts:["house","book","clock","gift"],ans:0},
-    {kind:"clock",mask:"top",opts:["ball","clock","apple","sun"],ans:1},
-    {kind:"scissors",mask:"left",opts:["key","anchor","scissors","magnet"],ans:2},
-    {kind:"apple",mask:"bottom",opts:["lemon","flower","house","apple"],ans:3},
-    {kind:"key",mask:"right",opts:["key","scissors","violin","umbrella"],ans:0},
-    {kind:"cactus",mask:"top",opts:["flower","cactus","book","umbrella"],ans:1},
+    {kind:"house",mask:"right",opts:["house","book","phone","gift"],ans:0},
+    {kind:"clock",mask:"top",opts:["ball","clock","moon","sun"],ans:1},
+    {kind:"scissors",mask:"left",opts:["key","anchor","scissors","thermometer"],ans:2},
+    {kind:"apple",mask:"bottom",opts:["lemon","balloon","ball","apple"],ans:3},
+    {kind:"key",mask:"bottom",opts:["key","scissors","thermometer","umbrella"],ans:0},
+    {kind:"cactus",mask:"top",opts:["flower","cactus","violin","leaf"],ans:1},
   ];
   const [idx,setIdx]=useState(0);const rows=useRef([]),t0=useRef(Date.now()),trial=useRef(Date.now()),locked=useRef(false);
   const pick=i=>{
@@ -8478,17 +8465,17 @@ function NFE22VisualClosure({ paciente, onDone }) {
     rows.current.push({correct:i===items[idx].ans,rt:Date.now()-trial.current});
     if(idx+1>=items.length){
       const rs=rows.current,ok=rs.filter(x=>x.correct).length;
-      onDone(nfTaskResult("NF-E22",{precision:pctSafe(ok,rs.length),correct:ok,total:rs.length,errors:rs.length-ok,meanResponseMs:meanNum(rs.map(x=>x.rt)),taskVersionAdministered:"NF-E22-2.1"},{notes:"Figuras incompletas vectoriales NeuroFlex con segmentos omitidos de forma controlada. Interpretación descriptiva; no diagnostica agnosia."}));
+      onDone(nfTaskResult("NF-E22",{precision:pctSafe(ok,rs.length),correct:ok,total:rs.length,errors:rs.length-ok,meanResponseMs:meanNum(rs.map(x=>x.rt)),taskVersionAdministered:"NF-E22-2.2"},{notes:"Estímulos PNG con recorte controlado y opciones completas. Interpretación descriptiva; no diagnostica agnosia."}));
     }else setTimeout(()=>{setIdx(x=>x+1);trial.current=Date.now();locked.current=false},260);
   };
   const item=items[idx];
-  return <AssessmentTaskShell taskId="NF-E22" paciente={paciente} note="Estímulos vectoriales propios NeuroFlex.">
-    <p style={{fontWeight:700,textAlign:"center"}}>¿Qué objeto completa mejor esta figura?</p>
+  return <AssessmentTaskShell taskId="NF-E22" paciente={paciente}>
+    <p className="nf-question-text">¿A qué objeto corresponde esta figura incompleta?</p>
     <div style={{display:"flex",justifyContent:"center",margin:"20px auto",padding:20,borderRadius:14,border:`1px solid ${COLORS.border}`,background:"#fff",maxWidth:240}}>
-      <NFPartialObject kind={item.kind} mask={item.mask} size={mayor?150:128}/>
+      <NFPartialObject photographic kind={item.kind} mask={item.mask} size={mayor?150:128}/>
     </div>
     <div style={{display:"grid",gridTemplateColumns:"repeat(2,minmax(120px,1fr))",gap:12,maxWidth:560,margin:"0 auto"}}>
-      {item.opts.map((kind,i)=><button key={`${kind}_${i}`} disabled={locked.current} onClick={()=>pick(i)} className="nf-visual-choice" aria-label={`Opción ${i+1}`}><NFStimulusObject kind={kind} size={mayor?94:82}/></button>)}
+      {item.opts.map((kind,i)=><button key={`${kind}_${i}`} disabled={locked.current} onClick={()=>pick(i)} className="nf-visual-choice" aria-label={`Opción ${i+1}`}><NFStimulusObject photographic kind={kind} size={mayor?94:82}/></button>)}
     </div>
   </AssessmentTaskShell>;
 }
@@ -8502,6 +8489,9 @@ function NFE23FigureGround({ paciente, onDone }) {
     {target:"house",items:["flower","house","key","apple"]},
     {target:"apple",items:["book","apple","fish","clock"]},
   ];
+  const [options]=useState(()=>scenes.map(({target,items})=>
+    shuffle([target,...shuffle(["key","fish","scissors","house","apple","book","umbrella","ball","clock","flower","cactus"].filter(kind=>!items.includes(kind))).slice(0,3)])
+  ));
   const [idx,setIdx]=useState(0);const rec=useRef([]),t=useRef(Date.now()),locked=useRef(false);
   const pick=kind=>{
     if(locked.current)return;locked.current=true;
@@ -8509,20 +8499,19 @@ function NFE23FigureGround({ paciente, onDone }) {
     rec.current.push({correct:ok,rt:Date.now()-t.current});
     if(idx+1>=scenes.length){
       const rs=rec.current,okn=rs.filter(x=>x.correct).length;
-      onDone(nfTaskResult("NF-E23",{precision:pctSafe(okn,rs.length),correct:okn,total:rs.length,errors:rs.length-okn,omissions:0,commissions:rs.length-okn,meanResponseMs:meanNum(rs.map(x=>x.rt)),taskVersionAdministered:"NF-E23-2.1"},{notes:"Escenas de figura-fondo construidas con iconografía vectorial propia NeuroFlex y densidad visual estable."}));
+      onDone(nfTaskResult("NF-E23",{precision:pctSafe(okn,rs.length),correct:okn,total:rs.length,errors:rs.length-okn,omissions:0,commissions:rs.length-okn,meanResponseMs:meanNum(rs.map(x=>x.rt)),taskVersionAdministered:"NF-E23-2.2"},{notes:"Escenas PNG con una única opción presente y tres distractores ausentes."}));
     }else setTimeout(()=>{setIdx(x=>x+1);t.current=Date.now();locked.current=false},260);
   };
   const scene=scenes[idx];
-  return <AssessmentTaskShell taskId="NF-E23" paciente={paciente} note="Escenas vectoriales originales NeuroFlex.">
-    <p style={{fontWeight:700,textAlign:"center"}}>Encuentra el objeto escondido entre las figuras superpuestas.</p>
+  return <AssessmentTaskShell taskId="NF-E23" paciente={paciente}>
+    <p className="nf-question-text">¿Cuál de estos objetos aparece entre las figuras superpuestas?</p>
     <div style={{position:"relative",width:mayor?330:290,height:mayor?245:215,margin:"18px auto 24px",border:`1px solid ${COLORS.border}`,borderRadius:14,background:"#fff",overflow:"hidden"}}>
       {scene.items.map((kind,i)=><div key={`${kind}_${i}`} style={{position:"absolute",left:`${12+(i%2)*31+(i===2?13:0)}%`,top:`${12+Math.floor(i/2)*34+(i===1?15:0)}%`,transform:`rotate(${[-18,15,24,-10][i]}deg)`,opacity:.78}}>
-        <NFStimulusObject kind={kind} size={mayor?124:108} stroke="#344054" accent="#2A9D8F"/>
+        <NFStimulusObject photographic kind={kind} size={mayor?124:108} stroke="#344054" accent="#2A9D8F"/>
       </div>)}
     </div>
-    <div style={{fontSize:"var(--nf-activity-meta, .72rem)",color:"var(--nf-activity-muted, "+COLORS.textMuted+")",textAlign:"center",marginBottom:9}}>¿Cuál de estos objetos está en la escena?</div>
     <div style={{display:"grid",gridTemplateColumns:"repeat(4,1fr)",gap:9,maxWidth:600,margin:"0 auto"}}>
-      {shuffle(scene.items).map(kind=><button key={kind} disabled={locked.current} onClick={()=>pick(kind)} className="nf-visual-choice" aria-label={NF_STIMULUS_OBJECTS[kind] || kind}><NFStimulusObject kind={kind} size={mayor?80:70}/></button>)}
+      {options[idx].map(kind=><button key={kind} disabled={locked.current} onClick={()=>pick(kind)} className="nf-visual-choice" aria-label={NF_STIMULUS_OBJECTS[kind] || kind}><NFStimulusObject photographic kind={kind} size={mayor?80:70}/></button>)}
     </div>
   </AssessmentTaskShell>;
 }
@@ -8569,17 +8558,17 @@ function NFE25SmartShopping({ paciente, onDone }) {
     rec.current.push({correct:value===item.ans,rt:Date.now()-t.current});
     if(idx+1>=items.length){
       const rs=rec.current,ok=rs.filter(x=>x.correct).length;
-      onDone(nfTaskResult("NF-E25",{precision:pctSafe(ok,rs.length),correct:ok,total:rs.length,errors:rs.length-ok,attempts:rs.length,meanResponseMs:meanNum(rs.map(x=>x.rt)),taskVersionAdministered:"NF-E25-2.1"},{notes:"Productos, precios y restricciones originales NeuroFlex. La tarea es una simulación funcional."}));
+      onDone(nfTaskResult("NF-E25",{precision:pctSafe(ok,rs.length),correct:ok,total:rs.length,errors:rs.length-ok,attempts:rs.length,meanResponseMs:meanNum(rs.map(x=>x.rt)),taskVersionAdministered:"NF-E25-2.2"},{notes:"Productos, precios y restricciones originales NeuroFlex. La tarea es una simulación funcional."}));
     }else setTimeout(()=>{setIdx(x=>x+1);t.current=Date.now();locked.current=false},240);
   };
   return <AssessmentTaskShell taskId="NF-E25" paciente={paciente}>
     <div style={{display:"flex",justifyContent:"flex-start",marginBottom:8}}><NFAudioReadButton text={`${item.q} Opciones: ${opts.current[idx].map(x=>`$${x.toLocaleString("es-CO")}`).join(", ")}.`} label="Escuchar pregunta" mayor={mayor}/></div>
     <div style={{display:"grid",gridTemplateColumns:mayor?"150px 1fr":"130px 1fr",gap:18,alignItems:"center",padding:16,borderRadius:14,border:`1px solid ${COLORS.border}`,background:"#fff",marginBottom:15}}>
-      <div style={{display:"flex",alignItems:"center",justifyContent:"center"}}><NFStimulusObject kind={item.product} size={mayor?108:92}/></div>
+      <div style={{display:"flex",alignItems:"center",justifyContent:"center"}}><NFStimulusObject photographic kind={item.product} size={mayor?108:92}/></div>
       <div><div style={{fontWeight:800,fontSize:mayor?"1.1rem":"var(--nf-activity-text, .94rem)"}}>{item.name}</div><div style={{fontSize:mayor?"1.2rem":"1rem",fontWeight:900,color:COLORS.primary,marginTop:3}}>${item.price.toLocaleString("es-CO")}</div></div>
     </div>
-    <p style={{fontWeight:700,lineHeight:1.55}}>{item.q}</p>
-    <div style={{display:"grid",gridTemplateColumns:"repeat(2,1fr)",gap:10}}>
+    <p className="nf-question-text">{item.q}</p>
+    <div className="nf-text-options" style={{display:"grid",gridTemplateColumns:"repeat(2,1fr)"}}>
       {opts.current[idx].map(value=><button key={value} disabled={locked.current} onClick={()=>pick(value)} style={{padding:mayor?17:14,borderRadius:11,border:`1.5px solid ${COLORS.border}`,background:"#fff",fontWeight:800}}>${value.toLocaleString("es-CO")}</button>)}
     </div>
   </AssessmentTaskShell>;
@@ -8605,7 +8594,7 @@ function NFE26FollowInstructionsCore({ paciente, onDone }) {
     records.current.push({correct:positionErrors===0,positionErrors,rt:Date.now()-started.current});
     if(trialIndex+1>=trials.length){
       const rs=records.current,correct=rs.filter(x=>x.correct).length;
-      onDone(nfTaskResult("NF-E26",{precision:pctSafe(correct,rs.length),correct,total:rs.length,errors:rs.length-correct,sequenceErrors:rs.reduce((n,x)=>n+x.positionErrors,0),meanResponseMs:meanNum(rs.map(x=>x.rt)),taskVersionAdministered:"NF-E26-1.0"}));
+      onDone(nfTaskResult("NF-E26",{precision:pctSafe(correct,rs.length),correct,total:rs.length,errors:rs.length-correct,sequenceErrors:rs.reduce((n,x)=>n+x.positionErrors,0),meanResponseMs:meanNum(rs.map(x=>x.rt)),taskVersionAdministered:"NF-E26-2.1"}));
     }else{setTrialIndex(i=>i+1);setSelected([]);started.current=Date.now();}
   };
   return <AssessmentTaskShell taskId="NF-E26" paciente={paciente}>
@@ -8613,10 +8602,10 @@ function NFE26FollowInstructionsCore({ paciente, onDone }) {
       <div style={{fontSize:"max(.9rem, var(--nf-readable-size, 0px))",fontWeight:700,color:COLORS.textMuted,marginBottom:8}}>Instrucción {trialIndex+1} de {trials.length}</div>
       <div style={{padding:16,borderRadius:14,background:COLORS.bg,border:`1px solid ${COLORS.border}`,fontSize:mayor?"1.3rem":"1.15rem",fontWeight:750,lineHeight:1.5,marginBottom:16}}>{trial.instruction}</div>
       <div aria-live="polite" style={{display:"flex",justifyContent:"center",alignItems:"center",gap:10,flexWrap:"wrap",minHeight:58,marginBottom:12}}>
-        {trial.sequence.map((_,i)=><span key={i} style={{minWidth:56,padding:"9px 12px",borderRadius:10,border:`1px solid ${COLORS.border}`,background:selected[i]?"#EEF4FF":"#fff",fontWeight:800,fontSize:"1rem"}}>{selected[i]?<NFStimulusObject kind={selected[i]} size={30}/>:`${i+1}.`}</span>)}
+        {trial.sequence.map((_,i)=><span key={i} style={{minWidth:56,padding:"9px 12px",borderRadius:10,border:`1px solid ${COLORS.border}`,background:selected[i]?"#EEF4FF":"#fff",fontWeight:800,fontSize:"1rem"}}>{selected[i]?<NFStimulusShape id={`${selected[i]}_o`} size={30}/>:`${i+1}.`}</span>)}
       </div>
       <div style={{display:"grid",gridTemplateColumns:"repeat(4,minmax(0,1fr))",gap:12,maxWidth:760,margin:"0 auto"}}>
-        {shapes.map(kind=><button key={kind} type="button" disabled={selected.length>=trial.sequence.length} onClick={()=>setSelected(v=>[...v,kind])} aria-label={`Seleccionar ${kind}`} className="nf-visual-choice"><NFStimulusObject kind={kind} size={mayor?84:74}/></button>)}
+        {shapes.map(kind=><button key={kind} type="button" disabled={selected.length>=trial.sequence.length} onClick={()=>setSelected(v=>[...v,kind])} aria-label={`Seleccionar ${({circle:"círculo",square:"cuadrado",triangle:"triángulo",diamond:"rombo"})[kind]}`} className="nf-visual-choice"><NFStimulusShape id={`${kind}_o`} size={mayor?84:74}/></button>)}
       </div>
       <div style={{display:"flex",justifyContent:"center",gap:10,marginTop:16,flexWrap:"wrap"}}>
         <BtnSecondary onClick={reset} disabled={!selected.length}>Deshacer secuencia</BtnSecondary>
@@ -9073,10 +9062,11 @@ function NFE34VisualLearning({ paciente, onDone }) {
     }else{
       doneRef.current=true;
       const last=blocks.current[blocks.current.length-1],totalTargets=blocks.current.reduce((a,b)=>a+b.targetCount,0),totalHits=blocks.current.reduce((a,b)=>a+b.hits,0),totalFA=blocks.current.reduce((a,b)=>a+b.falseAlarms,0);
-      onDone(nfTaskResult("NF-E34",{precision:pctSafe(totalHits,totalTargets+totalFA),correct:totalHits,total:totalTargets,errors:(totalTargets-totalHits)+totalFA,falseAlarms:totalFA,blockPerformance:blocks.current.map(x=>x.precision),retentionRate:last?.precision??null,taskVersionAdministered:"NF-E34-1.1"},{notes:"Aprendizaje visual progresivo con estímulos geométricos vectoriales NeuroFlex. La entrada inicia con 2 configuraciones y aumenta a 3 y 5 para reducir efectos de piso y elevar la carga gradualmente."}));
+      onDone(nfTaskResult("NF-E34",{precision:pctSafe(totalHits,totalTargets+totalFA),correct:totalHits,total:totalTargets,errors:(totalTargets-totalHits)+totalFA,falseAlarms:totalFA,blockPerformance:blocks.current.map(x=>x.precision),retentionRate:last?.precision??null,taskVersionAdministered:"NF-E34-1.2"},{notes:"Aprendizaje visual progresivo con estímulos geométricos vectoriales NeuroFlex. La entrada inicia con 2 configuraciones y aumenta a 3 y 5 para reducir efectos de piso y elevar la carga gradualmente."}));
     }
   };
-  const pool=[...current.targets,...current.distractors];
+  const [recognitionPools]=useState(()=>stages.map(({targets,distractors})=>shuffle([...targets,...distractors])));
+  const pool=recognitionPools[stage];
   return <AssessmentTaskShell taskId="NF-E34" paciente={paciente}>
     <div style={{textAlign:"center",marginBottom:12}}>
       <div style={{fontSize:"var(--nf-activity-meta, .72rem)",fontWeight:800,color:COLORS.primary}}>Nivel {stage+1} de {stages.length}</div>
@@ -9084,12 +9074,12 @@ function NFE34VisualLearning({ paciente, onDone }) {
     </div>
     {phase==="study"?<div style={{textAlign:"center"}}>
       <Badge label={`Memoriza · ${seconds}s`} color={COLORS.primary}/>
-      <p style={{fontWeight:700}}>Observa estas configuraciones.</p>
+      <p className="nf-question-text">Memoriza estas {current.targets.length} configuraciones.</p>
       <div style={{display:"grid",gridTemplateColumns:current.targets.length<=4?"repeat(2,1fr)":"repeat(3,1fr)",gap:mayor?14:12,maxWidth:current.targets.length<=4?430:560,margin:"24px auto"}}>
         {current.targets.map(x=><div key={x} style={{minHeight:mayor?108:94,padding:18,border:`1.5px solid ${COLORS.border}`,borderRadius:11,display:"flex",alignItems:"center",justifyContent:"center",background:"#fff"}}><NFStimulusPair id={x} size={mayor?60:52}/></div>)}
       </div>
     </div>:<div>
-      <p style={{textAlign:"center",fontWeight:700}}>Selecciona únicamente las configuraciones que viste.</p>
+      <p className="nf-question-text">Selecciona entre estas {pool.length} opciones solo las configuraciones que viste.</p>
       <div style={{display:"grid",gridTemplateColumns:pool.length<=8?"repeat(2,1fr)":"repeat(3,1fr)",gap:mayor?13:11,maxWidth:pool.length<=8?520:620,margin:"26px auto"}}>
         {pool.map(x=><button key={x} onClick={()=>setSelected(a=>a.includes(x)?a.filter(y=>y!==x):[...a,x])} style={{minHeight:mayor?104:90,padding:14,borderRadius:11,border:`2px solid ${selected.includes(x)?COLORS.primary:COLORS.border}`,background:selected.includes(x)?COLORS.primary+"08":"#fff"}}><NFStimulusPair id={x} size={mayor?54:47}/></button>)}
       </div>
@@ -13005,7 +12995,7 @@ const NEUROFLEX_PHASE51_FUNCTIONAL_TASKS = {
     "NF-E26":{
       from:"1.0",to:"2.0",
       change:"Permite confirmar secuencias incompletas, registra omisiones y añade deshacer para observar autocorrecciones antes de confirmar.",
-      comparability:"NF-E26-1.0 y NF-E26-2.0 no se mezclan automáticamente en comparaciones longitudinales.",
+      comparability:"NF-E26-2.1 y NF-E26-2.0 no se mezclan automáticamente en comparaciones longitudinales.",
     },
   },
   rationale:[
