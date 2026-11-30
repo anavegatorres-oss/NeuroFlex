@@ -9960,61 +9960,28 @@ function NeuroFlexScreeningProtocolV2({ paciente, familiarization, onSave, onExi
   return <div><div style={{maxWidth:760,margin:"0 auto 10px"}}><div style={{display:"flex",justifyContent:"space-between",fontSize:"var(--nf-activity-meta, .7rem)",color:"var(--nf-activity-muted, "+COLORS.textMuted+")",marginBottom:5}}><span>Tamizaje cognitivo · bloque {step+1} de {blocks.length}</span><span>{progress}%</span></div><ProgressBar value={progress} color={COLORS.primary}/></div>{current.comp}</div>;
 }
 
-function PersonalizedAssessmentProtocolV2({ paciente, familiarization, selection, onSave, onExit }) {
-  const taskIds=selection?.taskIds || [];
-  const protocol=useMemo(()=>nfBuildAssessmentProtocolV2(taskIds),[taskIds.join("|")]);
-  const components={
-    "NF-E01":NFE01Orientation,"NF-E02":NFE02Cancellation,
-    "NF-E03":(p)=><TimedSignalTask {...p} taskId="NF-E03" mode="cpt"/>,
-    "NF-E04":(p)=><TimedSignalTask {...p} taskId="NF-E04" mode="gonogo"/>,
-    "NF-E05":NFE05Interference,"NF-E06":NFE06Switching,"NF-E07":NFE07ActiveSpan,"NF-E08":NFE08SpatialSpan,
-    "NF-E10":NFE10VisualMemory,"NF-E12":NFE12Naming,"NF-E13":NFE13SemanticRelations,"NF-E14":NFE14Fluency,
-    "NF-E15":NFE15MatrixReasoning,"NF-E16":NFE16Similarities,"NF-E17":NFE17Logic,"NF-E18":NFE18PlanningRoute,
-    "NF-E19":NFE19FunctionalSequence,"NF-E20":NFE20MentalRotation,"NF-E21":NFE21Construction,"NF-E22":NFE22VisualClosure,
-    "NF-E23":NFE23FigureGround,"NF-E24":NFE24OrganizeDay,"NF-E25":NFE25SmartShopping,"NF-E26":NFE26FollowInstructions,
-    "NF-E27":NFE27FunctionalProspective,"NF-E28":NFE28ProcessingSpeed,"NF-E29":NFE29DividedAttention,
-    "NF-E30":NFE30AuditoryDiscrimination,"NF-E31":NFE31SocialCognition,"NF-E32":NFE32Metacognition,
-    "NF-E33":NFE33PraxiasProfessional,"NF-E34":NFE34VisualLearning,
-  };
-  const [step,setStep]=useState(0),[taskResults,setTaskResults]=useState([]);
-  useWorkspaceScrollReset(step);
-  const [verbalMemory,setVerbalMemory]=useState(null),[prospective,setProspective]=useState(null);
-  const [pauses,setPauses]=useState([]),[interruptions,setInterruptions]=useState([]),[finalRecord,setFinalRecord]=useState(null);
-  const startedAt=useRef(new Date().toISOString());
-  const advance=()=>setStep(x=>x+1);
-  const pushResult=r=>{setTaskResults(prev=>[...prev.filter(x=>x?.taskId!==r?.taskId),r]);advance()};
-
-  useEffect(()=>{
-    if(step<protocol.length || finalRecord)return;
-    const base=makeFullAssessmentRecordV2({taskResults,familiarization,pauses,interruptions,startedAt:startedAt.current});
-    setFinalRecord({
-      ...base,
-      assessmentMode:"personalized",
-      assessmentProtocol:NEUROFLEX_PHASE62_2_PERSONALIZED.version,
-      selectedDomainIds:[...(selection?.domainIds || [])],
-      selectedTaskIds:[...taskIds],
-      estimatedMinutes:selection?.estimatedMinutes || nfEstimatedAssessmentMinutes(taskIds),
-    });
-  },[step,protocol.length,finalRecord,taskResults,familiarization,pauses,interruptions,selection,taskIds]);
-
-  if(finalRecord)return <div style={{maxWidth:940,margin:"0 auto"}}><AssessmentV2ProfileView evalData={finalRecord} paciente={paciente}/><div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:10,marginTop:14}}><BtnSecondary onClick={onExit}>Salir sin guardar</BtnSecondary><BtnPrimary onClick={()=>onSave(finalRecord)}>Guardar evaluación personalizada</BtnPrimary></div></div>;
-  if(step>=protocol.length)return <div style={{maxWidth:680,margin:"0 auto"}}><Card style={{textAlign:"center",padding:34}}>Construyendo perfil de las áreas administradas…</Card></div>;
-
-  const current=protocol[step], completed=taskResults.filter(Boolean).length;
-  const progress=Math.round((completed/Math.max(1,taskIds.length))*100);
-  if(current.type==="pause")return <AssessmentPauseScreen number={current.number} total={current.total || 1} onContinue={data=>{setPauses(p=>[...p,data]);if(data.interruptionNote)setInterruptions(x=>[...x,{...data,type:"pause_interruption"}]);advance()}}/>;
-
-  const wrapper=child=><div><div style={{maxWidth:760,margin:"0 auto 12px"}}><div style={{display:"flex",justifyContent:"space-between",fontSize:"var(--nf-activity-meta, .72rem)",color:"var(--nf-activity-muted, "+COLORS.textMuted+")",marginBottom:6}}><span>Evaluación personalizada · {completed}/{taskIds.length} tareas registradas</span><span>{progress}%</span></div><ProgressBar value={progress} color={COLORS.primary}/></div>{child}</div>;
-  if(current.id==="NF-E09-encode")return wrapper(<NFE09LearningPhase paciente={paciente} onEncoded={data=>{setVerbalMemory(data);advance()}}/>);
-  if(current.id==="NF-E11-encode")return wrapper(<NFE11ProspectiveEncode paciente={paciente} onEncoded={data=>{setProspective(data);advance()}}/>);
-  if(current.id==="NF-E09-delayed")return wrapper(<NFE09DelayedPhase paciente={paciente} memoryData={verbalMemory} onDone={pushResult}/>);
-  if(current.id==="NF-E11-retrieve")return wrapper(<NFE11ProspectiveRetrieve paciente={paciente} prospectiveData={prospective} onDone={pushResult}/>);
-  const Comp=components[current.id];
-  return wrapper(<Comp paciente={paciente} onDone={pushResult}/>);
+function personalizedDraftKey(patientId) {
+  const uid = auth.currentUser?.uid;
+  return uid && patientId ? `neuroflex:personalized-draft:${uid}:${patientId}` : null;
 }
 
-function EvaluationV2FullProtocol({ paciente, familiarization, onSave, onExit, resumeDraft, onSaveDraft }) {
-  const protocol=[
+function readPersonalizedLocalDraft(key) {
+  try {
+    return key ? JSON.parse(localStorage.getItem(key)) : null;
+  } catch {
+    return null;
+  }
+}
+
+function clearPersonalizedLocalDraft(key, savedAt) {
+  try {
+    if (savedAt && readPersonalizedLocalDraft(key)?.savedAt === savedAt) localStorage.removeItem(key);
+  } catch {
+    // A blocked browser cache must not affect a confirmed cloud save.
+  }
+}
+
+const NF_FULL_ASSESSMENT_PROTOCOL=[
     {type:"task",id:"NF-E01"},
     {type:"task",id:"NF-E02"},
     {type:"task",id:"NF-E03"},
@@ -10060,6 +10027,12 @@ function EvaluationV2FullProtocol({ paciente, familiarization, onSave, onExit, r
     {type:"task",id:"NF-E34"},
   ];
 
+function EvaluationV2Protocol({ paciente, familiarization, onSave, onExit, resumeDraft, onSaveDraft, selection }) {
+  const personalized = Boolean(selection);
+  const assessmentMode = personalized ? "personalized" : "full";
+  const protocol = useMemo(() => personalized ? nfBuildAssessmentProtocolV2(selection.taskIds) : NF_FULL_ASSESSMENT_PROTOCOL, [personalized, selection]);
+  const totalTaskCount = personalized ? selection.taskIds.length : 34;
+
   const components={
     "NF-E01":NFE01Orientation,
     "NF-E02":NFE02Cancellation,
@@ -10095,17 +10068,21 @@ function EvaluationV2FullProtocol({ paciente, familiarization, onSave, onExit, r
     "NF-E34":NFE34VisualLearning,
   };
 
-  const [step,setStep]=useState(()=>resumeDraft?.assessmentMode==="full"?Math.min(resumeDraft.step||0,protocol.length):0);
+  const [step,setStep]=useState(()=>resumeDraft?.assessmentMode===assessmentMode?Math.min(resumeDraft.step||0,protocol.length):0);
   useWorkspaceScrollReset(step);
-  const [taskResults,setTaskResults]=useState(()=>resumeDraft?.assessmentMode==="full"?(resumeDraft.taskResults||[]):[]);
-  const [verbalMemory,setVerbalMemory]=useState(()=>resumeDraft?.assessmentMode==="full"?(resumeDraft.verbalMemory||null):null);
-  const [prospective,setProspective]=useState(()=>resumeDraft?.assessmentMode==="full"?(resumeDraft.prospective||null):null);
-  const [pauses,setPauses]=useState(()=>resumeDraft?.assessmentMode==="full"?(resumeDraft.pauses||[]):[]);
-  const [interruptions,setInterruptions]=useState(()=>resumeDraft?.assessmentMode==="full"?(resumeDraft.interruptions||[]):[]);
-  const [finalRecord,setFinalRecord]=useState(null);
+  const [taskResults,setTaskResults]=useState(()=>resumeDraft?.assessmentMode===assessmentMode?(resumeDraft.taskResults||[]):[]);
+  const [verbalMemory,setVerbalMemory]=useState(()=>resumeDraft?.assessmentMode===assessmentMode?(resumeDraft.verbalMemory||null):null);
+  const [prospective,setProspective]=useState(()=>resumeDraft?.assessmentMode===assessmentMode?(resumeDraft.prospective||null):null);
+  const [pauses,setPauses]=useState(()=>resumeDraft?.assessmentMode===assessmentMode?(resumeDraft.pauses||[]):[]);
+  const [interruptions,setInterruptions]=useState(()=>resumeDraft?.assessmentMode===assessmentMode?(resumeDraft.interruptions||[]):[]);
+  const [finalRecord,setFinalRecord]=useState(resumeDraft?.finalRecord ?? null);
   const startedAt=useRef(resumeDraft?.startedAt || new Date().toISOString());
 
-  const [checkpointStatus, setCheckpointStatus] = useState("idle");
+  const [checkpointStatus, setCheckpointStatus] = useState(() => {
+    if (!resumeDraft) return "idle";
+    const local = personalized && readPersonalizedLocalDraft(personalizedDraftKey(paciente.id));
+    return local?.savedAt === resumeDraft.savedAt && local ? "local" : "saved";
+  });
   const pendingCheckpoint = useRef(null);
   const savingCheckpoint = useRef(false);
   const effectiveFamiliarization = resumeDraft?.familiarization ?? familiarization;
@@ -10116,7 +10093,7 @@ function EvaluationV2FullProtocol({ paciente, familiarization, onSave, onExit, r
     savingCheckpoint.current = true;
     setCheckpointStatus("saving");
     try {
-      await onSaveDraft?.(pending.draft, pending.previousStep);
+      const location = await onSaveDraft?.(pending.draft, pending.previousStep);
       const draft = pending.draft;
       pendingCheckpoint.current = null;
       setTaskResults(draft.taskResults);
@@ -10125,7 +10102,8 @@ function EvaluationV2FullProtocol({ paciente, familiarization, onSave, onExit, r
       setPauses(draft.pauses);
       setInterruptions(draft.interruptions);
       setStep(draft.step);
-      setCheckpointStatus("saved");
+      if (draft.finalRecord) setFinalRecord(draft.finalRecord);
+      setCheckpointStatus(location === "local" ? "local" : "saved");
       if (pending.exit) onExit?.();
     } catch (error) {
       console.error("Error guardando avance de evaluación:", error);
@@ -10135,18 +10113,36 @@ function EvaluationV2FullProtocol({ paciente, familiarization, onSave, onExit, r
     }
   };
 
-  const advance = (updates = {}, exit = false) => {
+  const advance = (updates = {}, exit = false, nextStep = step + 1) => {
     if (pendingCheckpoint.current) return;
     const draft = {
-      version:"NF-EVAL-DRAFT-1.0",assessmentMode:"full",step:step+1,
+      version:"NF-EVAL-DRAFT-1.0",assessmentMode,step:nextStep,
+      ...(personalized ? {selection} : {}),
       taskResults,verbalMemory,prospective,pauses,interruptions,
       familiarization:effectiveFamiliarization||null,startedAt:startedAt.current,
-      savedAt:new Date().toISOString(),totalTaskCount:34,...updates,
+      savedAt:new Date().toISOString(),totalTaskCount,...updates,
     };
     draft.completedTaskCount = draft.taskResults.filter(Boolean).length;
+    if (personalized && nextStep === protocol.length) {
+      draft.finalRecord = {
+        ...makeFullAssessmentRecordV2(draft),
+        assessmentMode,
+        assessmentProtocol:NEUROFLEX_PHASE62_2_PERSONALIZED.version,
+        selectedDomainIds:[...selection.domainIds],
+        selectedTaskIds:[...selection.taskIds],
+        estimatedMinutes:selection.estimatedMinutes || nfEstimatedAssessmentMinutes(selection.taskIds),
+      };
+    }
     pendingCheckpoint.current = {draft, previousStep:step, exit};
     void saveCheckpoint();
   };
+
+  const initialized = useRef(false);
+  useEffect(() => {
+    if (!personalized || resumeDraft || initialized.current) return;
+    initialized.current = true;
+    advance({}, false, 0);
+  }, [personalized, resumeDraft]);
 
   const pushResult = r => advance({taskResults:[...taskResults.filter(x=>x?.taskId!==r?.taskId),r]});
   const finishPause = (data, exit = false) => advance({
@@ -10187,6 +10183,7 @@ function EvaluationV2FullProtocol({ paciente, familiarization, onSave, onExit, r
   if(finalRecord){
     return <div style={{maxWidth:940,margin:"0 auto"}}>
       <AssessmentV2ProfileView evalData={finalRecord} paciente={paciente}/>
+      {checkpointStatus === "local" && <p role="status">Borrador guardado en este navegador. Confirma el guardado final cuando tengas conexión.</p>}
       <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:10,marginTop:14}}>
         <BtnSecondary onClick={onExit}>Continuar en otra cita</BtnSecondary>
         <BtnPrimary onClick={()=>onSave(finalRecord)}>Guardar como evaluación activa</BtnPrimary>
@@ -10200,10 +10197,10 @@ function EvaluationV2FullProtocol({ paciente, familiarization, onSave, onExit, r
 
   const current=protocol[step];
   const completed=taskResults.filter(Boolean).length;
-  const progress=Math.round((completed/34)*100);
+  const progress=Math.round((completed/Math.max(1,totalTaskCount))*100);
 
   if(current.type==="pause"){
-    return <AssessmentPauseScreen number={current.number} total={4}
+    return <AssessmentPauseScreen number={current.number} total={current.total || 4}
       onSaveForLater={onSaveDraft ? data=>finishPause(data,true) : null}
       onContinue={finishPause}
     />;
@@ -10212,12 +10209,14 @@ function EvaluationV2FullProtocol({ paciente, familiarization, onSave, onExit, r
   const wrapper=(child)=><div>
     <div style={{maxWidth:760,margin:"0 auto 12px"}}>
       <div className="nf-workspace-progress">
-        <span>Evaluación cognitiva completa · {completed}/34 tareas registradas</span><span>{progress}%</span>
+        <span>{personalized ? "Evaluación personalizada" : "Evaluación cognitiva completa"} · {completed}/{totalTaskCount} tareas registradas</span><span>{progress}%</span>
       </div>
       <ProgressBar value={progress} color={COLORS.primary}/>
-      {onSaveDraft && completed > 0 && <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",gap:8,flexWrap:"wrap",marginTop:6}}>
-        <span role="status">Avance guardado</span>
-        <BtnSecondary onClick={onExit}>Continuar en otra cita</BtnSecondary>
+      {onSaveDraft && (personalized ? ["saved","local"].includes(checkpointStatus) : completed > 0) && <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",gap:8,flexWrap:"wrap",marginTop:6}}>
+        <span role="status">{checkpointStatus === "local" ? "Avance guardado en este navegador. Confirmación en la nube pendiente." : "Avance guardado"}</span>
+        <BtnSecondary onClick={()=>{
+          if (!personalized || window.confirm("Las tareas completadas se conservan. La tarea en curso comenzará de nuevo al retomar.")) onExit?.();
+        }}>Continuar en otra cita</BtnSecondary>
       </div>}
     </div>
     {child}
@@ -13647,6 +13646,12 @@ function ContenidoEvaluacionAdulto({ paciente, onFinish, onCancel, onSaveDraft }
   const [familiarization, setFamiliarization] = useState(null);
   const [evaluationPath, setEvaluationPath] = useState("legacy");
   const [personalizedSelection, setPersonalizedSelection] = useState(null);
+  const cloudDraft = paciente?.personalizedEvaluationDraft;
+  const localDraft = readPersonalizedLocalDraft(personalizedDraftKey(paciente?.id));
+  const localIsNewer = localDraft?.savedAt && (!cloudDraft?.savedAt || localDraft.savedAt > cloudDraft.savedAt);
+  const alreadyActivated = localDraft?.finalRecord?.evaluationId &&
+    getEvaluationHistory(paciente).some(record => record.evaluationId === localDraft.finalRecord.evaluationId);
+  const personalizedDraft = localIsNewer && !alreadyActivated ? localDraft : cloudDraft;
   const t0 = useRef(Date.now());
   const mayor = esModoMayor(paciente);
 
@@ -13733,10 +13738,21 @@ function ContenidoEvaluacionAdulto({ paciente, onFinish, onCancel, onSaveDraft }
           <strong>Tamizaje cognitivo</strong>
           <span>Explora todas las áreas en unos 20 minutos y orienta qué conviene profundizar.</span>
         </button>
-        <button className="nf-route-picker__option nf-route-picker__option--personalized" onClick={() => { setEvaluationPath("phase62_personalized"); setPhase("phase62_personalized_config"); }}>
+        <button className="nf-route-picker__option nf-route-picker__option--personalized" onClick={() => {
+          if (personalizedDraft?.selection) {
+            setPersonalizedSelection(personalizedDraft.selection);
+            setFamiliarization(personalizedDraft.familiarization ?? null);
+            setPhase("phase62_personalized");
+          } else {
+            setEvaluationPath("phase62_personalized");
+            setPhase("phase62_personalized_config");
+          }
+        }}>
           <span className="nf-route-picker__icon" aria-hidden="true"><NFLineIcon name="plan" size={21} /></span>
-          <strong>Evaluación personalizada</strong>
-          <span>Selecciona los dominios según la historia clínica y consulta la duración estimada.</span>
+          <strong>{personalizedDraft ? "Retomar evaluación personalizada" : "Evaluación personalizada"}</strong>
+          <span>{personalizedDraft
+            ? `${personalizedDraft.completedTaskCount} de ${personalizedDraft.totalTaskCount} tareas guardadas.`
+            : "Selecciona los dominios según la historia clínica y consulta la duración estimada."}</span>
         </button>
         <button className="nf-route-picker__option nf-route-picker__option--full" onClick={() => { setEvaluationPath("phase39"); setPhase("familiarization"); }}>
           <span className="nf-route-picker__icon" aria-hidden="true"><NFLineIcon name="brain" size={21} /></span>
@@ -13866,17 +13882,19 @@ function ContenidoEvaluacionAdulto({ paciente, onFinish, onCancel, onSaveDraft }
   );
 
   if (phase === "phase62_personalized") return (
-    <PersonalizedAssessmentProtocolV2
+    <EvaluationV2Protocol
       paciente={paciente}
       familiarization={familiarization}
       selection={personalizedSelection}
+      resumeDraft={personalizedDraft}
+      onSaveDraft={onSaveDraft}
       onSave={onFinish}
       onExit={() => setPhase("intro")}
     />
   );
 
   if (phase === "phase39") return (
-    <EvaluationV2FullProtocol
+    <EvaluationV2Protocol
       paciente={paciente}
       familiarization={familiarization}
       resumeDraft={paciente?.evaluationDraft?.assessmentMode==="full" ? paciente.evaluationDraft : null}
@@ -16969,17 +16987,48 @@ function PerfilPaciente({ paciente: pacienteInit, onVolver, profesionalUid, onIn
   const saveEvaluationDraft = async (draft, previousStep) => {
     const patientDoc = doc(firestore, "pacientes", paciente.id);
     const cleanDraft = JSON.parse(JSON.stringify(draft));
-    await runTransaction(firestore, async transaction => {
+    const personalized = draft.assessmentMode === "personalized";
+    const field = personalized ? "personalizedEvaluationDraft" : "evaluationDraft";
+    const key = personalized ? personalizedDraftKey(paciente.id) : null;
+    let hasLocalBackup = false;
+    if (key) {
+      try {
+        localStorage.setItem(key, JSON.stringify(cleanDraft));
+        hasLocalBackup = true;
+      } catch {
+        // The cloud transaction remains available if browser storage is blocked.
+      }
+    }
+    const cloudWrite = runTransaction(firestore, async transaction => {
       const snapshot = await transaction.get(patientDoc);
-      const existing = snapshot.data()?.evaluationDraft;
+      const patient = snapshot.data();
+      const existing = patient?.[field];
+      if (personalized && patient?.evaluationHistory?.some(record =>
+        record.assessmentMode === "personalized" && record.administration?.startedAt === draft.startedAt
+      )) return;
       if (existing?.startedAt === draft.startedAt && existing.step === draft.step && existing.savedAt === draft.savedAt) return;
-      if ((existing && (existing.startedAt !== draft.startedAt || existing.step !== previousStep)) ||
-          (!existing && previousStep > 0)) {
+      const conflictingDraft = existing && (existing.startedAt !== draft.startedAt ||
+        (personalized ? existing.step > previousStep : existing.step !== previousStep));
+      if (conflictingDraft || (!personalized && !existing && previousStep > 0)) {
         throw new Error("El borrador cambió en otra sesión");
       }
-      transaction.update(patientDoc, {evaluationDraft:cleanDraft});
+      transaction.update(patientDoc, {[field]:cleanDraft});
     });
-    setPac({...paciente,evaluationDraft:cleanDraft});
+    const confirmed = cloudWrite.then(() => {
+      clearPersonalizedLocalDraft(key, draft.savedAt);
+      return "cloud";
+    });
+    let timer;
+    try {
+      const location = hasLocalBackup ? await Promise.race([
+        confirmed.catch(() => "local"),
+        new Promise(resolve => { timer = setTimeout(() => resolve("local"), 4000); }),
+      ]) : await confirmed;
+      setPac({...paciente,[field]:cleanDraft});
+      return location;
+    } finally {
+      clearTimeout(timer);
+    }
   };
 
   const saveEval = async (evalData) => {
@@ -16998,21 +17047,31 @@ function PerfilPaciente({ paciente: pacienteInit, onVolver, profesionalUid, onIn
       ].sort((a,b) => new Date(a.date || 0) - new Date(b.date || 0));
 
       const preserveBaseline = normalized.preserveCurrentBaseline === true || normalized.assessmentMode === "selective_reassessment" || normalized.assessmentMode === "screening";
+      const clearedDraft = normalized.assessmentMode === "personalized"
+        ? {personalizedEvaluationDraft:null}
+        : normalized.assessmentMode === "full" ? {evaluationDraft:null} : {};
       const updated = {
         ...paciente,
         eval: preserveBaseline ? paciente.eval : normalized,
         evaluationHistory: nextHistory,
         activeEvaluationId: preserveBaseline ? paciente.activeEvaluationId : normalized.evaluationId,
-        ...(normalized.assessmentMode==="full" ? {evaluationDraft:null} : {}),
+        ...clearedDraft,
       };
 
       await updateDoc(doc(firestore, "pacientes", paciente.id), {
         eval: preserveBaseline ? (paciente.eval || null) : normalized,
         evaluationHistory: nextHistory,
         activeEvaluationId: preserveBaseline ? (paciente.activeEvaluationId || null) : normalized.evaluationId,
-        ...(normalized.assessmentMode==="full" ? {evaluationDraft:null} : {}),
+        ...clearedDraft,
       });
 
+      if (normalized.assessmentMode === "personalized") {
+        const key = personalizedDraftKey(paciente.id);
+        const backup = readPersonalizedLocalDraft(key);
+        if (backup?.finalRecord?.evaluationId === normalized.evaluationId) {
+          clearPersonalizedLocalDraft(key, backup.savedAt);
+        }
+      }
       setPac(updated);
       setShowEval(false);
       setTab(preserveBaseline ? "perfil-cognitivo" : "intervencion");
